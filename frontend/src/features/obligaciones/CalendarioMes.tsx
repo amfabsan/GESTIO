@@ -1,29 +1,63 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ObligacionFiscal } from './obligacionesApi'
+import { MESES, partesFecha } from './estadoObligacion'
 
-export function CalendarioMes({ ejercicio, mes, obligaciones, seleccionar, seleccionada }: {
-  ejercicio: number; mes: number; obligaciones: ObligacionFiscal[]; seleccionar: (id: string) => void; seleccionada?: string
-}) {
-  const fecha = new Date(ejercicio, mes, 1)
-  const inicio = (fecha.getDay() + 6) % 7
-  const dias = new Date(ejercicio, mes + 1, 0).getDate()
-  return <div role="region" aria-label="Calendario mensual" className="p-4">
-    <h3 className="mb-4 text-xl first-letter:uppercase">{fecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}</h3>
-    <div className="grid grid-cols-7 gap-1 text-center text-xs">
-      {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((dia, i) => <span className="py-2 text-texto-suave" key={i}>{dia}</span>)}
-      {Array.from({ length: inicio }, (_, i) => <div key={`vacio-${i}`} />)}
-      {Array.from({ length: dias }, (_, i) => {
-        const dia = i + 1
-        const iso = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
-        const entradas = obligaciones.filter(o => o.fechaPrevista === iso)
-        return <div key={dia} className={`min-h-20 rounded-control p-1 text-left ${entradas.length ? 'border border-amber-300 bg-amber-50' : 'bg-fondo'}`}>
-          <span className="text-texto-suave">{dia}</span>
-          <div className="mt-1 space-y-1">{entradas.map(o => <button type="button" key={o.id} aria-pressed={seleccionada === o.id}
-            aria-label={`Modelo ${o.modelo}, ${o.periodo} ${o.ejercicio}, ${o.fechaPrevista}, ${o.estado}`}
-            onClick={() => seleccionar(o.id)} className={`block w-full rounded px-1 py-1 text-[10px] font-semibold ${seleccionada === o.id ? 'bg-acento text-white' : 'bg-tinta text-white'}`}>
-            <span className="block sm:inline">{o.modelo}</span><span className="block sm:inline"> {o.periodo}</span><span className="hidden text-[9px] sm:block">{o.estado === 'PRESENTADA' ? 'Presentada' : o.estado === 'LISTA' ? 'Lista' : 'Incompleta'}</span><span className="block text-[9px] sm:hidden">{o.estado === 'PRESENTADA' ? 'Pres.' : o.estado === 'LISTA' ? 'Lista' : 'Inc.'}</span>
-          </button>)}</div>
-        </div>
-      })}
+type Props = {
+  // Año y mes van juntos: el 4T vence en enero del año siguiente y la cuadrícula debe poder llegar ahí.
+  anio: number
+  mes: number
+  cambiarMes: (anio: number, mes: number) => void
+  obligaciones: ObligacionFiscal[]
+  seleccionar: (id: string) => void
+  seleccionada?: string
+}
+
+// Cuadrícula del Figma «Calendario_mes_modelo_303»: días en casillas, los que tienen vencimiento en violeta.
+// Si un día tiene varias obligaciones, la casilla selecciona la primera y la lista de la izquierda permite elegir cualquiera.
+export function CalendarioMes({ anio, mes, cambiarMes, obligaciones, seleccionar, seleccionada }: Props) {
+  const inicio = (new Date(anio, mes, 1).getDay() + 6) % 7
+  const dias = new Date(anio, mes + 1, 0).getDate()
+  const delDia = (dia: number) => obligaciones.filter(o => {
+    const f = partesFecha(o.fechaPrevista)
+    return f.anio === anio && f.mes === mes && f.dia === dia
+  })
+  const mover = (delta: number) => {
+    const destino = new Date(anio, mes + delta, 1)
+    cambiarMes(destino.getFullYear(), destino.getMonth())
+  }
+
+  return (
+    <div role="region" aria-label="Calendario mensual">
+      <div className="flex items-center justify-between">
+        <button type="button" aria-label="Mes anterior" onClick={() => mover(-1)} className="grid size-8 place-items-center rounded-full border border-borde text-tinta hover:bg-fondo"><ChevronLeft className="size-4" /></button>
+        <h3 className="text-lg font-bold text-tinta first-letter:uppercase">{MESES[mes]} {anio}</h3>
+        <button type="button" aria-label="Mes siguiente" onClick={() => mover(1)} className="grid size-8 place-items-center rounded-full border border-borde text-tinta hover:bg-fondo"><ChevronRight className="size-4" /></button>
+      </div>
+      <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-sm">
+        {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(dia => <span className="pb-1 text-xs text-texto-suave" key={dia}>{dia}</span>)}
+        {Array.from({ length: inicio }, (_, i) => <span key={`vacio-${i}`} />)}
+        {Array.from({ length: dias }, (_, i) => {
+          const dia = i + 1
+          const entradas = delDia(dia)
+          if (entradas.length === 0) {
+            return <span key={dia} className="grid aspect-square place-items-center rounded-control border border-borde text-tinta">{dia}</span>
+          }
+          const marcada = entradas.some(o => o.id === seleccionada)
+          return (
+            <button
+              type="button"
+              key={dia}
+              aria-pressed={marcada}
+              title={entradas.map(o => `Modelo ${o.modelo} · ${o.nombre}`).join('\n')}
+              aria-label={`${dia}: ${entradas.map(o => `Modelo ${o.modelo}`).join(', ')}`}
+              onClick={() => seleccionar(entradas[0].id)}
+              className={`grid aspect-square place-items-center rounded-control font-semibold text-white transition ${marcada ? 'bg-acento ring-2 ring-acento/30 ring-offset-2' : 'bg-acento/85 hover:bg-acento'}`}
+            >
+              {dia}
+            </button>
+          )
+        })}
+      </div>
     </div>
-  </div>
+  )
 }

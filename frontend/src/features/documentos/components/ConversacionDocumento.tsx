@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Send } from 'lucide-react'
 import { useAuth } from '../../../context/useAuth'
 import { obtenerDetalleError } from '../../../services/apiClient'
-import { formatearFechaHora } from '../../../utils/formato'
+import { formatearFecha } from '../../../utils/formato'
 import { enviarMensaje, EVENTO_CONVERSACIONES, marcarMensajesLeidos, obtenerMensajes, type MensajeDocumento } from '../mensajesApi'
 
 const LIMITE = 1000
@@ -17,12 +17,25 @@ export function AclaracionesDocumento({ documentoId, abrir = false }: { document
     )
 }
 
-export function ConversacionDocumento({ documentoId }: { documentoId: string }) {
+// `claseLista` fija el alto de la lista de mensajes: por defecto el de Buzón y bandeja; Mensajes y el panel
+// de chat del Calendario la estiran para ocupar su tarjeta.
+export function ConversacionDocumento({ documentoId, claseLista }: { documentoId: string; claseLista?: string }) {
     const { perfilActivo } = useAuth()
-    return <Hilo key={`${perfilActivo?.id}/${documentoId}`} documentoId={documentoId} usuarioId={perfilActivo?.id} />
+    return <Hilo key={`${perfilActivo?.id}/${documentoId}`} documentoId={documentoId} usuarioId={perfilActivo?.id} claseLista={claseLista} />
 }
 
-function Hilo({ documentoId, usuarioId }: { documentoId: string; usuarioId?: string }) {
+// Separador de día con la misma fecha local que la hora mostrada bajo cada burbuja.
+function etiquetaDia(iso: string) {
+    const fecha = new Date(iso)
+    const hoy = new Date()
+    const ayer = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 1)
+    if (fecha.toDateString() === hoy.toDateString()) return 'Hoy'
+    if (fecha.toDateString() === ayer.toDateString()) return 'Ayer'
+    return formatearFecha(iso)
+}
+const hora = (iso: string) => new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+
+function Hilo({ documentoId, usuarioId, claseLista = 'max-h-96 min-h-28' }: { documentoId: string; usuarioId?: string; claseLista?: string }) {
     const [mensajes, setMensajes] = useState<MensajeDocumento[]>()
     const [texto, setTexto] = useState('')
     const [error, setError] = useState('')
@@ -99,43 +112,48 @@ function Hilo({ documentoId, usuarioId }: { documentoId: string; usuarioId?: str
     }
 
     return (
-        <section aria-label="Conversación del documento" className="min-w-0 space-y-4">
-            <div ref={lista} role="log" aria-label="Mensajes" className="max-h-96 min-h-28 overflow-y-auto">
-                {errorCarga && <p role="alert" className="text-sm text-red-700">{errorCarga}</p>}
-                {!mensajes && !errorCarga && <p className="text-sm text-slate-500">Cargando mensajes…</p>}
-                {mensajes?.length === 0 && <p className="text-sm text-slate-500">Todavía no hay mensajes sobre este documento.</p>}
+        <section aria-label="Conversación del documento" className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
+            <div ref={lista} role="log" aria-label="Mensajes" className={`${claseLista} overflow-y-auto pr-1`}>
+                {errorCarga && <p role="alert" className="text-sm text-error">{errorCarga}</p>}
+                {!mensajes && !errorCarga && <p className="text-sm text-texto-suave">Cargando mensajes…</p>}
+                {mensajes?.length === 0 && <p className="text-sm text-texto-suave">Todavía no hay mensajes sobre este documento.</p>}
                 <ol className="flex flex-col gap-3">
-                    {mensajes?.map(mensaje => {
+                    {mensajes?.map((mensaje, indice) => {
                         const propio = mensaje.autorId === usuarioId
+                        const dia = etiquetaDia(mensaje.fecha)
+                        const nuevoDia = indice === 0 || etiquetaDia(mensajes[indice - 1].fecha) !== dia
                         return (
-                            <li key={mensaje.id} className={`max-w-[85%] ${propio ? 'self-end text-right' : 'self-start'}`}>
-                                <p className={`whitespace-pre-wrap rounded-2xl px-3 py-2 text-left text-sm [overflow-wrap:anywhere] ${propio ? 'bg-violet-700 text-white' : 'bg-slate-100 text-slate-900'}`}>
-                                    {mensaje.contenido}
-                                </p>
-                                <p className="mt-1 text-xs text-slate-600">
-                                    {mensaje.autor} · <time dateTime={mensaje.fecha}>{formatearFechaHora(mensaje.fecha)}</time>
-                                </p>
+                            <li key={mensaje.id} className="flex flex-col">
+                                {nuevoDia && <span className="mx-auto mb-2 rounded-pastilla bg-fondo px-3 py-0.5 text-[11px] font-medium text-texto-suave">{dia}</span>}
+                                <div className={`max-w-[80%] ${propio ? 'self-end text-right' : 'self-start'}`}>
+                                    <p className={`whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-left text-sm [overflow-wrap:anywhere] ${propio ? 'bg-acento text-white' : 'bg-fondo text-tinta'}`}>
+                                        {mensaje.contenido}
+                                    </p>
+                                    <p className="mt-1 px-1 text-[11px] text-texto-suave">
+                                        {propio ? '' : `${mensaje.autor} · `}<time dateTime={mensaje.fecha}>{hora(mensaje.fecha)}</time>
+                                    </p>
+                                </div>
                             </li>
                         )
                     })}
                 </ol>
             </div>
-            {mensajes && <form onSubmit={enviar} className="space-y-1">
-                <label htmlFor={campo} className="text-sm font-medium">Mensaje</label>
-                <div className="flex flex-wrap items-end gap-2">
-                    <textarea id={campo} rows={2} placeholder="Escribe un mensaje…" value={texto}
+            {mensajes && <form onSubmit={enviar} className="shrink-0 space-y-1">
+                <label htmlFor={campo} className="sr-only">Mensaje</label>
+                <div className="flex items-end gap-2">
+                    <textarea id={campo} rows={1} placeholder="Escribe un mensaje…" value={texto}
                         readOnly={enviando} aria-describedby={`${campo}-limite`} aria-invalid={Boolean(error)}
                         onChange={evento => { setTexto(evento.target.value); setError('') }}
-                        className="min-w-40 flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-violet-600 focus:outline-2 focus:outline-violet-600" />
+                        className="max-h-32 min-h-11 min-w-40 flex-1 resize-y rounded-[22px] border border-acento/50 bg-white px-4 py-2.5 text-sm text-tinta outline-none focus:border-acento focus:ring-2 focus:ring-acento/15" />
                     <button type="submit" disabled={enviando}
-                        className="flex items-center gap-2 rounded-full bg-violet-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+                        className="flex h-11 shrink-0 items-center gap-2 rounded-pastilla bg-acento px-5 text-sm font-semibold text-white transition-colors hover:bg-acento-hover disabled:opacity-60">
                         <Send aria-hidden="true" size={16} /> {enviando ? 'Enviando…' : 'Enviar'}
                     </button>
                 </div>
-                <p id={`${campo}-limite`} className={`text-xs ${texto.length > LIMITE ? 'text-red-700' : 'text-slate-600'}`}>
+                <p id={`${campo}-limite`} className={`px-1 text-[11px] ${texto.length > LIMITE ? 'text-error' : 'text-texto-suave'}`}>
                     {texto.length} / 1.000 caracteres
                 </p>
-                {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                {error && <p role="alert" className="text-sm text-error">{error}</p>}
             </form>}
         </section>
     )

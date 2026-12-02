@@ -1,22 +1,29 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { Calculator, CheckCircle2, ExternalLink, FileCheck2, FileText, ListChecks, RotateCcw, Search, Sparkles, X } from 'lucide-react'
+import { CalendarDays, Calculator, FileCheck2, Info, ListChecks, MessageCircle, Search } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
-import { PageHeader } from '../components/ui/PageHeader'
 import { Vacio } from '../components/ui/Vacio'
-import { btnPrimario, btnSecundario, card, etiqueta } from '../components/ui/estilos'
 import { obtenerDetalleError } from '../services/apiClient'
-import { formatearFecha, formatearFechaHora } from '../utils/formato'
 import { obtenerIniciales } from '../utils/usuarios'
-import { buscarEvidenciasChecklist, generarCalendario, marcarElementoAportado, obtenerCalendario, obtenerChecklist, revisarElementoChecklist, revisarVinculoEvidencia } from '../features/obligaciones/obligacionesApi'
-import type { CalendarioFiscal, ChecklistObligacion, ElementoChecklist, ObligacionFiscal, VinculoEvidenciaChecklist } from '../features/obligaciones/obligacionesApi'
+import { buscarEvidenciasChecklist, generarCalendario, obtenerCalendario, obtenerChecklist } from '../features/obligaciones/obligacionesApi'
+import type { CalendarioFiscal, ObligacionFiscal } from '../features/obligaciones/obligacionesApi'
 import { CalendarioMes } from '../features/obligaciones/CalendarioMes'
-import { obtenerOriginal } from '../features/documentos/documentosApi'
+import { DetalleObligacion } from '../features/obligaciones/DetalleObligacion'
+import { ResumenChecklist } from '../features/obligaciones/ResumenChecklist'
+import { SelectorPastilla } from '../components/ui/SelectorPastilla'
+import { MESES_CORTOS, colorPunto, estadoVencimiento, nombreTrimestre, partesFecha } from '../features/obligaciones/estadoObligacion'
+import { periodoDe, trimestreEnCurso } from '../features/inicio/trimestre'
+import { PanelChatAsesor } from '../features/documentos/components/PanelChatAsesor'
 
 type NavegacionCalendarioState = {
     obligacionId?: string
     ejercicio?: number
 } | null
+
+const TODO = 'todo'
+const tarjeta = 'rounded-[30px] border border-borde bg-tarjeta shadow-tarjeta'
+const pastilla = (activa: boolean) =>
+    `inline-flex h-9 items-center gap-1.5 rounded-pastilla border px-4 text-sm font-semibold transition-colors disabled:opacity-50 ${activa ? 'border-acento bg-acento-suave/60 text-acento' : 'border-borde bg-tarjeta text-tinta hover:bg-fondo'}`
 
 export function CalendarioFiscalPage() {
     const { autonomoId } = useParams()
@@ -38,11 +45,6 @@ export function CalendarioFiscalPage() {
     )
 }
 
-function Estado({ estado }: { estado: ObligacionFiscal['estado'] }) {
-    const estilo = estado === 'LISTA' ? 'bg-green-100 text-green-800' : estado === 'PRESENTADA' ? 'bg-slate-100 text-slate-600' : 'bg-amber-100 text-amber-800'
-    return <span className={`inline-block rounded-full px-2 py-1 text-[10px] font-bold ${estilo}`}>{estado === 'PENDIENTE' ? 'INCOMPLETA' : estado}</span>
-}
-
 function Contenido({
     id,
     ejercicio,
@@ -62,10 +64,13 @@ function Contenido({
     const [buscandoEvidencias, setBuscandoEvidencias] = useState(false)
     const [error, setError] = useState('')
     const [mensaje, setMensaje] = useState('')
-    const [vista, setVista] = useState<'listado' | 'calendario'>('listado')
+    const [vista, setVista] = useState<'lista' | 'mes'>('lista')
     const [mostrarPresentadas, setMostrarPresentadas] = useState<boolean | null>(null)
+    // id '' = el autónomo ha vuelto al resumen del checklist a propósito (distinto de «sin elegir»).
     const [seleccion, setSeleccion] = useState<{ inicial?: string; id?: string }>({ inicial: seleccionInicial })
-    const [mes, setMes] = useState(3)
+    const [periodoElegido, setPeriodoElegido] = useState<string | null>(null)
+    const [mesElegido, setMesElegido] = useState<{ anio: number; mes: number } | null>(null)
+    const [chatAbierto, setChatAbierto] = useState(false)
     const [version, setVersion] = useState(0)
 
     useEffect(() => {
@@ -92,12 +97,30 @@ function Contenido({
         }
     }
 
-    const mostrarPresentadasPorDefecto = Boolean(datos?.obligaciones.some(o => o.id === seleccionInicial && o.estado === 'PRESENTADA'))
-    const mostrarObligacionesPresentadas = mostrarPresentadas ?? mostrarPresentadasPorDefecto
-    const visibles = datos?.obligaciones.filter(o => mostrarObligacionesPresentadas || o.estado !== 'PRESENTADA') ?? []
+    const obligaciones = datos?.obligaciones ?? []
+    const inicial = obligaciones.find(o => o.id === seleccionInicial)
+
+    // Filtro de trimestre: solo los periodos que existen en los datos. Por defecto, el de la obligación que llega
+    // desde otra pantalla; si no, el trimestre en curso (si está en este ejercicio); si no, todo el año.
+    const periodos = [...new Set(obligaciones.map(o => o.periodo))].sort()
+    const enCurso = trimestreEnCurso(new Date())
+    const periodoPorDefecto = inicial?.periodo
+        ?? (enCurso.ejercicio === ejercicio && periodos.includes(periodoDe(enCurso)) ? periodoDe(enCurso) : TODO)
+    const periodo = periodoElegido ?? periodoPorDefecto
+    const delPeriodo = obligaciones.filter(o => periodo === TODO || o.periodo === periodo)
+
+    const mostrarObligacionesPresentadas = mostrarPresentadas ?? inicial?.estado === 'PRESENTADA'
+    const visibles = delPeriodo.filter(o => mostrarObligacionesPresentadas || o.estado !== 'PRESENTADA')
+    const presentadas = delPeriodo.filter(o => o.estado === 'PRESENTADA').length
+
     const seleccionId = seleccion.inicial === seleccionInicial ? seleccion.id ?? seleccionInicial : seleccionInicial
-    const seleccionada = visibles.find(o => o.id === seleccionId) ?? visibles[0]
-    const presentadas = datos?.obligaciones.filter(o => o.estado === 'PRESENTADA').length ?? 0
+    // El gestor siempre tiene una obligación abierta (la necesita «Buscar evidencias»); el autónomo empieza en el resumen.
+    const seleccionada = visibles.find(o => o.id === seleccionId) ?? (esGestor ? visibles[0] : undefined)
+    const seleccionar = (obligacionId: string) => setSeleccion({ inicial: seleccionInicial, id: obligacionId })
+
+    const primera = visibles[0] ? partesFecha(visibles[0].fechaPrevista) : null
+    const mesVista = mesElegido ?? (primera ? { anio: primera.anio, mes: primera.mes } : { anio: ejercicio, mes: 0 })
+
     const rutaPerfil = esGestor ? `/gestor/clientes/${id}/perfil-fiscal` : '/autonomo/perfil-fiscal'
     const actualizarObligacion = (actualizada: ObligacionFiscal) =>
         setDatos(actual => actual
@@ -125,532 +148,210 @@ function Contenido({
     const nombreCliente = datos?.nombreAutonomo ?? 'Cliente'
     const inicialesCliente = obtenerIniciales(nombreCliente) || 'CL'
     const hayIncompletas = visibles.some(o => o.estado !== 'PRESENTADA' && o.obligatoriosConfirmados < o.totalObligatorios)
+    const textoPeriodo = periodo === TODO ? `ejercicio ${ejercicio}` : `${nombreTrimestre(periodo)} ${ejercicio}`
 
     return (
-        <div className="min-h-screen bg-fondo px-4 py-7 text-tinta sm:px-8 lg:px-9">
-            {esGestor ? (
-                <>
-                    <Link to="/gestor/clientes" className="inline-block text-sm font-medium text-texto-suave hover:text-tinta">
-                        ← Volver al panel de clientes
-                    </Link>
-
-                    <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                        <div className="flex items-center gap-3.5">
-                            <span
-                                className="grid size-11 shrink-0 place-items-center rounded-xl bg-tinta text-sm font-bold text-white"
-                                aria-hidden="true"
-                            >
+        <div className="min-h-screen bg-fondo px-4 py-7 text-tinta sm:px-8 lg:px-9 lg:py-[50px]">
+            <div className="mx-auto max-w-[1160px]">
+                {esGestor ? (
+                    <>
+                        <Link to="/gestor/clientes" className="inline-block text-sm font-medium text-texto-suave hover:text-tinta">
+                            ← Volver al panel de clientes
+                        </Link>
+                        <div className="mt-5 flex items-center gap-3.5">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tinta text-sm font-bold text-white" aria-hidden="true">
                                 {inicialesCliente}
                             </span>
                             <div>
                                 <div className="flex flex-wrap items-center gap-2.5">
-                                    <h1 className="text-3xl font-bold text-tinta sm:text-[34px]">
-                                        {nombreCliente}
-                                    </h1>
-                                    {datos && (
-                                        hayIncompletas ? (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-aviso-fondo px-2.5 py-0.5 text-xs font-bold text-aviso">
-                                                ● Requiere atención
-                                            </span>
-                                        ) : (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-ok-fondo px-2.5 py-0.5 text-xs font-bold text-ok">
-                                                ● Sin incidencias
-                                            </span>
-                                        )
-                                    )}
+                                    <h1 className="text-3xl font-bold text-tinta sm:text-[34px]">{nombreCliente}</h1>
+                                    {datos && (hayIncompletas ? (
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-aviso-fondo px-2.5 py-0.5 text-xs font-bold text-aviso">● Requiere atención</span>
+                                    ) : (
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-ok-fondo px-2.5 py-0.5 text-xs font-bold text-ok">● Sin incidencias</span>
+                                    ))}
                                 </div>
-                                {datos?.perfil && (
-                                    <p className="mt-1 text-xs text-texto-suave">
-                                        IVA: {datos.perfil.regimenIva} · IRPF: {datos.perfil.regimenIrpf}
-                                    </p>
-                                )}
+                                {datos?.perfil && <p className="mt-1 text-xs text-texto-suave">IVA: {datos.perfil.regimenIva} · IRPF: {datos.perfil.regimenIrpf}</p>}
                             </div>
                         </div>
-                    </div>
-
-                    <nav
-                        aria-label="Secciones del cliente"
-                        className="mt-6 flex gap-6 overflow-x-auto border-b border-borde text-sm font-semibold"
-                    >
-                        <Link
-                            to={`/gestor/clientes/${id}/perfil-fiscal`}
-                            className="flex items-center gap-2 whitespace-nowrap pb-3 text-texto-suave hover:text-tinta"
-                        >
-                            <FileCheck2 className="size-4" aria-hidden="true" />
-                            Perfil fiscal
-                        </Link>
-                        <span className="flex items-center gap-2 whitespace-nowrap border-b-2 border-acento pb-3 text-tinta">
-                            <ListChecks className="size-4" aria-hidden="true" />
-                            Obligaciones y checklist
-                        </span>
-                        <Link
-                            to={`/gestor/clientes/${id}/estimacion`}
-                            className="flex items-center gap-2 whitespace-nowrap pb-3 text-texto-suave hover:text-tinta"
-                        >
-                            <Calculator className="size-4" aria-hidden="true" />
-                            Estimación
-                        </Link>
-                    </nav>
-                </>
-            ) : (
-                <PageHeader
-                    titulo="Calendario fiscal"
-                    subtitulo="Obligaciones previstas según el perfil fiscal anual configurado por el gestor"
-                    derecha={datos?.perfil && (
-                        <div className={`${card} max-w-sm p-4 text-sm`}>
-                            <p className={etiqueta}>Perfil fiscal {ejercicio} · Solo lectura</p>
-                            <p className="mt-2 font-semibold">IVA: {datos.perfil.regimenIva} · IRPF: {datos.perfil.regimenIrpf}</p>
-                            <Link to={rutaPerfil} className="mt-2 inline-block text-xs underline">Consultar perfil fiscal</Link>
-                        </div>
-                    )}
-                />
-            )}
-
-            <div className="my-6 flex flex-wrap items-center gap-3">
-                <div className={`${card} inline-flex gap-1 p-1`} aria-label="Ejercicio fiscal">
-                    {[2026, 2027].map(a => (
-                        <button
-                            type="button"
-                            key={a}
-                            disabled={generando}
-                            aria-pressed={a === ejercicio}
-                            className={a === ejercicio ? btnPrimario : btnSecundario}
-                            onClick={() => seleccionarEjercicio(a)}
-                        >
-                            Ejercicio {a}
-                        </button>
-                    ))}
-                </div>
-                {datos?.perfilConfigurado && (
-                    <>
-                        <div className={`${card} inline-flex gap-1 p-1`} aria-label="Vista de obligaciones">
-                            {(['listado', 'calendario'] as const).map(v => (
-                                <button
-                                    type="button"
-                                    key={v}
-                                    aria-pressed={vista === v}
-                                    className={vista === v ? btnPrimario : btnSecundario}
-                                    onClick={() => setVista(v)}
-                                >
-                                    {v === 'listado' ? 'Listado' : 'Calendario'}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="flex flex-wrap gap-2 sm:ml-auto">
-                            {esGestor && seleccionada && seleccionada.estado !== 'PRESENTADA' && (
-                                <button
-                                    type="button"
-                                    className={btnSecundario}
-                                    disabled={buscandoEvidencias || generando}
-                                    onClick={() => void buscarEvidencias()}
-                                >
-                                    <Search className="mr-2 inline size-4" aria-hidden="true" />
-                                    {buscandoEvidencias ? 'Buscando…' : 'Buscar evidencias'}
-                                </button>
-                            )}
-                            <button
-                                type="button"
-                                className={btnPrimario}
-                                disabled={generando || buscandoEvidencias}
-                                onClick={() => void generar()}
-                            >
-                                {generando ? 'Generando…' : 'Generar calendario'}
-                            </button>
-                        </div>
+                        <nav aria-label="Secciones del cliente" className="mt-6 flex gap-6 overflow-x-auto border-b border-borde text-sm font-semibold">
+                            <Link to={`/gestor/clientes/${id}/perfil-fiscal`} className="flex items-center gap-2 whitespace-nowrap pb-3 text-texto-suave hover:text-tinta">
+                                <FileCheck2 className="size-4" aria-hidden="true" /> Perfil fiscal
+                            </Link>
+                            <span className="flex items-center gap-2 whitespace-nowrap border-b-2 border-acento pb-3 text-tinta">
+                                <ListChecks className="size-4" aria-hidden="true" /> Obligaciones y checklist
+                            </span>
+                            <Link to={`/gestor/clientes/${id}/estimacion`} className="flex items-center gap-2 whitespace-nowrap pb-3 text-texto-suave hover:text-tinta">
+                                <Calculator className="size-4" aria-hidden="true" /> Estimación
+                            </Link>
+                        </nav>
                     </>
+                ) : (
+                    <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div>
+                            <h1 className="text-[34px] font-bold leading-tight text-tinta sm:text-[40px]">Mi trimestre</h1>
+                            <p className="mt-1 text-texto-suave">
+                                Vencimientos y documentos · {textoPeriodo}
+                                {datos?.perfil && <> · <Link to={rutaPerfil} className="underline underline-offset-2 hover:text-tinta">IVA {datos.perfil.regimenIva} · IRPF {datos.perfil.regimenIrpf}</Link></>}
+                            </p>
+                        </div>
+                        <button type="button" onClick={() => setChatAbierto(true)} className="inline-flex h-11 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-pastilla bg-tinta px-5 text-sm font-semibold text-white hover:bg-tinta-hover sm:self-auto">
+                            <MessageCircle className="size-4" aria-hidden="true" /> Chat con mi asesor
+                        </button>
+                    </header>
                 )}
-            </div>
 
-            <p className="mb-5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-                ⓘ {datos?.avisoFechas ?? 'Fechas configuradas para la demostración'}. Son ficticias y no representan plazos oficiales verificados de la AEAT. Las correspondencias fiscales son simplificaciones académicas. No se presentan declaraciones ante la AEAT.
-            </p>
-            {error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">{error}</p>}
-            {mensaje && <p role="status" className="mb-4 rounded-xl bg-green-50 p-3 text-green-800">{mensaje}</p>}
-            {cargando ? (
-                <p role="status">Cargando calendario fiscal…</p>
-            ) : datos && !datos.perfilConfigurado ? (
-                <section className={`${card} p-8 text-center`}>
-                    <h2 className="font-semibold">No hay perfil fiscal configurado para {ejercicio}</h2>
-                    <p className="mx-auto mt-3 max-w-xl text-sm text-texto-suave">Sin un perfil configurado no se generan obligaciones por suposición. Tu gestor debe configurarlo primero.</p>
-                    <Link to={rutaPerfil} className="mt-4 inline-block text-sm underline">Consultar perfil fiscal</Link>
-                </section>
-            ) : datos && (
-                <div className="grid items-start gap-5 lg:grid-cols-[2fr_3fr]">
-                    <section className={`${card} overflow-hidden`} aria-label="Obligaciones del ejercicio">
-                        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-borde p-4">
-                            <h2 className="font-semibold">{datos.obligaciones.length} obligaciones · {ejercicio}</h2>
+                <div className="my-6 flex flex-wrap items-center gap-2">
+                    <div className="inline-flex gap-1 rounded-pastilla border border-borde bg-tarjeta p-1" role="group" aria-label="Ejercicio fiscal">
+                        {[2026, 2027].map(a => (
+                            <button type="button" key={a} disabled={generando} aria-pressed={a === ejercicio} onClick={() => seleccionarEjercicio(a)}
+                                className={`h-8 rounded-pastilla px-4 text-sm font-semibold ${a === ejercicio ? 'bg-tinta text-white' : 'text-texto-suave hover:text-tinta'}`}>
+                                {a}
+                            </button>
+                        ))}
+                    </div>
+                    {datos?.perfilConfigurado && (
+                        <>
+                            <SelectorPastilla
+                                etiqueta="Periodo"
+                                valor={periodo}
+                                opciones={[{ valor: TODO, texto: 'Todo el año' }, ...periodos.map(p => ({ valor: p, texto: nombreTrimestre(p) }))]}
+                                onCambiar={valor => { setPeriodoElegido(valor); setMesElegido(null) }}
+                            />
                             {presentadas > 0 && (
-                                <button
-                                    type="button"
-                                    className="text-xs font-semibold text-acento-hover"
-                                    onClick={() => setMostrarPresentadas(v => !v)}
-                                >
+                                <button type="button" className={pastilla(mostrarObligacionesPresentadas)} aria-pressed={mostrarObligacionesPresentadas} onClick={() => setMostrarPresentadas(!mostrarObligacionesPresentadas)}>
                                     {mostrarObligacionesPresentadas ? 'Ocultar presentadas' : `Ver presentadas (${presentadas})`}
                                 </button>
                             )}
-                        </header>
-                        {vista === 'listado' ? (
-                            <ul aria-label="Listado de obligaciones">
-                                {visibles.map(o => (
-                                    <li key={o.id}>
-                                        <button
-                                            type="button"
-                                            aria-pressed={seleccionada?.id === o.id}
-                                            onClick={() => setSeleccion({ inicial: seleccionInicial, id: o.id })}
-                                            className={`flex w-full items-start gap-4 border-b border-borde p-4 text-left ${seleccionada?.id === o.id ? 'border-l-2 border-l-acento bg-fondo' : 'hover:bg-fondo'}`}
-                                        >
-                                            <time dateTime={o.fechaPrevista} className="w-20 shrink-0 text-xs font-semibold">
-                                                {formatearFecha(`${o.fechaPrevista}T12:00:00`)}
-                                            </time>
-                                            <span className="min-w-0 flex-1">
-                                                <strong className="text-sm">Mod. {o.modelo} · {o.periodo} · {o.ejercicio}</strong>
-                                                <span className="mt-1 block text-xs text-texto-suave">{o.nombre}</span>
-                                                <span className="mt-1 block text-xs font-semibold text-texto-suave">
-                                                    {o.obligatoriosConfirmados}/{o.totalObligatorios} obligatorios confirmados
-                                                </span>
-                                            </span>
-                                            <span className="flex shrink-0 flex-col items-end gap-1">
-                                                <Estado estado={o.estado} />
-                                                <span className="text-[10px] text-texto-suave">{o.fechaPrevista}</span>
-                                            </span>
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : (
-                            <>
-                                <div className="p-4 pb-0">
-                                    <label className="text-sm">
-                                        Mes
-                                        <select
-                                            className="ml-3 rounded-control border border-borde bg-fondo p-2"
-                                            value={mes}
-                                            onChange={e => setMes(Number(e.target.value))}
-                                        >
-                                            {Array.from({ length: 13 }, (_, n) => (
-                                                <option value={n} key={n}>
-                                                    {new Date(ejercicio, n, 1).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </label>
-                                </div>
-                                <CalendarioMes
-                                    ejercicio={ejercicio}
-                                    mes={mes}
-                                    obligaciones={visibles}
-                                    seleccionar={id => setSeleccion({ inicial: seleccionInicial, id })}
-                                    seleccionada={seleccionada?.id}
-                                />
-                            </>
-                        )}
-                        {visibles.length === 0 && (
-                            <Vacio texto={datos.obligaciones.length ? 'Todas las obligaciones están presentadas. Puedes mostrarlas con «Ver presentadas».' : 'Todavía no hay obligaciones generadas. Pulsa «Generar calendario».'} />
-                        )}
-                    </section>
-                    {seleccionada && id ? (
-                        <Detalle
-                            key={`${seleccionada.id}-${version}`}
-                            autonomoId={id}
-                            obligacionId={seleccionada.id}
-                            esGestor={esGestor}
-                            onActualizado={actualizarObligacion}
-                        />
-                    ) : (
-                        <section className={`${card} p-6`}>
-                            <Vacio texto="Selecciona una obligación para consultar su detalle." />
-                        </section>
+                            <div className="flex flex-wrap gap-2 sm:ml-auto">
+                                {esGestor && seleccionada && seleccionada.estado !== 'PRESENTADA' && (
+                                    <button type="button" className={pastilla(false)} disabled={buscandoEvidencias || generando} onClick={() => void buscarEvidencias()}>
+                                        <Search className="size-4" aria-hidden="true" /> {buscandoEvidencias ? 'Buscando…' : 'Buscar evidencias'}
+                                    </button>
+                                )}
+                                <button type="button" disabled={generando || buscandoEvidencias} onClick={() => void generar()}
+                                    className="inline-flex h-9 items-center rounded-pastilla bg-acento px-4 text-sm font-semibold text-white hover:bg-acento-hover disabled:opacity-50">
+                                    {generando ? 'Generando…' : 'Generar calendario'}
+                                </button>
+                            </div>
+                        </>
                     )}
                 </div>
+
+                <p className="mb-5 flex items-start gap-2 text-xs text-texto-suave">
+                    <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
+                    {datos?.avisoFechas ?? 'Fechas configuradas para la demostración'}. Son ficticias y no representan plazos oficiales verificados de la AEAT. Las correspondencias fiscales son simplificaciones académicas. No se presentan declaraciones ante la AEAT.
+                </p>
+                {error && <p role="alert" className="mb-4 rounded-control bg-error-fondo p-4 text-sm text-error">{error}</p>}
+                {mensaje && <p role="status" className="mb-4 rounded-control bg-ok-fondo p-3 text-sm text-ok">{mensaje}</p>}
+
+                {cargando ? (
+                    <p role="status" className="text-texto-suave">Cargando calendario fiscal…</p>
+                ) : datos && !datos.perfilConfigurado ? (
+                    <section className={`${tarjeta} p-8 text-center`}>
+                        <h2 className="font-semibold">No hay perfil fiscal configurado para {ejercicio}</h2>
+                        <p className="mx-auto mt-3 max-w-xl text-sm text-texto-suave">Sin un perfil configurado no se generan obligaciones por suposición. Tu gestor debe configurarlo primero.</p>
+                        <Link to={rutaPerfil} className="mt-4 inline-block text-sm underline">Consultar perfil fiscal</Link>
+                    </section>
+                ) : datos && (
+                    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                        <section className={`${tarjeta} p-6`} aria-label="Próximos vencimientos">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div className="flex items-center gap-3">
+                                    <span className="grid size-10 place-items-center rounded-control bg-acento-suave text-acento" aria-hidden="true"><CalendarDays className="size-5" /></span>
+                                    <div>
+                                        <h2 className="text-lg font-bold text-tinta">Próximos vencimientos</h2>
+                                        <p className="text-[13px] text-texto-suave">{visibles.length} obligacion{visibles.length === 1 ? '' : 'es'} · {textoPeriodo}</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-2" role="group" aria-label="Vista de obligaciones">
+                                    <button type="button" aria-pressed={vista === 'lista'} className={pastilla(vista === 'lista')} onClick={() => setVista('lista')}>Lista</button>
+                                    <button type="button" aria-pressed={vista === 'mes'} className={pastilla(vista === 'mes')} onClick={() => setVista('mes')}>Mes</button>
+                                </div>
+                            </div>
+
+                            {visibles.length === 0 ? (
+                                <div className="mt-4">
+                                    <Vacio texto={delPeriodo.length ? 'Todas las obligaciones de este periodo están presentadas. Puedes mostrarlas con «Ver presentadas».' : obligaciones.length ? 'No hay obligaciones en este periodo.' : 'Todavía no hay obligaciones generadas. Pulsa «Generar calendario».'} />
+                                </div>
+                            ) : vista === 'lista' ? (
+                                <ul aria-label="Listado de obligaciones" className="mt-4 divide-y divide-borde">
+                                    {visibles.map(o => {
+                                        const f = partesFecha(o.fechaPrevista)
+                                        const estado = estadoVencimiento(o)
+                                        const actual = seleccionada?.id === o.id
+                                        return (
+                                            <li key={o.id}>
+                                                <button type="button" aria-pressed={actual} onClick={() => seleccionar(o.id)}
+                                                    className={`flex w-full items-center gap-4 rounded-[16px] px-3 py-3.5 text-left transition-colors ${actual ? 'bg-acento-suave/60' : 'hover:bg-fondo'}`}>
+                                                    <time dateTime={o.fechaPrevista} className="w-12 shrink-0 text-center leading-none">
+                                                        <span className="block text-2xl font-bold text-tinta">{f.dia}</span>
+                                                        <span className="mt-1 block text-xs uppercase text-texto-suave">{MESES_CORTOS[f.mes]}</span>
+                                                    </time>
+                                                    <span className="min-w-0 flex-1">
+                                                        <span className="block truncate font-semibold text-tinta">Modelo {o.modelo} • {o.nombre}</span>
+                                                        <span className="mt-0.5 block text-xs text-texto-suave">{nombreTrimestre(o.periodo)} • {o.ejercicio}</span>
+                                                    </span>
+                                                    <span className={`shrink-0 rounded-pastilla px-2.5 py-1 text-[11px] font-semibold ${estado.clase}`}>{estado.texto}</span>
+                                                </button>
+                                            </li>
+                                        )
+                                    })}
+                                </ul>
+                            ) : (
+                                <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                                    <ul aria-label="Listado de obligaciones" className="space-y-1">
+                                        {visibles.map(o => {
+                                            const f = partesFecha(o.fechaPrevista)
+                                            const actual = seleccionada?.id === o.id
+                                            return (
+                                                <li key={o.id}>
+                                                    <button type="button" aria-pressed={actual} onClick={() => { seleccionar(o.id); setMesElegido({ anio: f.anio, mes: f.mes }) }}
+                                                        className={`flex w-full items-start gap-3 rounded-[12px] px-2.5 py-2 text-left ${actual ? 'bg-acento-suave/60' : 'hover:bg-fondo'}`}>
+                                                        <span className={`mt-1.5 size-2 shrink-0 rounded-full ${colorPunto(o)}`} aria-hidden="true" />
+                                                        <span className="min-w-0">
+                                                            <span className="block text-sm font-semibold text-tinta">Modelo {o.modelo}</span>
+                                                            <span className="block text-xs text-texto-suave">{f.dia} {MESES_CORTOS[f.mes]} · {estadoVencimiento(o).texto}</span>
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            )
+                                        })}
+                                    </ul>
+                                    <CalendarioMes
+                                        anio={mesVista.anio}
+                                        mes={mesVista.mes}
+                                        cambiarMes={(anio, mes) => setMesElegido({ anio, mes })}
+                                        obligaciones={visibles}
+                                        seleccionar={seleccionar}
+                                        seleccionada={seleccionada?.id}
+                                    />
+                                </div>
+                            )}
+                        </section>
+
+                        {seleccionada && id ? (
+                            <DetalleObligacion
+                                key={`${seleccionada.id}-${version}`}
+                                autonomoId={id}
+                                obligacionId={seleccionada.id}
+                                esGestor={esGestor}
+                                onActualizado={actualizarObligacion}
+                                onVolver={esGestor ? undefined : () => setSeleccion({ inicial: seleccionInicial, id: '' })}
+                            />
+                        ) : esGestor ? (
+                            <section className={`${tarjeta} p-6`}>
+                                <Vacio texto="Selecciona una obligación para consultar su detalle." />
+                            </section>
+                        ) : (
+                            <ResumenChecklist obligaciones={visibles} seleccionar={seleccionar} />
+                        )}
+                    </div>
+                )}
+            </div>
+            {chatAbierto && !esGestor && (
+                <PanelChatAsesor contexto={`Calendario · ${textoPeriodo}`} onCerrar={() => setChatAbierto(false)} />
             )}
         </div>
     )
-}
-
-function Detalle({
-    autonomoId,
-    obligacionId,
-    esGestor,
-    onActualizado,
-}: {
-    autonomoId: string
-    obligacionId: string
-    esGestor: boolean
-    onActualizado: (obligacion: ObligacionFiscal) => void
-}) {
-    const [detalle, setDetalle] = useState<ChecklistObligacion | null>(null)
-    const [error, setError] = useState('')
-    const [mensaje, setMensaje] = useState('')
-    const [procesando, setProcesando] = useState<string | null>(null)
-    const [abriendoDocumentoId, setAbriendoDocumentoId] = useState<string | null>(null)
-
-    useEffect(() => {
-        const controller = new AbortController()
-        obtenerChecklist(autonomoId, obligacionId, controller.signal)
-            .then(r => { if (!controller.signal.aborted) setDetalle(r) })
-            .catch(e => { if (!controller.signal.aborted) setError(obtenerDetalleError(e) ?? 'No se ha podido consultar el checklist.') })
-        return () => controller.abort()
-    }, [autonomoId, obligacionId])
-
-    async function cambiar(elemento: ElementoChecklist, accion: 'marcar' | 'desmarcar' | 'confirmar' | 'pendiente') {
-        setProcesando(elemento.id); setError(''); setMensaje('')
-        try {
-            const actualizado = esGestor
-                ? await revisarElementoChecklist(autonomoId, obligacionId, elemento.id, accion === 'confirmar')
-                : await marcarElementoAportado(autonomoId, obligacionId, elemento.id, accion === 'marcar')
-            setDetalle(actualizado)
-            onActualizado(actualizado.obligacion)
-        } catch (e) {
-            setError(obtenerDetalleError(e) ?? 'No se ha podido actualizar el elemento del checklist.')
-        } finally {
-            setProcesando(null)
-        }
-    }
-
-    async function cambiarEvidencia(vinculo: VinculoEvidenciaChecklist, accion: 'confirmar' | 'rechazar' | 'retirar') {
-        setProcesando(vinculo.id); setError(''); setMensaje('')
-        try {
-            const actualizado = await revisarVinculoEvidencia(autonomoId, obligacionId, vinculo.id, accion)
-            setDetalle(actualizado)
-            onActualizado(actualizado.obligacion)
-            setMensaje(accion === 'confirmar'
-                ? 'Evidencia confirmada por el gestor.'
-                : accion === 'rechazar'
-                    ? 'Propuesta rechazada; ya no cuenta como evidencia.'
-                    : 'Vinculación retirada; se ha recalculado el checklist.')
-        } catch (e) {
-            setError(obtenerDetalleError(e) ?? 'No se ha podido actualizar la evidencia.')
-            try {
-                const actualizado = await obtenerChecklist(autonomoId, obligacionId)
-                setDetalle(actualizado)
-                onActualizado(actualizado.obligacion)
-            } catch {
-                // Se conserva el error de la decisión original.
-            }
-        } finally {
-            setProcesando(null)
-        }
-    }
-
-    async function abrirDocumento(vinculo: VinculoEvidenciaChecklist) {
-        const ventana = window.open('', '_blank')
-        if (!ventana) {
-            setError('Permite las ventanas emergentes para abrir el documento vinculado.')
-            return
-        }
-
-        setAbriendoDocumentoId(vinculo.id); setError('')
-        try {
-            const archivo = await obtenerOriginal(vinculo.documentoId)
-            const url = URL.createObjectURL(archivo)
-            ventana.location.href = url
-            window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
-        } catch (e) {
-            ventana.close()
-            setError(obtenerDetalleError(e) ?? 'No se ha podido abrir el documento vinculado.')
-        } finally {
-            setAbriendoDocumentoId(null)
-        }
-    }
-
-    const o = detalle?.obligacion
-    const porcentaje = detalle && detalle.totalObligatorios > 0
-        ? Math.round(detalle.obligatoriosConfirmados * 100 / detalle.totalObligatorios)
-        : 0
-
-    return (
-        <section className={`${card} p-6`} aria-label="Detalle de obligación">
-            {error && <p role="alert" className="mb-4 rounded-control bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-            {mensaje && <p role="status" className="mb-4 rounded-control bg-green-50 p-3 text-sm text-green-800">{mensaje}</p>}
-            {!o ? (
-                <p role="status">Cargando checklist…</p>
-            ) : (
-                <>
-                    <div className="flex items-start justify-between gap-3">
-                        <div>
-                            <p className="text-xs text-texto-suave">Modelo {o.modelo} · {o.periodo} {o.ejercicio}</p>
-                            <h2 className="mt-2 text-2xl font-bold">{o.nombre}</h2>
-                        </div>
-                        <Estado estado={o.estado} />
-                    </div>
-                    <dl className="my-6 grid grid-cols-2 gap-5 border-b border-borde pb-6 sm:grid-cols-4">
-                        {[['Modelo', o.modelo], ['Ejercicio', o.ejercicio], ['Periodo', o.periodo], ['Fecha prevista', formatearFecha(`${o.fechaPrevista}T12:00:00`)]].map(([nombre, valor]) => (
-                            <div key={nombre}>
-                                <dt className={etiqueta}>{nombre}</dt>
-                                <dd className="mt-2 text-sm font-bold">{valor}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                    {o.estado === 'LISTA' && (
-                        <p className="mb-5 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-900">
-                            LISTA: todos los elementos obligatorios están confirmados. No significa que se haya presentado; GESTIO no envía información a la AEAT.
-                        </p>
-                    )}
-                    {o.estado === 'PRESENTADA' && (
-                        <p className="mb-5 rounded-xl bg-slate-50 p-3 text-sm">
-                            Obligación presentada: el checklist es de solo lectura. GESTIO no envía declaraciones a la AEAT.
-                        </p>
-                    )}
-                    <p className="mb-4 rounded-xl bg-blue-50 p-3 text-xs text-blue-900">
-                        {detalle.avisoPlantilla} {detalle.avisoFechas}; no se presentan declaraciones a la AEAT.
-                    </p>
-                    <div className="mb-4 flex items-center justify-between text-xs text-texto-suave">
-                        <h3 className={etiqueta}>Checklist de preparación</h3>
-                        <span>{detalle.obligatoriosConfirmados}/{detalle.totalObligatorios} obligatorios confirmados</span>
-                    </div>
-                    <div
-                        role="progressbar"
-                        aria-label="Progreso de elementos obligatorios"
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={porcentaje}
-                        className="mb-5 h-2 overflow-hidden rounded-full bg-borde"
-                    >
-                        <div className="h-full rounded-full bg-tinta transition-all" style={{ width: `${porcentaje}%` }} />
-                    </div>
-                    <ul className="divide-y divide-borde">
-                        {detalle.elementos.map(elemento => {
-                            const evidenciaConfirmada = elemento.evidencias.some(e => e.estado === 'CONFIRMADA')
-                            return (
-                            <li key={elemento.id} className="py-4 first:pt-0 last:pb-0">
-                                <div className="flex items-start gap-3">
-                                    <span
-                                        aria-hidden="true"
-                                        className={`mt-1 h-3 w-3 shrink-0 rounded-sm ${elemento.estado === 'CONFIRMADO' ? 'bg-green-600' : elemento.estado === 'APORTADO' ? 'bg-amber-400' : 'border-2 border-borde'}`}
-                                    />
-                                    <div className="min-w-0 flex-1">
-                                        <p className="font-semibold text-sm">
-                                            {elemento.descripcion}{' '}
-                                            <span className="ml-1 rounded bg-fondo px-1.5 py-0.5 text-[9px] uppercase">
-                                                {elemento.obligatorio ? 'Obligatorio' : 'Opcional'}
-                                            </span>
-                                        </p>
-                                        <p className={`mt-1 text-xs ${elemento.estado === 'CONFIRMADO' ? 'text-green-700' : elemento.estado === 'APORTADO' ? 'text-amber-700' : 'text-texto-suave'}`}>
-                                            {textoEstado(elemento)}
-                                        </p>
-                                        {elemento.historial.length > 0 && (
-                                            <details className="mt-2 text-xs text-texto-suave">
-                                                <summary className="cursor-pointer">Historial ({elemento.historial.length})</summary>
-                                                <ol className="mt-2 space-y-2 pl-4">
-                                                    {elemento.historial.map(c => (
-                                                        <li key={c.id}>
-                                                            {c.usuario} · {c.estadoAnterior} → {c.estadoNuevo} · {formatearFechaHora(c.fecha)} ({c.origen === 'GESTOR' ? 'revisión del gestor' : c.origen === 'VINCULACION_EVIDENCIA' ? 'evidencia documental' : 'marca manual'})
-                                                        </li>
-                                                    ))}
-                                                </ol>
-                                            </details>
-                                        )}
-                                        {elemento.evidencias.length > 0 && (
-                                            <div className="mt-3 space-y-3">
-                                                {elemento.evidencias.map(vinculo => {
-                                                    const propuesta = vinculo.estado === 'PROPUESTA'
-                                                    const confirmada = vinculo.estado === 'CONFIRMADA'
-                                                    const colores = propuesta
-                                                        ? 'border-violet-200 bg-violet-50 text-violet-950'
-                                                        : confirmada
-                                                            ? 'border-green-200 bg-green-50 text-green-950'
-                                                            : 'border-borde bg-fondo text-texto-suave'
-                                                    return (
-                                                        <article key={vinculo.id} className={`rounded-xl border p-3 ${colores}`}>
-                                                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                                                <p className="flex items-center gap-1.5 text-xs font-bold">
-                                                                    {propuesta
-                                                                        ? <><Sparkles className="size-3.5" aria-hidden="true" /> Propuesta de GESTIO · pendiente de confirmación</>
-                                                                        : confirmada
-                                                                            ? <><CheckCircle2 className="size-3.5" aria-hidden="true" /> Evidencia documental verificada</>
-                                                                            : <><X className="size-3.5" aria-hidden="true" /> {vinculo.estado === 'RECHAZADA' ? 'Propuesta rechazada' : 'Vinculación retirada'}</>}
-                                                                </p>
-                                                                <span className="rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-semibold">{vinculo.estado}</span>
-                                                            </div>
-                                                            <button
-                                                                type="button"
-                                                                disabled={abriendoDocumentoId === vinculo.id}
-                                                                onClick={() => void abrirDocumento(vinculo)}
-                                                                className="mt-2 inline-flex items-center gap-1.5 text-left text-xs font-semibold underline decoration-current underline-offset-2 disabled:opacity-60"
-                                                            >
-                                                                <FileText className="size-3.5 shrink-0" aria-hidden="true" />
-                                                                {abriendoDocumentoId === vinculo.id ? 'Abriendo documento…' : vinculo.nombreArchivo}
-                                                                <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
-                                                            </button>
-                                                            <p className="mt-1 text-[11px] opacity-80">
-                                                                Categoría {vinculo.categoriaDocumento}
-                                                                {vinculo.fechaEmision && ` · emitido el ${formatearFecha(`${vinculo.fechaEmision}T12:00:00`)}`}
-                                                                {' · coincidencia por categoría y periodo'}
-                                                            </p>
-                                                            {confirmada && vinculo.confirmadaPor && vinculo.fechaConfirmacion && (
-                                                                <p className="mt-1 text-[11px] font-medium">
-                                                                    Confirmada por {vinculo.confirmadaPor} · {formatearFechaHora(vinculo.fechaConfirmacion)}
-                                                                </p>
-                                                            )}
-                                                            <details className="mt-2 text-[11px] opacity-80">
-                                                                <summary className="cursor-pointer">Historial de evidencia ({vinculo.historial.length})</summary>
-                                                                <ol className="mt-1 space-y-1 pl-4">
-                                                                    {vinculo.historial.map(c => (
-                                                                        <li key={c.id}>
-                                                                            {c.usuario} · {c.estadoAnterior ? `${c.estadoAnterior} → ` : ''}{c.estadoNuevo} · {formatearFechaHora(c.fecha)}
-                                                                        </li>
-                                                                    ))}
-                                                                </ol>
-                                                            </details>
-                                                            {esGestor && o.estado !== 'PRESENTADA' && (
-                                                                <div className="mt-3 flex flex-wrap gap-2">
-                                                                    {propuesta && <>
-                                                                        <button type="button" className="rounded-control bg-violet-700 px-3 py-1.5 text-[11px] font-semibold text-white disabled:opacity-50" disabled={procesando !== null} onClick={() => void cambiarEvidencia(vinculo, 'confirmar')}>
-                                                                            {procesando === vinculo.id ? 'Guardando…' : 'Confirmar evidencia'}
-                                                                        </button>
-                                                                        <button type="button" className="rounded-control border border-violet-300 bg-white px-3 py-1.5 text-[11px] font-semibold disabled:opacity-50" disabled={procesando !== null} onClick={() => void cambiarEvidencia(vinculo, 'rechazar')}>
-                                                                            Rechazar
-                                                                        </button>
-                                                                    </>}
-                                                                    {confirmada && <button type="button" className="inline-flex items-center gap-1 rounded-control border border-green-300 bg-white px-3 py-1.5 text-[11px] font-semibold disabled:opacity-50" disabled={procesando !== null} onClick={() => void cambiarEvidencia(vinculo, 'retirar')}>
-                                                                        <RotateCcw className="size-3" aria-hidden="true" /> Retirar evidencia
-                                                                    </button>}
-                                                                </div>
-                                                            )}
-                                                        </article>
-                                                    )
-                                                })}
-                                            </div>
-                                        )}
-                                    </div>
-                                    {o.estado !== 'PRESENTADA' && (esGestor ? (
-                                        <button
-                                            type="button"
-                                            className="rounded-control bg-green-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"
-                                            disabled={procesando !== null || (elemento.estado === 'CONFIRMADO' && evidenciaConfirmada)}
-                                            title={elemento.estado === 'CONFIRMADO' && evidenciaConfirmada ? 'Retira primero la evidencia confirmada.' : undefined}
-                                            onClick={() => void cambiar(elemento, elemento.estado === 'CONFIRMADO' ? 'pendiente' : 'confirmar')}
-                                        >
-                                            {procesando === elemento.id ? 'Guardando…' : elemento.estado === 'CONFIRMADO' ? 'A pendiente' : 'Confirmar'}
-                                        </button>
-                                    ) : (
-                                        elemento.estado !== 'CONFIRMADO' && (
-                                            <button
-                                                type="button"
-                                                className={btnSecundario}
-                                                disabled={procesando !== null}
-                                                onClick={() => void cambiar(elemento, elemento.estado === 'APORTADO' ? 'desmarcar' : 'marcar')}
-                                            >
-                                                {procesando === elemento.id ? 'Guardando…' : elemento.estado === 'APORTADO' ? 'Desmarcar' : 'Marcar aportado'}
-                                            </button>
-                                        )
-                                    ))}
-                                </div>
-                            </li>
-                        )})}
-                    </ul>
-                </>
-            )}
-        </section>
-    )
-}
-
-function textoEstado(elemento: ElementoChecklist): string {
-    if (elemento.estado === 'CONFIRMADO' && elemento.origen === 'VINCULACION_EVIDENCIA') {
-        return `Confirmado por evidencia documental · ${elemento.usuarioUltimoCambio ?? 'gestor'} · ${elemento.fechaUltimoCambio ? formatearFechaHora(elemento.fechaUltimoCambio) : ''}`
-    }
-    if (elemento.estado === 'CONFIRMADO') return `Confirmado · revisión del gestor ${elemento.usuarioUltimoCambio ?? ''} · ${elemento.fechaUltimoCambio ? formatearFechaHora(elemento.fechaUltimoCambio) : ''}`
-    if (elemento.estado === 'APORTADO') return `Aportado, pendiente de revisión · marca manual de ${elemento.usuarioUltimoCambio ?? ''} · ${elemento.fechaUltimoCambio ? formatearFechaHora(elemento.fechaUltimoCambio) : ''}`
-    if (elemento.origen === 'GESTOR') return `Pendiente · devuelto por ${elemento.usuarioUltimoCambio ?? 'el gestor'} · ${elemento.fechaUltimoCambio ? formatearFechaHora(elemento.fechaUltimoCambio) : ''}`
-    return 'Pendiente'
 }

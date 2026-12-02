@@ -107,7 +107,7 @@ export function BarraLateral() {
                 onClick={(evento) => (evento.target as HTMLElement).closest('a') && setAbierta(false)}
                 className={`fixed inset-y-0 left-0 z-40 flex w-[205px] shrink-0 flex-col overflow-y-auto px-3 pb-6 pt-16 text-white transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 ${
                     abierta ? 'translate-x-0' : 'invisible -translate-x-full md:visible'
-                } ${esGestor ? 'bg-degradado-gestio' : 'bg-tinta'}`}
+                } bg-degradado-gestio`}
             >
                 <ul className="flex flex-col gap-[25px]">
                     {enlaces.map(({ ruta, texto, icono: IconoEnlace }) => (
