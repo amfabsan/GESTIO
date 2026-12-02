@@ -127,7 +127,7 @@ export function ContactosPage() {
   )
 
   return (
-    <section className="space-y-5">
+    <section className="min-h-screen space-y-5 bg-fondo px-4 py-7 text-tinta sm:px-8 lg:px-9">
       <PageHeader
         titulo="Contactos"
         subtitulo="Tu agenda de clientes y proveedores para reutilizarla al crear facturas"

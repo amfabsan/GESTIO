@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Clock } from 'lucide-react'
+import type { NavegacionEstimacionState } from '../../features/inicio/trimestre'
 import { useAuth } from '../../context/useAuth'
 import { btnPrimario, btnSecundario, card } from '../../components/ui/estilos'
 import { useEstimacion } from '../../features/estimacion/hooks/useEstimacion'
@@ -7,8 +9,10 @@ import { VistaEstimacion } from '../../features/estimacion/components/VistaEstim
 
 export function EstimacionPage() {
     const { perfilActivo } = useAuth()
-    const [ejercicio] = useState(2026)
-    const [trimestre, setTrimestre] = useState(2)
+    // Inicio enlaza aquí con el trimestre que enseña; sin estado se mantiene el 2T 2026 de la demo.
+    const navState = useLocation().state as NavegacionEstimacionState
+    const [ejercicio] = useState(navState?.ejercicio ?? 2026)
+    const [trimestre, setTrimestre] = useState(navState?.trimestre ?? 2)
 
     const { estimacion, cargando, error, procesando, actualizarInclusion } = useEstimacion(
         perfilActivo?.id,

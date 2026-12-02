@@ -1,46 +1,71 @@
-import { Link } from 'react-router-dom'
-import type { ComponentType } from 'react'
-import { ArrowRight, CalendarDays, FileText, Inbox, UserRound } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { useAuth } from '../../context/useAuth'
+import { useDocumentos } from '../../features/documentos/hooks/useDocumentos'
+import { useEstimacion } from '../../features/estimacion/hooks/useEstimacion'
+import { useObligacionesDelPeriodo, useVinculacionActiva } from '../../features/inicio/hooks/useResumenInicio'
+import { periodoDe, trimestreEnCurso } from '../../features/inicio/trimestre'
+import {
+  SeccionIngresosGastos,
+  TarjetaAsesoria,
+  TarjetaChecklist,
+  TarjetaDocumentosRecientes,
+  TarjetaPagoTrimestre,
+  TarjetaPorRevisar,
+} from '../../features/inicio/components/TarjetasInicio'
 
-// Rediseño: se quitaron los datos inventados (gestor «Pedro Sánchez», «3 documentos», «Al día» y un botón sin
-// acción). Inicio solo muestra datos reales del perfil y accesos a pantallas que existen.
-const ACCESOS: { ruta: string; titulo: string; texto: string; icono: ComponentType<{ className?: string }> }[] = [
-  { ruta: '/autonomo/buzon', titulo: 'Buzón', texto: 'Sube facturas y tickets para que tu asesoría los valide.', icono: Inbox },
-  { ruta: '/autonomo/calendario', titulo: 'Calendario', texto: 'Consulta tus obligaciones y plazos fiscales.', icono: CalendarDays },
-  { ruta: '/autonomo/facturas', titulo: 'Facturas', texto: 'Crea, revisa y emite tus facturas.', icono: FileText },
-  { ruta: '/autonomo/perfil-fiscal', titulo: 'Perfil fiscal', texto: 'Revisa tus datos fiscales.', icono: UserRound },
-]
-
+// Inicio según el Figma «Home» con datos reales: cada tarjeta lee una API que ya existe y,
+// si no hay dato, lo dice («Sin calcular», «Sin asesoría vinculada»…) en lugar de inventarlo.
 export function InicioPage() {
   const { perfilActivo } = useAuth()
+  const [periodo] = useState(() => trimestreEnCurso(new Date()))
+
+  const estimacion = useEstimacion(perfilActivo?.id, periodo.ejercicio, periodo.trimestre)
+  const documentos = useDocumentos(perfilActivo?.id)
+  const obligaciones = useObligacionesDelPeriodo(perfilActivo?.id, periodo.ejercicio, periodoDe(periodo))
+  const asesoria = useVinculacionActiva()
+
+  const idsDocumentosBuzon = useMemo(() => new Set(documentos.documentos.map(d => d.id)), [documentos.documentos])
+  const modelo303 = obligaciones.datos.find(o => o.modelo === '303')
+  const plazo = modelo303
+    ? new Date(`${modelo303.fechaPrevista}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '')
+    : null
+  const nombre = perfilActivo?.nombre.trim()
 
   return (
     <div className="min-h-screen bg-fondo px-4 py-7 text-tinta sm:px-8 lg:px-9 lg:py-[50px]">
-      <section className="mb-8 max-w-3xl">
-        <h1 className="text-[34px] font-bold leading-tight">Hola{perfilActivo?.nombre.trim() ? `, ${perfilActivo.nombre.trim()}` : ''}</h1>
-        <p className="mt-1 text-base text-texto-gris">Accede a tu gestión y a la ayuda de tu asesoría.</p>
-      </section>
+      <div className="mx-auto max-w-[1160px]">
+        <header>
+          <h1 className="text-[34px] font-bold leading-tight sm:text-[40px]">Hola{nombre ? `, ${nombre}` : ''}</h1>
+          <p className="mt-1 text-lg font-medium text-texto-gris">Ten a mano el estado de tu gestión y la ayuda de tu asesoría.</p>
+        </header>
 
-      <ul className="grid max-w-5xl gap-5 sm:grid-cols-2">
-        {ACCESOS.map(({ ruta, titulo, texto, icono: Icono }) => (
-          <li key={ruta}>
-            <Link
-              to={ruta}
-              className="group flex h-full items-start gap-4 rounded-tarjeta bg-tarjeta p-6 shadow-tarjeta transition-shadow hover:shadow-md"
-            >
-              <span className="grid size-[42px] shrink-0 place-items-center rounded-control bg-fondo text-tinta" aria-hidden="true">
-                <Icono className="size-5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-bold">{titulo}</span>
-                <span className="mt-1 block text-sm text-texto-suave">{texto}</span>
-              </span>
-              <ArrowRight className="mt-1 size-4 shrink-0 text-texto-suave transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+        <div className="mt-8 grid gap-9 xl:grid-cols-[minmax(0,1fr)_364px]">
+          <div className="min-w-0 space-y-9">
+            <TarjetaPagoTrimestre
+              periodo={periodo}
+              estimacion={estimacion.estimacion}
+              cargando={estimacion.cargando}
+              error={estimacion.error}
+              plazo={plazo}
+            />
+            <SeccionIngresosGastos
+              periodo={periodo}
+              estimacion={estimacion.estimacion}
+              cargando={estimacion.cargando}
+              idsDocumentosBuzon={idsDocumentosBuzon}
+            />
+          </div>
+          <div className="grid items-start gap-9 md:grid-cols-2 xl:flex xl:flex-col">
+            <TarjetaAsesoria vinculacion={asesoria.datos} cargando={asesoria.cargando} error={asesoria.error} />
+            <TarjetaPorRevisar documentos={documentos.documentos} cargando={documentos.cargando} error={documentos.error} />
+          </div>
+        </div>
+
+        <div className="mt-9 grid gap-9 xl:grid-cols-2">
+          <TarjetaChecklist periodo={periodo} obligaciones={obligaciones.datos} cargando={obligaciones.cargando} error={obligaciones.error} />
+          <TarjetaDocumentosRecientes documentos={documentos.documentos} cargando={documentos.cargando} error={documentos.error} />
+        </div>
+      </div>
     </div>
   )
 }
