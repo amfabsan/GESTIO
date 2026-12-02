@@ -1,0 +1,31 @@
+#!/bin/sh
+# GESTIO pre-push: bloquea envíos a master sin un examen aprobado para ESE commit.
+# Fuente versionada: .claude/git-hooks/pre-push. Se instala con .claude/scripts/install-git-hooks.sh
+# Aprobados: <git-common-dir>/gestio-verify/approved/<sha>, primera línea "APROBADO".
+# Los escribe solo el desarrollador con .claude/scripts/aprobar-examen.sh.
+
+dir="$(git rev-parse --git-common-dir)/gestio-verify/approved"
+cero=0000000000000000000000000000000000000000
+estado=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/master)
+      if [ "$local_sha" = "$cero" ]; then
+        echo "pre-push GESTIO: borrar master en el remoto está bloqueado." >&2
+        estado=1
+        continue
+      fi
+      f="$dir/$local_sha"
+      if [ -f "$f" ] && head -n 1 "$f" | grep -q '^APROBADO$'; then
+        echo "pre-push GESTIO: examen aprobado para $local_sha. Envío a master permitido." >&2
+      else
+        echo "pre-push GESTIO: BLOQUEADO. No hay examen aprobado para el commit $local_sha que se envía a master." >&2
+        echo "  Responde el examen del cambio y ejecuta tú: sh .claude/scripts/aprobar-examen.sh $local_sha" >&2
+        estado=1
+      fi
+      ;;
+  esac
+done
+
+exit $estado

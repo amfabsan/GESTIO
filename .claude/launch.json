@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "backend/src/Gestio.Api", "--launch-profile", "http"],
+      "port": 5017
+    },
+    {
+      "name": "backend-sin-whatsapp",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set Whatsapp__Habilitado=false&& dotnet run --project backend/src/Gestio.Api --launch-profile http"],
+      "port": 5017
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "frontend"],
+      "port": 5173
+    },
+    {
+      "name": "backend-lan",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set Verifactu__UrlPublicaBase=http://192.168.1.137:5173&& dotnet run --project backend/src/Gestio.Api --launch-profile http"],
+      "port": 5017
+    },
+    {
+      "name": "frontend-lan",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:lan", "--prefix", "frontend"],
+      "port": 5173
+    }
+  ]
+}
