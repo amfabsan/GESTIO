@@ -83,15 +83,15 @@ export function NotificacionesPage() {
                         id="dias-antelacion"
                         type="number"
                         min={1}
-                        max={90}
+                        max={365}
                         value={diasEditados ?? diasAntelacion}
                         onChange={(evento) => setDiasEditados(evento.target.value === '' ? null : Number(evento.target.value))}
                         className="w-20 rounded border border-gray-300 px-2 py-1"
                     />
-                    <span className="text-sm text-texto-suave">días antes</span>
+                    <span className="text-sm text-texto-suave">días antes (hasta 365)</span>
                     <button
                         type="button"
-                        disabled={diasEditados === null || !Number.isInteger(diasEditados) || diasEditados < 1 || diasEditados > 90 || diasEditados === diasAntelacion}
+                        disabled={diasEditados === null || !Number.isInteger(diasEditados) || diasEditados < 1 || diasEditados > 365 || diasEditados === diasAntelacion}
                         onClick={() => diasEditados !== null && void actualizarDiasAntelacion(diasEditados)}
                         className="rounded bg-acento px-3 py-1 text-sm font-medium text-white disabled:opacity-50"
                     >

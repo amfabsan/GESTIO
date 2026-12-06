@@ -43,8 +43,10 @@ public sealed class EventosNotificacionesService
             return;
         }
 
-        _logger.LogInformation("Buscando gestores vinculados para autónomo {UsuarioId} con CodigoAsesoria {CodigoAsesoria}", 
-            documento.UsuarioId, documento.Usuario?.CodigoAsesoria);
+        _logger.LogInformation(
+            "Buscando gestores vinculados para autónomo {UsuarioId} con CodigoAsesoria {CodigoAsesoria}",
+            documento.UsuarioId,
+            documento.Usuario?.CodigoAsesoria);
 
         // Obtener vinculaciones activas
         var vinculacionesActivas = await _context.Vinculaciones
@@ -53,18 +55,21 @@ public sealed class EventosNotificacionesService
             .Distinct()
             .ToListAsync(ct);
 
-        _logger.LogInformation("Encontradas {Count} vinculaciones activas con códigos de asesoría: {Codigos}", 
-            vinculacionesActivas.Count, string.Join(", ", vinculacionesActivas));
+        _logger.LogInformation(
+            "Encontradas {Count} vinculaciones activas con códigos de asesoría: {Codigos}",
+            vinculacionesActivas.Count,
+            string.Join(", ", vinculacionesActivas));
 
         // Obtener gestores con esos códigos de asesoría
         var gestoresVinculados = await _context.Usuarios
-            .Where(u => u.Rol == Rol.GESTOR && 
-                       u.CodigoAsesoria != null &&
-                       vinculacionesActivas.Contains(u.CodigoAsesoria))
+            .Where(u => u.Rol == Rol.GESTOR &&
+                        u.CodigoAsesoria != null &&
+                        vinculacionesActivas.Contains(u.CodigoAsesoria))
             .ToListAsync(ct);
 
-        _logger.LogInformation("Encontrados {Count} gestores vinculados: {Gestores}", 
-            gestoresVinculados.Count, 
+        _logger.LogInformation(
+            "Encontrados {Count} gestores vinculados: {Gestores}",
+            gestoresVinculados.Count,
             string.Join(", ", gestoresVinculados.Select(g => g.Id)));
 
         // Enviar notificación a cada gestor
@@ -114,7 +119,12 @@ public sealed class EventosNotificacionesService
     /// <summary>
     /// Notifica cuando hay un mensaje nuevo en la conversación de un documento
     /// </summary>
-    public async Task NotificarMensajeDocumentoAsync(Guid documentoId, Guid mensajeId, Guid usuarioRemitenteId, Guid destinatarioId, CancellationToken ct)
+    public async Task NotificarMensajeDocumentoAsync(
+        Guid documentoId,
+        Guid mensajeId,
+        Guid usuarioRemitenteId,
+        Guid destinatarioId,
+        CancellationToken ct)
     {
         // No notificar al remitente a sí mismo
         if (destinatarioId == usuarioRemitenteId)
@@ -128,15 +138,18 @@ public sealed class EventosNotificacionesService
     /// Se ejecuta periódicamente (ej: diariamente)
     /// Los recordatorios de una misma obligación, destinatario y plazo de aviso no se duplicarán
     /// </summary>
-    public async Task GenerarRecordatoriosObligacionesAsync(int? diasAntelacion = null, CancellationToken ct = default)
+    public async Task GenerarRecordatoriosObligacionesAsync(
+        int? diasAntelacion = null,
+        CancellationToken ct = default,
+        Guid? destinatarioId = null)
     {
         var hoy = _timeProvider.GetUtcNow().Date;
-        var fechaMaxima = hoy.AddDays(90);
+        var fechaMaxima = hoy.AddDays(365);
 
         // Obtener obligaciones próximas a vencer que no estén presentadas
         var obligacionesProximas = await _context.ObligacionesFiscales
             .AsNoTracking()
-            .Where(o => 
+            .Where(o =>
                 o.FechaPrevista >= DateOnly.FromDateTime(hoy) &&
                 o.FechaPrevista <= DateOnly.FromDateTime(fechaMaxima) &&
                 o.Estado != EstadoObligacion.PRESENTADA)
@@ -149,6 +162,7 @@ public sealed class EventosNotificacionesService
                     (u.Rol == Rol.GESTOR && u.CodigoAsesoria != null &&
                      _context.Vinculaciones.Any(v => v.AutonomoId == obligacion.AutonomoId &&
                          v.Estado == EstadoVinculacion.ACTIVA && v.CodigoAsesoria == u.CodigoAsesoria)))
+                .Where(u => destinatarioId == null || u.Id == destinatarioId)
                 .Select(u => new { u.Id, u.DiasAntelacionNotificaciones })
                 .ToListAsync(ct);
 

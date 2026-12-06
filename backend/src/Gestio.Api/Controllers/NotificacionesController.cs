@@ -12,7 +12,8 @@ namespace Gestio.Api.Controllers;
 public class NotificacionesController(
     NotificacionesService notificacionesService,
     ICurrentUserService currentUserService,
-    ValidadorAccesoNotificacionesService validadorAcceso) : ControllerBase
+    ValidadorAccesoNotificacionesService validadorAcceso,
+    EventosNotificacionesService eventosNotificaciones) : ControllerBase
 {
     /// <summary>
     /// Obtiene las notificaciones recientes del usuario autenticado
@@ -104,9 +105,10 @@ public class NotificacionesController(
     {
         var usuario = await currentUserService.ObtenerAsync(ct);
         if (usuario is null) return Unauthorized();
-        if (request.DiasAntelacion is < 1 or > 90)
-            return Problem(statusCode: 400, detail: "El plazo de antelación debe estar entre 1 y 90 días.");
+        if (request.DiasAntelacion is < 1 or > 365)
+            return Problem(statusCode: 400, detail: "El plazo de antelación debe estar entre 1 y 365 días.");
         await notificacionesService.ActualizarDiasAntelacionAsync(usuario.Id, request.DiasAntelacion, ct);
+        await eventosNotificaciones.GenerarRecordatoriosObligacionesAsync(ct: ct, destinatarioId: usuario.Id);
         return NoContent();
     }
 }

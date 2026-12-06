@@ -31,11 +31,11 @@ export function CalendarioFiscalPage() {
     const navState = location.state as NavegacionCalendarioState
     const { perfilActivo, esGestor } = useAuth()
     const id = esGestor ? autonomoId : perfilActivo?.id
-    const [ejercicio, setEjercicio] = useState(navState?.ejercicio ?? 2026)
-
-    useEffect(() => {
-        if (navState?.obligacionId) setEjercicio(Number(navState.ejercicio ?? 2026))
-    }, [navState?.obligacionId, navState?.ejercicio])
+    const [ejercicioManual, setEjercicioManual] = useState<number | null>(null)
+    const [obligacionProcesada, setObligacionProcesada] = useState(navState?.obligacionId)
+    const ejercicio = obligacionProcesada === navState?.obligacionId
+        ? ejercicioManual ?? navState?.ejercicio ?? 2026
+        : navState?.ejercicio ?? 2026
 
     return (
         <Contenido
@@ -43,7 +43,10 @@ export function CalendarioFiscalPage() {
             id={id}
             ejercicio={ejercicio}
             seleccionInicial={navState?.obligacionId}
-            seleccionarEjercicio={setEjercicio}
+            seleccionarEjercicio={(valor) => {
+                setObligacionProcesada(navState?.obligacionId)
+                setEjercicioManual(valor)
+            }}
             esGestor={esGestor}
         />
     )
