@@ -20,24 +20,24 @@ const TEXTO_CONFIANZA: Record<NivelConfianza, string> = { ALTO: 'alta', MEDIO: '
 
 // Mapeo de mensajes vacíos específicos por filtro
 const MENSAJES_VACIOS: Record<FiltroBuzon, string> = {
-    TODOS: 'No hay documentos. Comienza subiendo una factura o ticket.',
-    PENDIENTES: 'No hay documentos pendientes de validar. ¡Todos tus documentos han sido procesados!',
-    ACLARACION_SOLICITADA: 'No hay documentos con aclaraciones solicitadas.',
-    VALIDADO: 'No hay documentos validados aún. Continúa subiendo documentos.',
+  TODOS: 'No hay documentos. Comienza subiendo una factura o ticket.',
+  PENDIENTES: 'No hay documentos pendientes de validar. ¡Todos tus documentos han sido procesados!',
+  ACLARACION_SOLICITADA: 'No hay documentos con aclaraciones solicitadas.',
+  VALIDADO: 'No hay documentos validados aún. Continúa subiendo documentos.',
 }
 
 /**
  * Retorna el mensaje de error legible según el estado del documento
  */
 function obtenerMensajeError(documento: Documento): string | null {
-    if (documento.estado === 'ERROR') {
-        const ultimoIntento = documento.intentos?.[documento.intentos.length - 1]
-        if (ultimoIntento?.detalle) {
-            return `Error: ${ultimoIntento.detalle}`
-        }
-        return 'Error al procesar el documento. Puedes reintentar.'
+  if (documento.estado === 'ERROR') {
+    const ultimoIntento = documento.intentos?.[documento.intentos.length - 1]
+    if (ultimoIntento?.detalle) {
+      return `Error: ${ultimoIntento.detalle}`
     }
-    return null
+    return 'Error al procesar el documento. Puedes reintentar.'
+  }
+  return null
 }
 
 export function BuzonPage() {
@@ -134,7 +134,7 @@ export function BuzonPage() {
                                                 return (
                                                     <tbody key={documento.id}>
                                                         {/* Fila principal */}
-                                                        <tr
+                                                        <tr 
                                                             className={`border-b border-fondo transition-colors ${estaExpandido ? 'bg-fondo' : 'hover:bg-fondo'} ${tieneError ? 'bg-red-50' : ''}`}
                                                             role="row"
                                                             aria-label={`${documento.nombreArchivo} - ${describirEstado(documento)}`}
@@ -203,7 +203,7 @@ export function BuzonPage() {
                                                                             className="rounded-lg p-1.5 hover:bg-fondo transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                                                             aria-label={`Reintentar extracción de ${documento.nombreArchivo}`}
                                                                         >
-                                                                            <RefreshCw
+                                                                            <RefreshCw 
                                                                                 className={`size-5 text-tinta ${reintentando ? 'animate-spin' : ''}`}
                                                                                 aria-hidden="true"
                                                                             />
@@ -217,7 +217,7 @@ export function BuzonPage() {
                                                                         className="rounded-lg p-1.5 hover:bg-fondo transition-colors"
                                                                         aria-label={`${estaExpandido ? 'Colapsar' : 'Expandir'} detalles de ${documento.nombreArchivo}`}
                                                                     >
-                                                                        <ChevronDown
+                                                                        <ChevronDown 
                                                                             className={`size-5 text-tinta transition-transform ${estaExpandido ? 'rotate-180' : ''}`}
                                                                             aria-hidden="true"
                                                                         />
@@ -286,7 +286,7 @@ export function BuzonPage() {
                                                                                             )
                                                                                         })}
                                                                                     </dl>
-
+                                                                                    
                                                                                     {/* Desglose de IVA */}
                                                                                     {!!documento.extraccion?.desglosesIva?.length && (
                                                                                         <div className="mt-3">
