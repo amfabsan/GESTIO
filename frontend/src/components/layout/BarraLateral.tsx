@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
+    Bell,
     Calculator,
     CalendarDays,
     ClipboardCheck,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../context/useAuth'
 import { useConversaciones } from '../../features/documentos/hooks/useConversaciones'
+import { BandejNotificaciones } from '../../features/notificaciones/components/BandejNotificaciones'
 import { obtenerEtiquetaRol, obtenerIniciales, obtenerNombreCompleto } from '../../utils/usuarios'
 
 type Icono = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
@@ -31,12 +33,14 @@ const ENLACES_AUTONOMO: Enlace[] = [
     { ruta: '/autonomo/estimacion', texto: 'Estimación', icono: Calculator },
     { ruta: '/autonomo/contactos', texto: 'Contactos', icono: Users },
     { ruta: '/autonomo/mi-asesoria', texto: 'Mi asesoría', icono: Handshake },
+    { ruta: '/notificaciones', texto: 'Notificaciones', icono: Bell },
 ]
 
 const ENLACES_GESTOR: Enlace[] = [
     // Solicitudes es una pestaña de Clientes (Figma «Gestor_Clientes_Solicitudes»), no un enlace propio.
     { ruta: '/gestor/clientes', texto: 'Clientes', icono: UsersRound, tambien: ['/gestor/solicitudes'] },
     { ruta: '/gestor/bandeja-validacion', texto: 'Bandeja', icono: ClipboardCheck },
+    { ruta: '/notificaciones', texto: 'Notificaciones', icono: Bell },
 ]
 
 const claseEnlace = ({ isActive }: { isActive: boolean }) =>
@@ -84,17 +88,20 @@ export function BarraLateral() {
                 <Link className="text-lg font-bold" to={esGestor ? '/gestor/clientes' : '/autonomo/inicio'}>
                     Gestio
                 </Link>
-                <button
-                    ref={refBoton}
-                    aria-controls="barra-lateral"
-                    aria-expanded={abierta}
-                    aria-label={abierta ? 'Cerrar menú' : 'Abrir menú'}
-                    className="grid size-10 place-items-center rounded-control hover:bg-white/10"
-                    type="button"
-                    onClick={() => setAbierta((valor) => !valor)}
-                >
-                    {abierta ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-                </button>
+                <div className="flex items-center gap-2">
+                    <BandejNotificaciones usuarioId={perfilActivo?.id} />
+                    <button
+                        ref={refBoton}
+                        aria-controls="barra-lateral"
+                        aria-expanded={abierta}
+                        aria-label={abierta ? 'Cerrar menú' : 'Abrir menú'}
+                        className="grid size-10 place-items-center rounded-control hover:bg-white/10"
+                        type="button"
+                        onClick={() => setAbierta((valor) => !valor)}
+                    >
+                        {abierta ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+                    </button>
+                </div>
             </header>
 
             {abierta && (
