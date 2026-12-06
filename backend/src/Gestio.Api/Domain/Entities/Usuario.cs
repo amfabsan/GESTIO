@@ -26,6 +26,8 @@ public sealed class Usuario
 
     public string? NombreAsesoria { get; set; }
 
+    public int DiasAntelacionNotificaciones { get; set; } = 7;
+
     public Guid? GestorId { get; set; }
 
     public Rol Rol { get; set; }

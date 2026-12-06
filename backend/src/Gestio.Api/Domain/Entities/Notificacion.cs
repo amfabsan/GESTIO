@@ -35,6 +35,8 @@ public sealed class Notificacion
     /// </summary>
     public Guid? EntidadSecundariaId { get; set; }
 
+    public string? ClaveDeduplicacion { get; set; }
+
     /// <summary>
     /// Fecha de creación de la notificación
     /// </summary>

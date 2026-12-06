@@ -864,6 +864,10 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                     b.Property<Guid?>("EntidadSecundariaId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("ClaveDeduplicacion")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<DateTimeOffset>("FechaCreacion")
                         .HasColumnType("timestamp with time zone");
 
@@ -886,6 +890,10 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("FechaCreacion");
+
+                    b.HasIndex("ClaveDeduplicacion")
+                        .IsUnique()
+                        .HasFilter("\"ClaveDeduplicacion\" IS NOT NULL");
 
                     b.HasIndex("Leida");
 
@@ -1128,6 +1136,11 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
 
                     b.Property<string>("CodigoAsesoria")
                         .HasColumnType("varchar(10)");
+
+                    b.Property<int>("DiasAntelacionNotificaciones")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(7);
 
                     b.Property<string>("DireccionFiscal")
                         .HasMaxLength(500)

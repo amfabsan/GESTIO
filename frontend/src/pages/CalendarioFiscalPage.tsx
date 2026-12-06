@@ -33,6 +33,10 @@ export function CalendarioFiscalPage() {
     const id = esGestor ? autonomoId : perfilActivo?.id
     const [ejercicio, setEjercicio] = useState(navState?.ejercicio ?? 2026)
 
+    useEffect(() => {
+        if (navState?.obligacionId) setEjercicio(Number(navState.ejercicio ?? 2026))
+    }, [navState?.obligacionId, navState?.ejercicio])
+
     return (
         <Contenido
             key={`${perfilActivo?.id}-${id}-${ejercicio}-${navState?.obligacionId ?? ''}`}

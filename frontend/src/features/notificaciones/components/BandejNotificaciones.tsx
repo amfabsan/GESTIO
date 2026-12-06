@@ -1,6 +1,7 @@
 import { Bell, Check, CheckCheck, Loader } from 'lucide-react'
 import { useRef, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../../context/useAuth'
 import { useNotificaciones } from '../hooks/useNotificaciones'
 
 interface BandejNotificacionesProps {
@@ -33,6 +34,7 @@ function formatearFechaRelativa(fecha: string): string {
 
 export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
     const navigate = useNavigate()
+    const { esGestor } = useAuth()
     const { notificaciones, noLeidasCount, cargando, marcarComoLeida, marcarTodasComoLeidas } =
         useNotificaciones(usuarioId)
     const [abierta, setAbierta] = useState(false)
@@ -58,27 +60,34 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
     }, [abierta])
 
     const irANotificacion = (notificacion: typeof notificaciones[0]) => {
+        const rutaDocumento = esGestor ? '/gestor/bandeja-validacion' : '/autonomo/buzon'
         // Según el tipo, navegar a la entidad correspondiente
         switch (notificacion.tipo) {
             case 'DOCUMENTO_PENDIENTE_VALIDACION':
             case 'ANOMALIA_DETECTADA':
             case 'MENSAJE_NUEVO':
                 // Ir a buzón/documento
-                if (notificacion.entidadSecundariaId) {
-                    navigate(`/autonomo/buzon?documento=${notificacion.entidadSecundariaId}`)
-                } else if (notificacion.entidadId) {
-                    navigate(`/autonomo/buzon?documento=${notificacion.entidadId}`)
-                }
+                if (notificacion.entidadId) navigate(`${rutaDocumento}?documento=${notificacion.entidadId}`)
                 break
             case 'RECORDATORIO_OBLIGACION':
-                // Ir a calendario
-                navigate('/autonomo/calendario')
+                if (notificacion.entidadId) {
+                    navigate(esGestor && notificacion.entidadSecundariaId
+                        ? `/gestor/clientes/${notificacion.entidadSecundariaId}/calendario`
+                        : '/autonomo/calendario', { state: { obligacionId: notificacion.entidadId } })
+                }
+                break
+            case 'DOCUMENTO_VALIDADO':
+                if (notificacion.entidadId) navigate(`/autonomo/buzon?documento=${notificacion.entidadId}`)
                 break
             default:
                 break
         }
-
         setAbierta(false)
+    }
+
+    const abrirNotificacion = async (notificacion: typeof notificaciones[0]) => {
+        if (!notificacion.leida) await marcarComoLeida(notificacion.id)
+        irANotificacion(notificacion)
     }
 
     const marcar = async (e: React.MouseEvent, id: string) => {
@@ -154,7 +163,7 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
                                 return (
                                     <div
                                         key={notificacion.id}
-                                        onClick={() => irANotificacion(notificacion)}
+                                        onClick={() => void abrirNotificacion(notificacion)}
                                         className={`border-b p-4 cursor-pointer transition-colors ${
                                             notificacion.leida
                                                 ? 'bg-white hover:bg-gray-50'

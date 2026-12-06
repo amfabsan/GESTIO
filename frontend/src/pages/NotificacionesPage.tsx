@@ -29,27 +29,33 @@ function formatearFechaRelativa(fecha: string): string {
 }
 
 export function NotificacionesPage() {
-    const { perfilActivo } = useAuth()
+    const { perfilActivo, esGestor } = useAuth()
     const navigate = useNavigate()
-    const { notificaciones, noLeidasCount, cargando, marcarTodasComoLeidas } = useNotificaciones(perfilActivo?.id)
+    const { notificaciones, noLeidasCount, cargando, marcarComoLeida, marcarTodasComoLeidas, diasAntelacion, actualizarDiasAntelacion } = useNotificaciones(perfilActivo?.id)
     const [filtro, setFiltro] = useState<'todas' | 'no-leidas'>('todas')
+    const [diasEditados, setDiasEditados] = useState<number | null>(null)
 
     const notificacionesFiltradas: Notificacion[] =
         filtro === 'no-leidas' ? notificaciones.filter((n) => !n.leida) : notificaciones
 
-    const irANotificacion = (notificacion: Notificacion) => {
+    const irANotificacion = async (notificacion: Notificacion) => {
+        if (!notificacion.leida) await marcarComoLeida(notificacion.id)
+        const rutaDocumento = esGestor ? '/gestor/bandeja-validacion' : '/autonomo/buzon'
         switch (notificacion.tipo) {
             case 'DOCUMENTO_PENDIENTE_VALIDACION':
             case 'ANOMALIA_DETECTADA':
             case 'MENSAJE_NUEVO':
-                if (notificacion.entidadSecundariaId) {
-                    navigate(`/autonomo/buzon?documento=${notificacion.entidadSecundariaId}`)
-                } else if (notificacion.entidadId) {
-                    navigate(`/autonomo/buzon?documento=${notificacion.entidadId}`)
-                }
+                if (notificacion.entidadId) navigate(`${rutaDocumento}?documento=${notificacion.entidadId}`)
                 break
             case 'RECORDATORIO_OBLIGACION':
-                navigate('/autonomo/calendario')
+                if (notificacion.entidadId) {
+                    navigate(esGestor && notificacion.entidadSecundariaId
+                        ? `/gestor/clientes/${notificacion.entidadSecundariaId}/calendario`
+                        : '/autonomo/calendario', { state: { obligacionId: notificacion.entidadId } })
+                }
+                break
+            case 'DOCUMENTO_VALIDADO':
+                if (notificacion.entidadId) navigate(`/autonomo/buzon?documento=${notificacion.entidadId}`)
                 break
             default:
                 break
@@ -68,6 +74,30 @@ export function NotificacionesPage() {
                             : 'No tienes notificaciones sin leer'}
                     </p>
                 </div>
+
+                <section className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white p-4">
+                    <label htmlFor="dias-antelacion" className="font-medium text-tinta">
+                        Avisarme de obligaciones con antelación
+                    </label>
+                    <input
+                        id="dias-antelacion"
+                        type="number"
+                        min={1}
+                        max={90}
+                        value={diasEditados ?? diasAntelacion}
+                        onChange={(evento) => setDiasEditados(evento.target.value === '' ? null : Number(evento.target.value))}
+                        className="w-20 rounded border border-gray-300 px-2 py-1"
+                    />
+                    <span className="text-sm text-texto-suave">días antes</span>
+                    <button
+                        type="button"
+                        disabled={diasEditados === null || !Number.isInteger(diasEditados) || diasEditados < 1 || diasEditados > 90 || diasEditados === diasAntelacion}
+                        onClick={() => diasEditados !== null && void actualizarDiasAntelacion(diasEditados)}
+                        className="rounded bg-acento px-3 py-1 text-sm font-medium text-white disabled:opacity-50"
+                    >
+                        Guardar
+                    </button>
+                </section>
 
                 {/* Filtros y acciones */}
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -132,7 +162,7 @@ export function NotificacionesPage() {
                             return (
                                 <div
                                     key={notificacion.id}
-                                    onClick={() => irANotificacion(notificacion)}
+                                    onClick={() => void irANotificacion(notificacion)}
                                     className={`bg-white rounded-lg p-4 cursor-pointer transition-all border-l-4 ${
                                         notificacion.leida
                                             ? 'border-gray-300 hover:shadow-md'

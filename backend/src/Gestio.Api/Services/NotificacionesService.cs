@@ -2,6 +2,7 @@ using Gestio.Api.Domain.Entities;
 using Gestio.Api.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Gestio.Api.Infrastructure.Data;
+using Microsoft.Extensions.Logging;
 
 namespace Gestio.Api.Services;
 
@@ -9,21 +10,38 @@ public sealed class NotificacionesService
 {
     private readonly ApplicationDbContext _context;
     private readonly TimeProvider _timeProvider;
+    private readonly ILogger<NotificacionesService> _logger;
 
-    public NotificacionesService(ApplicationDbContext context, TimeProvider timeProvider)
+    public NotificacionesService(ApplicationDbContext context, TimeProvider timeProvider, ILogger<NotificacionesService> logger)
     {
         _context = context;
         _timeProvider = timeProvider;
+        _logger = logger;
     }
+
+    public async Task<List<Notificacion>> ObtenerNoLeidasAsync(Guid usuarioId, CancellationToken ct = default) =>
+        await _context.Notificaciones.AsNoTracking()
+            .Where(n => n.UsuarioId == usuarioId && !n.Leida)
+            .OrderByDescending(n => n.FechaCreacion)
+            .ToListAsync(ct);
 
     /// <summary>
     /// Genera una notificación para un usuario sobre un documento pendiente de validación
     /// </summary>
     public async Task<Notificacion> NotificarDocumentoPendienteAsync(Guid documentoId, Guid usuarioGestorId, CancellationToken ct)
     {
+        _logger.LogInformation("Creando notificación de documento pendiente: Documento={DocumentoId}, Gestor={UsuarioGestorId}", 
+            documentoId, usuarioGestorId);
+
         var documento = await _context.Documentos.AsNoTracking()
             .FirstOrDefaultAsync(d => d.Id == documentoId, ct)
             ?? throw new InvalidOperationException($"Documento {documentoId} no encontrado");
+
+        var claveDeduplicacion = $"DOCUMENTO_PENDIENTE:{usuarioGestorId}:{documentoId}";
+        var existente = await _context.Notificaciones.AsNoTracking()
+            .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == claveDeduplicacion, ct);
+        if (existente != null)
+            return existente;
 
         var notificacion = new Notificacion
         {
@@ -34,10 +52,31 @@ public sealed class NotificacionesService
             EntidadId = documentoId,
             FechaCreacion = _timeProvider.GetUtcNow(),
             Leida = false,
+            ClaveDeduplicacion = claveDeduplicacion,
         };
 
         _context.Notificaciones.Add(notificacion);
-        await _context.SaveChangesAsync(ct);
+
+        try
+        {
+            await _context.SaveChangesAsync(ct);
+            _logger.LogInformation("Notificación guardada exitosamente: {NotificacionId} para usuario {UsuarioGestorId}", 
+                notificacion.Id, usuarioGestorId);
+        }
+        catch (Exception ex)
+        {
+            _context.Entry(notificacion).State = EntityState.Detached;
+            if (ex is DbUpdateException)
+            {
+                var existenteTrasConflicto = await _context.Notificaciones.AsNoTracking()
+                    .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == claveDeduplicacion, ct);
+                if (existenteTrasConflicto is not null) return existenteTrasConflicto;
+            }
+            _logger.LogError(ex, "Error al guardar notificación para documento {DocumentoId} y gestor {UsuarioGestorId}", 
+                documentoId, usuarioGestorId);
+            throw;
+        }
+
         return notificacion;
     }
 
@@ -52,13 +91,8 @@ public sealed class NotificacionesService
             .FirstOrDefaultAsync(a => a.Id == anomaliaId, ct)
             ?? throw new InvalidOperationException($"Anomalía {anomaliaId} no encontrada");
 
-        // Verificar que no exista ya una notificación sin leer para esta anomalía
         var existente = await _context.Notificaciones.AsNoTracking()
-            .FirstOrDefaultAsync(n => 
-                n.UsuarioId == usuarioId && 
-                n.Tipo == TipoNotificacion.ANOMALIA_DETECTADA && 
-                n.EntidadId == anomaliaId && 
-                !n.Leida, ct);
+            .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == $"ANOMALIA:{usuarioId}:{anomaliaId}", ct);
 
         if (existente != null)
             return existente; // No duplicar
@@ -69,14 +103,26 @@ public sealed class NotificacionesService
             UsuarioId = usuarioId,
             Tipo = TipoNotificacion.ANOMALIA_DETECTADA,
             Mensaje = $"Anomalía detectada en {anomalia.Documento.NombreArchivo}: {anomalia.Descripcion}",
-            EntidadId = anomaliaId,
-            EntidadSecundariaId = anomalia.DocumentoId,
+            EntidadId = anomalia.DocumentoId,
+            EntidadSecundariaId = anomaliaId,
             FechaCreacion = _timeProvider.GetUtcNow(),
             Leida = false,
+            ClaveDeduplicacion = $"ANOMALIA:{usuarioId}:{anomaliaId}",
         };
 
         _context.Notificaciones.Add(notificacion);
-        await _context.SaveChangesAsync(ct);
+        try
+        {
+            await _context.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            _context.Entry(notificacion).State = EntityState.Detached;
+            var existenteTrasConflicto = await _context.Notificaciones.AsNoTracking()
+                .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == notificacion.ClaveDeduplicacion, ct);
+            if (existenteTrasConflicto is null) throw;
+            return existenteTrasConflicto;
+        }
         return notificacion;
     }
 
@@ -89,23 +135,42 @@ public sealed class NotificacionesService
             .FirstOrDefaultAsync(d => d.Id == documentoId, ct)
             ?? throw new InvalidOperationException($"Documento {documentoId} no encontrado");
 
-        var remitente = await _context.Usuarios.AsNoTracking()
-            .FirstOrDefaultAsync(u => u.Id == documento.UsuarioId, ct)
-            ?? throw new InvalidOperationException($"Usuario {documento.UsuarioId} no encontrado");
+        var remitente = await _context.MensajesDocumento.AsNoTracking()
+            .Where(m => m.Id == mensajeId)
+            .Select(m => m.Autor.Nombre + " " + m.Autor.PrimerApellido)
+            .FirstOrDefaultAsync(ct)
+            ?? throw new InvalidOperationException($"Mensaje {mensajeId} no encontrado");
 
         var notificacion = new Notificacion
         {
             Id = Guid.NewGuid(),
             UsuarioId = destinatarioId,
             Tipo = TipoNotificacion.MENSAJE_NUEVO,
-            Mensaje = $"Nuevo mensaje de {remitente.Nombre} {remitente.PrimerApellido} en {documento.NombreArchivo}",
+            Mensaje = $"Nuevo mensaje de {remitente} en {documento.NombreArchivo}",
             EntidadId = documentoId,
+            EntidadSecundariaId = mensajeId,
             FechaCreacion = _timeProvider.GetUtcNow(),
             Leida = false,
+            ClaveDeduplicacion = $"MENSAJE:{destinatarioId}:{mensajeId}",
         };
 
+        var existente = await _context.Notificaciones.AsNoTracking()
+            .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == notificacion.ClaveDeduplicacion, ct);
+        if (existente is not null) return existente;
+
         _context.Notificaciones.Add(notificacion);
-        await _context.SaveChangesAsync(ct);
+        try
+        {
+            await _context.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            _context.Entry(notificacion).State = EntityState.Detached;
+            var existenteTrasConflicto = await _context.Notificaciones.AsNoTracking()
+                .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == notificacion.ClaveDeduplicacion, ct);
+            if (existenteTrasConflicto is null) throw;
+            return existenteTrasConflicto;
+        }
         return notificacion;
     }
 
@@ -165,5 +230,21 @@ public sealed class NotificacionesService
 
         if (notificaciones.Count > 0)
             await _context.SaveChangesAsync(ct);
+    }
+
+    public async Task<int> ObtenerDiasAntelacionAsync(Guid usuarioId, CancellationToken ct)
+    {
+        var dias = await _context.Usuarios.Where(u => u.Id == usuarioId)
+            .Select(u => u.DiasAntelacionNotificaciones)
+            .FirstOrDefaultAsync(ct);
+        return dias > 0 ? dias : 7;
+    }
+
+    public async Task ActualizarDiasAntelacionAsync(Guid usuarioId, int diasAntelacion, CancellationToken ct)
+    {
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == usuarioId, ct)
+            ?? throw new InvalidOperationException($"Usuario {usuarioId} no encontrado");
+        usuario.DiasAntelacionNotificaciones = diasAntelacion;
+        await _context.SaveChangesAsync(ct);
     }
 }

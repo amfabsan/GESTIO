@@ -40,7 +40,7 @@ public sealed class RecordatoriosObligacionesBackgroundService : BackgroundServi
                 using (var scope = _serviceProvider.CreateScope())
                 {
                     var eventosService = scope.ServiceProvider.GetRequiredService<EventosNotificacionesService>();
-                    await eventosService.GenerarRecordatoriosObligacionesAsync(diasAntelacion: 7, stoppingToken);
+                    await eventosService.GenerarRecordatoriosObligacionesAsync(ct: stoppingToken);
                 }
 
                 _logger.LogInformation("Recordatorios de obligaciones generados exitosamente");

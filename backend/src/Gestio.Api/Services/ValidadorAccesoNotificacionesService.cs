@@ -30,10 +30,12 @@ public sealed class ValidadorAccesoNotificacionesService
         return tipo switch
         {
             TipoNotificacion.DOCUMENTO_PENDIENTE_VALIDACION or
-            TipoNotificacion.ANOMALIA_DETECTADA or
             TipoNotificacion.MENSAJE_NUEVO or
             TipoNotificacion.ACLARACION_SOLICITADA => 
                 await ValidarAccesoDocumentoAsync(usuarioId, entidadId, ct),
+
+            TipoNotificacion.ANOMALIA_DETECTADA =>
+                await ValidarAccesoAnomaliaAsync(usuarioId, entidadSecundariaId, entidadId, ct),
 
             TipoNotificacion.DOCUMENTO_VALIDADO => 
                 await ValidarAccesoDocumentoAsync(usuarioId, entidadId, ct),
@@ -82,10 +84,32 @@ public sealed class ValidadorAccesoNotificacionesService
     {
         if (obligacionId == null) return false;
 
-        // Validación de obligación: usuario debe ser autonomo o gestor
+        var obligacion = await _context.ObligacionesFiscales.AsNoTracking()
+            .FirstOrDefaultAsync(o => o.Id == obligacionId, ct);
+        if (obligacion is null) return false;
+
         var usuario = await _context.Usuarios.AsNoTracking()
             .FirstOrDefaultAsync(u => u.Id == usuarioId, ct);
 
-        return usuario?.Rol == Rol.AUTONOMO || usuario?.Rol == Rol.GESTOR;
+        if (usuario?.Rol == Rol.AUTONOMO)
+            return obligacion.AutonomoId == usuarioId;
+
+        return usuario?.Rol == Rol.GESTOR && await _context.Vinculaciones.AnyAsync(v =>
+            v.AutonomoId == obligacion.AutonomoId && v.Estado == EstadoVinculacion.ACTIVA &&
+            v.CodigoAsesoria == usuario.CodigoAsesoria, ct);
+    }
+
+    private async Task<bool> ValidarAccesoAnomaliaAsync(Guid usuarioId, Guid? anomaliaId, Guid? documentoId, CancellationToken ct)
+    {
+        if (anomaliaId is not null)
+        {
+            var documentoDeAnomalia = await _context.Anomalias.AsNoTracking()
+                .Where(a => a.Id == anomaliaId)
+                .Select(a => (Guid?)a.DocumentoId)
+                .FirstOrDefaultAsync(ct);
+            if (documentoDeAnomalia is not null)
+                return await ValidarAccesoDocumentoAsync(usuarioId, documentoDeAnomalia, ct);
+        }
+        return await ValidarAccesoDocumentoAsync(usuarioId, documentoId, ct);
     }
 }

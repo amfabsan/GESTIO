@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { apiClient } from '../../../services/apiClient'
 
 export interface Notificacion {
     id: string
@@ -19,15 +20,16 @@ interface UseNotificacionesResult {
     marcarComoLeida: (id: string) => Promise<void>
     marcarTodasComoLeidas: () => Promise<void>
     recargar: () => Promise<void>
+    diasAntelacion: number
+    actualizarDiasAntelacion: (dias: number) => Promise<void>
 }
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
     const [notificaciones, setNotificaciones] = useState<Notificacion[]>([])
     const [noLeidasCount, setNoLeidasCount] = useState(0)
     const [cargando, setCargando] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [diasAntelacion, setDiasAntelacion] = useState(7)
 
     const obtenerNotificaciones = useCallback(async () => {
         if (!usuarioId) return
@@ -36,20 +38,15 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
             setCargando(true)
             setError(null)
 
-            const response = await fetch(`${API_BASE}/notificaciones?cantidad=50`, {
-                credentials: 'include',
-            })
-
-            if (!response.ok) {
-                throw new Error('Error al obtener notificaciones')
-            }
-
-            const datos = await response.json()
+            const [{ data: datos }, { data: contador }, { data: preferencias }] = await Promise.all([
+                apiClient.get<Notificacion[]>('/notificaciones?cantidad=50'),
+                apiClient.get<{ cantidad: number }>('/notificaciones/no-leidas/cantidad'),
+                apiClient.get<{ diasAntelacion: number }>('/notificaciones/preferencias'),
+            ])
             setNotificaciones(datos)
-
-            // Contar las no leídas
-            const sinLeer = datos.filter((n: Notificacion) => !n.leida).length
-            setNoLeidasCount(sinLeer)
+            setNoLeidasCount(contador.cantidad)
+            setDiasAntelacion(preferencias.diasAntelacion)
+                setDiasAntelacion(preferencias.diasAntelacion)
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Error desconocido')
         } finally {
@@ -59,14 +56,7 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
 
     const marcarComoLeida = async (id: string) => {
         try {
-            const response = await fetch(`${API_BASE}/notificaciones/${id}/leer`, {
-                method: 'PUT',
-                credentials: 'include',
-            })
-
-            if (!response.ok) {
-                throw new Error('Error al marcar como leída')
-            }
+            await apiClient.put(`/notificaciones/${id}/leer`)
 
             // Actualizar estado local
             setNotificaciones((prev) =>
@@ -89,14 +79,7 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
 
     const marcarTodasComoLeidas = async () => {
         try {
-            const response = await fetch(`${API_BASE}/notificaciones/leer-todas`, {
-                method: 'PUT',
-                credentials: 'include',
-            })
-
-            if (!response.ok) {
-                throw new Error('Error al marcar todas como leídas')
-            }
+            await apiClient.put('/notificaciones/leer-todas')
 
             // Actualizar estado local
             const ahora = new Date().toISOString()
@@ -114,6 +97,11 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
         }
     }
 
+    const actualizarDiasAntelacion = async (dias: number) => {
+        await apiClient.put('/notificaciones/preferencias', { diasAntelacion: dias })
+        setDiasAntelacion(dias)
+    }
+
     // Obtener notificaciones al montar y cada 30 segundos
     useEffect(() => {
         if (!usuarioId) return
@@ -124,20 +112,12 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
                 setCargando(true)
                 setError(null)
 
-                const response = await fetch(`${API_BASE}/notificaciones?cantidad=50`, {
-                    credentials: 'include',
-                })
-
-                if (!response.ok) {
-                    throw new Error('Error al obtener notificaciones')
-                }
-
-                const datos = await response.json()
+                const [{ data: datos }, { data: contador }] = await Promise.all([
+                    apiClient.get<Notificacion[]>('/notificaciones?cantidad=50'),
+                    apiClient.get<{ cantidad: number }>('/notificaciones/no-leidas/cantidad'),
+                ])
                 setNotificaciones(datos)
-
-                // Contar las no leídas
-                const sinLeer = datos.filter((n: Notificacion) => !n.leida).length
-                setNoLeidasCount(sinLeer)
+                setNoLeidasCount(contador.cantidad)
             } catch (err) {
                 setError(err instanceof Error ? err.message : 'Error desconocido')
             } finally {
@@ -150,19 +130,19 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
             // Ya logged en cargarInicial
         })
 
-        // Actualizar contador cada 30 segundos
+        // Actualizar notificaciones cada 30 segundos
         const intervalo = setInterval(async () => {
             try {
-                const response = await fetch(`${API_BASE}/notificaciones/no-leidas/cantidad`, {
-                    credentials: 'include',
-                })
-
-                if (response.ok) {
-                    const { cantidad } = await response.json()
-                    setNoLeidasCount(cantidad)
-                }
+                const [{ data: datos }, { data: contador }, { data: preferencias }] = await Promise.all([
+                    apiClient.get<Notificacion[]>('/notificaciones?cantidad=50'),
+                    apiClient.get<{ cantidad: number }>('/notificaciones/no-leidas/cantidad'),
+                    apiClient.get<{ diasAntelacion: number }>('/notificaciones/preferencias'),
+                ])
+                setNotificaciones(datos)
+                setNoLeidasCount(contador.cantidad)
+                setDiasAntelacion(preferencias.diasAntelacion)
             } catch (err) {
-                console.error('Error al obtener contador de no leídas:', err)
+                console.error('Error al obtener notificaciones:', err)
             }
         }, 30000) // Cada 30 segundos
 
@@ -177,5 +157,7 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
         marcarComoLeida,
         marcarTodasComoLeidas,
         recargar: obtenerNotificaciones,
+        diasAntelacion,
+        actualizarDiasAntelacion,
     }
 }

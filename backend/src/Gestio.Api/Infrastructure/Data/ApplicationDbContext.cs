@@ -97,6 +97,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
             b.HasIndex(n => n.UsuarioId);
             b.HasIndex(n => n.Leida);
             b.HasIndex(n => n.FechaCreacion);
+            b.Property(n => n.ClaveDeduplicacion).HasMaxLength(200);
+            b.HasIndex(n => n.ClaveDeduplicacion).IsUnique().HasFilter("\"ClaveDeduplicacion\" IS NOT NULL");
         });
     }
 }

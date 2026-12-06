@@ -1,24 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
 using Gestio.Api.Services;
-using System.Security.Claims;
+using Gestio.Api.Domain.Enums;
+using Gestio.Api.Domain.Interfaces;
+using Gestio.Api.Domain.Errores;
 using System.Text.Json.Serialization;
 
 namespace Gestio.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
 public class NotificacionesController(
-    NotificacionesService notificacionesService) : ControllerBase
+    NotificacionesService notificacionesService,
+    ICurrentUserService currentUserService,
+    ValidadorAccesoNotificacionesService validadorAcceso) : ControllerBase
 {
-    private Guid ObtenerUsuarioId()
-    {
-        var claim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value 
-            ?? User.FindFirst("sub")?.Value;
-        return Guid.TryParse(claim, out var id) ? id : Guid.Empty;
-    }
-
     /// <summary>
     /// Obtiene las notificaciones recientes del usuario autenticado
     /// </summary>
@@ -27,20 +22,23 @@ public class NotificacionesController(
         [FromQuery] int cantidad = 50,
         CancellationToken ct = default)
     {
-        var usuarioId = ObtenerUsuarioId();
-        if (usuarioId == Guid.Empty) return Unauthorized();
+        var usuario = await currentUserService.ObtenerAsync(ct);
+        if (usuario is null) return Unauthorized();
 
-        var notificaciones = await notificacionesService.ObtenerNotificacionesAsync(usuarioId, cantidad, ct);
+        var notificaciones = await notificacionesService.ObtenerNotificacionesAsync(usuario.Id, Math.Clamp(cantidad, 1, 100), ct);
+        var accesibles = new List<NotificacionDto>();
+        foreach (var notificacion in notificaciones)
+        {
+            if (await validadorAcceso.PuedeAccederAsync(usuario.Id, notificacion.EntidadId,
+                    notificacion.EntidadSecundariaId, notificacion.Tipo, ct))
+            {
+                accesibles.Add(new NotificacionDto(notificacion.Id, notificacion.Tipo.ToString(),
+                    notificacion.Mensaje, notificacion.EntidadId, notificacion.EntidadSecundariaId,
+                    notificacion.FechaCreacion, notificacion.Leida, notificacion.FechaLectura));
+            }
+        }
 
-        return Ok(notificaciones.Select(n => new NotificacionDto(
-            n.Id,
-            n.Tipo.ToString(),
-            n.Mensaje,
-            n.EntidadId,
-            n.EntidadSecundariaId,
-            n.FechaCreacion,
-            n.Leida,
-            n.FechaLectura)));
+        return Ok(accesibles);
     }
 
     /// <summary>
@@ -49,10 +47,17 @@ public class NotificacionesController(
     [HttpGet("no-leidas/cantidad")]
     public async Task<ActionResult<CounterDto>> ContarNoLeidas(CancellationToken ct = default)
     {
-        var usuarioId = ObtenerUsuarioId();
-        if (usuarioId == Guid.Empty) return Unauthorized();
+        var usuario = await currentUserService.ObtenerAsync(ct);
+        if (usuario is null) return Unauthorized();
 
-        var cantidad = await notificacionesService.ContarNoLeidasAsync(usuarioId, ct);
+        var noLeidas = await notificacionesService.ObtenerNoLeidasAsync(usuario.Id, ct);
+        var cantidad = 0;
+        foreach (var notificacion in noLeidas)
+        {
+            if (await validadorAcceso.PuedeAccederAsync(usuario.Id, notificacion.EntidadId,
+                    notificacion.EntidadSecundariaId, notificacion.Tipo, ct))
+                cantidad++;
+        }
         return Ok(new CounterDto(cantidad));
     }
 
@@ -62,10 +67,10 @@ public class NotificacionesController(
     [HttpPut("{id}/leer")]
     public async Task<IActionResult> MarcarComoLeida(Guid id, CancellationToken ct = default)
     {
-        var usuarioId = ObtenerUsuarioId();
-        if (usuarioId == Guid.Empty) return Unauthorized();
+        var usuario = await currentUserService.ObtenerAsync(ct);
+        if (usuario is null) return Unauthorized();
 
-        var resultado = await notificacionesService.MarcarComoLeidaAsync(id, usuarioId, ct);
+        var resultado = await notificacionesService.MarcarComoLeidaAsync(id, usuario.Id, ct);
 
         if (!resultado)
             return NotFound();
@@ -79,10 +84,29 @@ public class NotificacionesController(
     [HttpPut("leer-todas")]
     public async Task<IActionResult> MarcarTodasComoLeidas(CancellationToken ct = default)
     {
-        var usuarioId = ObtenerUsuarioId();
-        if (usuarioId == Guid.Empty) return Unauthorized();
+        var usuario = await currentUserService.ObtenerAsync(ct);
+        if (usuario is null) return Unauthorized();
 
-        await notificacionesService.MarcarTodasComoLeidasAsync(usuarioId, ct);
+        await notificacionesService.MarcarTodasComoLeidasAsync(usuario.Id, ct);
+        return NoContent();
+    }
+
+    [HttpGet("preferencias")]
+    public async Task<ActionResult<PreferenciasNotificacionesDto>> ObtenerPreferencias(CancellationToken ct)
+    {
+        var usuario = await currentUserService.ObtenerAsync(ct);
+        if (usuario is null) return Unauthorized();
+        return Ok(new PreferenciasNotificacionesDto(await notificacionesService.ObtenerDiasAntelacionAsync(usuario.Id, ct)));
+    }
+
+    [HttpPut("preferencias")]
+    public async Task<IActionResult> ActualizarPreferencias(PreferenciasNotificacionesDto request, CancellationToken ct)
+    {
+        var usuario = await currentUserService.ObtenerAsync(ct);
+        if (usuario is null) return Unauthorized();
+        if (request.DiasAntelacion is < 1 or > 90)
+            return Problem(statusCode: 400, detail: "El plazo de antelación debe estar entre 1 y 90 días.");
+        await notificacionesService.ActualizarDiasAntelacionAsync(usuario.Id, request.DiasAntelacion, ct);
         return NoContent();
     }
 }
@@ -99,3 +123,5 @@ public record NotificacionDto(
 );
 
 public record CounterDto([property: JsonPropertyName("cantidad")] int Cantidad);
+
+public record PreferenciasNotificacionesDto([property: JsonPropertyName("diasAntelacion")] int DiasAntelacion);
