@@ -138,14 +138,18 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
         if (!usuarioId) return
 
         // Cargar inicial
-        void obtenerNotificaciones()
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        obtenerNotificaciones().catch(() => {
+            // Ya logged en el callback
+        })
 
         const intervalo = setInterval(() => {
             void obtenerCuentaNoLeidas()
         }, 30000) // Cada 30 segundos solo el contador
 
         return () => clearInterval(intervalo)
-    }, [usuarioId, obtenerNotificaciones, obtenerCuentaNoLeidas])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [usuarioId]) // Sin incluir obtenerNotificaciones ni obtenerCuentaNoLeidas
 
     return {
         notificaciones,

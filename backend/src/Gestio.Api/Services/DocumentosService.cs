@@ -25,6 +25,7 @@ public sealed class DocumentosService(
     ILogger<DocumentosService> logger,
     ILectorDocumento lector,
     AccesoDocumentos acceso,
+    EventosNotificacionesService? eventosNotificaciones = null,
     VinculacionEvidenciasChecklistService? vinculacionEvidencias = null)
 {
     // Catálogo asignable (PB-09). SIN_CLASIFICAR es solo el estado inicial: no se puede elegir.
@@ -254,6 +255,8 @@ public sealed class DocumentosService(
             return new Error("documento.ocupado", "Otro procesamiento ya ha comenzado. Actualiza el documento.", TipoError.CONFLICTO);
         }
 
+        var nuevasAnomalias = new List<Anomalia>();
+
         try
         {
             if (original is null) throw new InvalidOperationException("No se puede acceder al archivo original conservado.", falloOriginal);
@@ -289,14 +292,14 @@ public sealed class DocumentosService(
                 confianzaCampos = extraccion.ConfianzaCampos
             });
 
-            if (documento.ExtraccionIa is not null) context.Remove(documento.ExtraccionIa);
+                if (documento.ExtraccionIa is not null) context.Remove(documento.ExtraccionIa);
 
-            documento.ExtraccionIa = extraccion;
-            context.Add(extraccion);
-            RevisarAnomalias(documento);
-            documento.Estado = EstadoDocumento.PENDIENTE_VALIDACION;
-            intento.Resultado = "CORRECTO";
-        }
+                documento.ExtraccionIa = extraccion;
+                context.Add(extraccion);
+                nuevasAnomalias = RevisarAnomalias(documento);
+                documento.Estado = EstadoDocumento.PENDIENTE_VALIDACION;
+                intento.Resultado = "CORRECTO";
+            }
         catch (Exception ex)
         {
             logger.LogWarning(ex, "Fallo de extracción de {DocumentoId}", id);
@@ -316,6 +319,33 @@ public sealed class DocumentosService(
         context.Add(fin);
 
         await context.SaveChangesAsync(CancellationToken.None);
+
+        // Notificar a gestores cuando el documento está listo para validar (PB-28)
+        if (intento.Error is null && eventosNotificaciones is not null)
+        {
+            try
+            {
+                await eventosNotificaciones.NotificarDocumentoListoParaValidarAsync(documento.Id, CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Error al generar notificación de documento listo para validar {DocumentoId}", id);
+            }
+
+            // Notificar anomalías detectadas (PB-28)
+            foreach (var anomalia in nuevasAnomalias)
+            {
+                try
+                {
+                    await eventosNotificaciones.NotificarAnomaliaAsync(anomalia.Id, documento.UsuarioId, CancellationToken.None);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Error al generar notificación de anomalía {AnomaliaId}", anomalia.Id);
+                }
+            }
+        }
+
         return (await ObtenerAsync(usuario, id, CancellationToken.None))!;
     }
 
@@ -564,6 +594,19 @@ public sealed class DocumentosService(
             }
         }
 
+        // Generar notificación de documento validado (PB-28)
+        if (eventosNotificaciones is not null)
+        {
+            try
+            {
+                await eventosNotificaciones.NotificarDocumentoValidadoAsync(documento, CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Error al generar notificación de validación para documento {DocumentoId}", id);
+            }
+        }
+
         return (await ObtenerAsync(usuario, id, cancellationToken))!;
     }
 
@@ -644,9 +687,9 @@ public sealed class DocumentosService(
 
     // Aplica las reglas de PB-11 a los valores vigentes. Crea las anomalías nuevas y da por resueltas las
     // que una corrección ha eliminado, sin borrarlas: queda el registro de que se detectaron.
-    private void RevisarAnomalias(Documento documento)
+    private List<Anomalia> RevisarAnomalias(Documento documento)
     {
-        if (documento.ExtraccionIa is null) return;
+        if (documento.ExtraccionIa is null) return [];
 
         var detectadas = DetectorAnomalias.Detectar(documento.ExtraccionIa);
         var pendientes = documento.Anomalias
@@ -666,6 +709,7 @@ public sealed class DocumentosService(
                 pendiente.Descripcion = sigue.Descripcion;
         }
 
+        var nuevasAnomalias = new List<Anomalia>();
         foreach (var nueva in detectadas.Where(d => !pendientes.Any(p => p.Tipo == d.Tipo && p.Campo == d.Campo)))
         {
             // ADVERTENCIA: avisa al gestor pero no bloquea la revisión.
@@ -682,7 +726,10 @@ public sealed class DocumentosService(
             };
             documento.Anomalias.Add(anomalia);
             context.Add(anomalia);
+            nuevasAnomalias.Add(anomalia);
         }
+
+        return nuevasAnomalias;
     }
 
     private static readonly Dictionary<string, string> Etiquetas = new(StringComparer.OrdinalIgnoreCase)

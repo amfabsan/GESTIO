@@ -43,8 +43,8 @@ const MENSAJES_VACIOS: Record<FiltroBuzon, string> = {
 function obtenerMensajeError(documento: Documento): string | null {
     if (documento.estado === 'ERROR') {
         const ultimoIntento = documento.intentos?.[documento.intentos.length - 1]
-        if (ultimoIntento?.detalle) {
-            return `Error: ${ultimoIntento.detalle}`
+        if (ultimoIntento?.error) {
+            return `Error: ${ultimoIntento.error}`
         }
         return 'Error al procesar el documento. Puedes reintentar.'
     }
@@ -252,13 +252,13 @@ export function BuzonPage() {
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => void reintentar(documento.id)}
-                                                                        disabled={reintentando}
+                                                                        disabled={reintentando === documento.id}
                                                                         title="Reintentar extracción"
                                                                         className="rounded-lg p-1.5 transition-colors hover:bg-fondo disabled:cursor-not-allowed disabled:opacity-50"
                                                                         aria-label={`Reintentar extracción de ${documento.nombreArchivo}`}
                                                                     >
                                                                         <RefreshCw
-                                                                            className={`size-5 text-tinta ${reintentando ? 'animate-spin' : ''}`}
+                                                                            className={`size-5 text-tinta ${reintentando === documento.id ? 'animate-spin' : ''}`}
                                                                             aria-hidden="true"
                                                                         />
                                                                     </button>
@@ -303,14 +303,14 @@ export function BuzonPage() {
                                                                                     <button
                                                                                         type="button"
                                                                                         onClick={() => void reintentar(documento.id)}
-                                                                                        disabled={reintentando}
+                                                                                        disabled={!!( reintentando === documento.id)}
                                                                                         className="mt-2 inline-flex items-center gap-1 text-xs font-bold underline hover:no-underline disabled:cursor-not-allowed disabled:opacity-50"
                                                                                     >
                                                                                         <RefreshCw
-                                                                                            className={`size-3 ${reintentando ? 'animate-spin' : ''}`}
+                                                                                            className={`size-3 ${reintentando === documento.id ? 'animate-spin' : ''}`}
                                                                                             aria-hidden="true"
                                                                                         />
-                                                                                        {reintentando ? 'Reintentando...' : 'Reintentar extracción'}
+                                                                                        {reintentando === documento.id ? 'Reintentando...' : 'Reintentar extracción'}
                                                                                     </button>
                                                                                 </div>
                                                                             </div>

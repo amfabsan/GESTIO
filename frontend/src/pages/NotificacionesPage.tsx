@@ -1,4 +1,4 @@
-import { Bell, Check, CheckCheck, Loader } from 'lucide-react'
+import { Check, CheckCheck, Loader } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'

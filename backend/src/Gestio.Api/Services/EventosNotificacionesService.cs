@@ -121,4 +121,24 @@ public sealed class EventosNotificacionesService
         if (obligacionesProximas.Count > 0)
             await _context.SaveChangesAsync(ct);
     }
+
+    /// <summary>
+    /// Notifica al autónomo que su documento ha sido validado y aprobado
+    /// </summary>
+    public async Task NotificarDocumentoValidadoAsync(Documento documento, CancellationToken ct)
+    {
+        var notificacion = new Notificacion
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = documento.UsuarioId,
+            Tipo = TipoNotificacion.DOCUMENTO_VALIDADO,
+            Mensaje = $"Documento '{documento.NombreArchivo}' ha sido validado y aprobado.",
+            EntidadId = documento.Id,
+            FechaCreacion = _timeProvider.GetUtcNow(),
+            Leida = false,
+        };
+
+        _context.Notificaciones.Add(notificacion);
+        await _context.SaveChangesAsync(ct);
+    }
 }

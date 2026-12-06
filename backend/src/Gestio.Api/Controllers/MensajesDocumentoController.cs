@@ -13,7 +13,7 @@ namespace Gestio.Api.Controllers;
 [ApiController]
 [Route("api/documentos")]
 public sealed class MensajesDocumentoController(
-    ApplicationDbContext db, AccesoDocumentos acceso, ICurrentUserService usuarios) : ControllerBase
+    ApplicationDbContext db, AccesoDocumentos acceso, ICurrentUserService usuarios, EventosNotificacionesService? eventosNotificaciones = null) : ControllerBase
 {
     private const int Limite = 1000;
 
@@ -94,6 +94,22 @@ public sealed class MensajesDocumentoController(
 
         db.MensajesDocumento.Add(mensaje);
         await db.SaveChangesAsync(ct);
+
+        // Generar notificaciones para destinatarios (PB-28)
+        if (eventosNotificaciones is not null)
+        {
+            foreach (var destinatario in destinatarios)
+            {
+                try
+                {
+                    await eventosNotificaciones.NotificarMensajeDocumentoAsync(documentoId, mensaje.Id, usuario.Id, ct);
+                }
+                catch (Exception ex)
+                {
+                    // Log error pero no falla la respuesta
+                }
+            }
+        }
 
         return StatusCode(201, await db.MensajesDocumento.Where(m => m.Id == mensaje.Id).Select(Proyeccion).SingleAsync(ct));
     }
