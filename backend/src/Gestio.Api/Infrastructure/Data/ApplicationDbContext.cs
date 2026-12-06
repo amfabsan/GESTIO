@@ -31,6 +31,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<RegistroFacturacion> RegistrosFacturacion => Set<RegistroFacturacion>();
 
+    public DbSet<ObligacionFiscal> ObligacionesFiscales => Set<ObligacionFiscal>();
     public DbSet<ElementoChecklistObligacion> ElementosChecklistObligacion => Set<ElementoChecklistObligacion>();
 
     public DbSet<HistorialElementoChecklist> HistorialElementosChecklist => Set<HistorialElementoChecklist>();
@@ -39,6 +40,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<InclusiónGastoEnEstimación> InclusionesGastosEnEstimación => Set<InclusiónGastoEnEstimación>();
     public DbSet<NumeroWhatsapp> NumerosWhatsapp => Set<NumeroWhatsapp>();
     public DbSet<MensajeWhatsappRecibido> MensajesWhatsapp => Set<MensajeWhatsappRecibido>();
+
+    public DbSet<Notificacion> Notificaciones => Set<Notificacion>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
@@ -84,5 +87,17 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
                             .OnDelete(DeleteBehavior.SetNull);
             b.HasIndex(a => a.DocumentoRelacionadoId);
         });
+
+        modelBuilder.Entity<Notificacion>(b =>
+        {
+            b.HasOne(n => n.Usuario)
+                .WithMany()
+                .HasForeignKey(n => n.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+            b.HasIndex(n => n.UsuarioId);
+            b.HasIndex(n => n.Leida);
+            b.HasIndex(n => n.FechaCreacion);
+        });
     }
 }
+
