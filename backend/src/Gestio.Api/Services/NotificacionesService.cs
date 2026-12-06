@@ -80,9 +80,43 @@ public sealed class NotificacionesService
         return notificacion;
     }
 
+    public async Task<Notificacion> NotificarAclaracionSolicitadaAsync(Guid documentoId, Guid usuarioId, CancellationToken ct)
+    {
+        var documento = await _context.Documentos.AsNoTracking()
+            .FirstOrDefaultAsync(d => d.Id == documentoId, ct)
+            ?? throw new InvalidOperationException($"Documento {documentoId} no encontrado");
+        var clave = $"ACLARACION:{usuarioId}:{documentoId}";
+        var existente = await _context.Notificaciones.AsNoTracking()
+            .FirstOrDefaultAsync(n => n.ClaveDeduplicacion == clave, ct);
+        if (existente is not null) return existente;
+
+        var notificacion = new Notificacion
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = usuarioId,
+            Tipo = TipoNotificacion.ACLARACION_SOLICITADA,
+            Mensaje = $"Tu gestor solicita una aclaración sobre {documento.NombreArchivo}.",
+            EntidadId = documentoId,
+            FechaCreacion = _timeProvider.GetUtcNow(),
+            Leida = false,
+            ClaveDeduplicacion = clave,
+        };
+        _context.Notificaciones.Add(notificacion);
+        try
+        {
+            await _context.SaveChangesAsync(ct);
+            return notificacion;
+        }
+        catch (DbUpdateException)
+        {
+            _context.Entry(notificacion).State = EntityState.Detached;
+            return await _context.Notificaciones.AsNoTracking()
+                .FirstAsync(n => n.ClaveDeduplicacion == clave, ct);
+        }
+    }
+
     /// <summary>
-    /// Genera una notificación para un usuario sobre una anomalía detectada
-    /// Sin duplicados: verifica que no exista ya una notificación sin leer para esta anomalía
+    /// Genera una notificación para un usuario sobre una anomalía detectada.
     /// </summary>
     public async Task<Notificacion> NotificarAnomaliaAsync(Guid anomaliaId, Guid usuarioId, CancellationToken ct)
     {
@@ -129,17 +163,17 @@ public sealed class NotificacionesService
     /// <summary>
     /// Genera una notificación cuando hay un mensaje nuevo en la conversación de un documento
     /// </summary>
-    public async Task<Notificacion> NotificarMensajeNuevoAsync(Guid documentoId, Guid mensajeId, Guid destinatarioId, CancellationToken ct)
+    public async Task<Notificacion> NotificarMensajeNuevoAsync(Guid documentoId, Guid mensajeId, Guid usuarioRemitenteId, Guid destinatarioId, CancellationToken ct)
     {
         var documento = await _context.Documentos.AsNoTracking()
             .FirstOrDefaultAsync(d => d.Id == documentoId, ct)
             ?? throw new InvalidOperationException($"Documento {documentoId} no encontrado");
 
-        var remitente = await _context.MensajesDocumento.AsNoTracking()
-            .Where(m => m.Id == mensajeId)
-            .Select(m => m.Autor.Nombre + " " + m.Autor.PrimerApellido)
+        var remitente = await _context.Usuarios.AsNoTracking()
+            .Where(u => u.Id == usuarioRemitenteId)
+            .Select(u => u.Nombre + " " + u.PrimerApellido)
             .FirstOrDefaultAsync(ct)
-            ?? throw new InvalidOperationException($"Mensaje {mensajeId} no encontrado");
+            ?? throw new InvalidOperationException($"Usuario {usuarioRemitenteId} no encontrado");
 
         var notificacion = new Notificacion
         {

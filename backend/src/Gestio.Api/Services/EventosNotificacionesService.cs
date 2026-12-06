@@ -120,7 +120,15 @@ public sealed class EventosNotificacionesService
         if (destinatarioId == usuarioRemitenteId)
             return;
 
-        await _notificacionesService.NotificarMensajeNuevoAsync(documentoId, mensajeId, destinatarioId, ct);
+        await _notificacionesService.NotificarMensajeNuevoAsync(documentoId, mensajeId, usuarioRemitenteId, destinatarioId, ct);
+    }
+
+    public async Task NotificarAclaracionSolicitadaAsync(Guid documentoId, CancellationToken ct)
+    {
+        var documento = await _context.Documentos.AsNoTracking()
+            .FirstOrDefaultAsync(d => d.Id == documentoId, ct);
+        if (documento is null) return;
+        await _notificacionesService.NotificarAclaracionSolicitadaAsync(documentoId, documento.UsuarioId, ct);
     }
 
     /// <summary>
@@ -167,6 +175,7 @@ public sealed class EventosNotificacionesService
                     Mensaje = $"Recordatorio: Obligación '{obligacion.Nombre}' vence el {obligacion.FechaPrevista:dd/MM/yyyy}",
                     EntidadId = obligacion.Id,
                     EntidadSecundariaId = obligacion.AutonomoId,
+                    Ejercicio = obligacion.Ejercicio,
                     FechaCreacion = _timeProvider.GetUtcNow(),
                     Leida = false,
                     ClaveDeduplicacion = $"OBLIGACION:{destinatario.Id}:{obligacion.Id}:{plazo}",

@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Gestio.Api.Services;
-using Gestio.Api.Domain.Enums;
 using Gestio.Api.Domain.Interfaces;
-using Gestio.Api.Domain.Errores;
 using System.Text.Json.Serialization;
 
 namespace Gestio.Api.Controllers;
@@ -34,7 +32,7 @@ public class NotificacionesController(
             {
                 accesibles.Add(new NotificacionDto(notificacion.Id, notificacion.Tipo.ToString(),
                     notificacion.Mensaje, notificacion.EntidadId, notificacion.EntidadSecundariaId,
-                    notificacion.FechaCreacion, notificacion.Leida, notificacion.FechaLectura));
+                    notificacion.FechaCreacion, notificacion.Leida, notificacion.FechaLectura, notificacion.Ejercicio));
             }
         }
 
@@ -119,7 +117,8 @@ public record NotificacionDto(
     [property: JsonPropertyName("entidadSecundariaId")] Guid? EntidadSecundariaId,
     [property: JsonPropertyName("fechaCreacion")] DateTimeOffset FechaCreacion,
     [property: JsonPropertyName("leida")] bool Leida,
-    [property: JsonPropertyName("fechaLectura")] DateTimeOffset? FechaLectura
+    [property: JsonPropertyName("fechaLectura")] DateTimeOffset? FechaLectura,
+    [property: JsonPropertyName("ejercicio")] int? Ejercicio
 );
 
 public record CounterDto([property: JsonPropertyName("cantidad")] int Cantidad);

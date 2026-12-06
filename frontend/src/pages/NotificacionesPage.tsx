@@ -44,14 +44,16 @@ export function NotificacionesPage() {
         switch (notificacion.tipo) {
             case 'DOCUMENTO_PENDIENTE_VALIDACION':
             case 'ANOMALIA_DETECTADA':
-            case 'MENSAJE_NUEVO':
                 if (notificacion.entidadId) navigate(`${rutaDocumento}?documento=${notificacion.entidadId}`)
+                break
+            case 'MENSAJE_NUEVO':
+                if (notificacion.entidadId) navigate(`/mensajes/${notificacion.entidadId}`)
                 break
             case 'RECORDATORIO_OBLIGACION':
                 if (notificacion.entidadId) {
                     navigate(esGestor && notificacion.entidadSecundariaId
                         ? `/gestor/clientes/${notificacion.entidadSecundariaId}/calendario`
-                        : '/autonomo/calendario', { state: { obligacionId: notificacion.entidadId } })
+                        : '/autonomo/calendario', { state: { obligacionId: notificacion.entidadId, ejercicio: notificacion.ejercicio } })
                 }
                 break
             case 'DOCUMENTO_VALIDADO':

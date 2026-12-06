@@ -22,15 +22,6 @@ public sealed class RecordatoriosObligacionesBackgroundService : BackgroundServi
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // Esperar hasta la siguiente medianoche para comenzar
-        var ahora = DateTime.UtcNow;
-        var proximaMedianoche = ahora.Date.AddDays(1);
-        var delay = proximaMedianoche - ahora;
-
-        _logger.LogInformation("RecordatoriosObligacionesBackgroundService iniciará en {delay}", delay);
-        await Task.Delay(delay, stoppingToken);
-
-        // Ejecutar diariamente
         while (!stoppingToken.IsCancellationRequested)
         {
             try
@@ -50,7 +41,7 @@ public sealed class RecordatoriosObligacionesBackgroundService : BackgroundServi
                 _logger.LogError(ex, "Error al generar recordatorios de obligaciones");
             }
 
-            // Esperar hasta la siguiente medianoche
+            // Ejecutar al arrancar y repetir cada 24 horas.
             await Task.Delay(TimeSpan.FromHours(24), stoppingToken);
         }
     }
