@@ -647,18 +647,6 @@ public sealed class DocumentosService(
 
         await context.SaveChangesAsync(cancellationToken);
 
-        if (eventosNotificaciones is not null)
-        {
-            try
-            {
-                await eventosNotificaciones.NotificarAclaracionSolicitadaAsync(documento.Id, CancellationToken.None);
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "Error al generar notificación de aclaración para documento {DocumentoId}", id);
-            }
-        }
-
         return (await ObtenerAsync(usuario, id, cancellationToken))!;
     }
 

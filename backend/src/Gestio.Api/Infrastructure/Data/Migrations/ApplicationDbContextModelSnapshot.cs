@@ -864,9 +864,6 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                     b.Property<Guid?>("EntidadSecundariaId")
                         .HasColumnType("uuid");
 
-                    b.Property<int?>("Ejercicio")
-                        .HasColumnType("integer");
-
                     b.Property<string>("ClaveDeduplicacion")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");

@@ -65,17 +65,15 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
         switch (notificacion.tipo) {
             case 'DOCUMENTO_PENDIENTE_VALIDACION':
             case 'ANOMALIA_DETECTADA':
+            case 'MENSAJE_NUEVO':
                 // Ir a buzón/documento
                 if (notificacion.entidadId) navigate(`${rutaDocumento}?documento=${notificacion.entidadId}`)
-                break
-            case 'MENSAJE_NUEVO':
-                if (notificacion.entidadId) navigate(`/mensajes/${notificacion.entidadId}`)
                 break
             case 'RECORDATORIO_OBLIGACION':
                 if (notificacion.entidadId) {
                     navigate(esGestor && notificacion.entidadSecundariaId
                         ? `/gestor/clientes/${notificacion.entidadSecundariaId}/calendario`
-                        : '/autonomo/calendario', { state: { obligacionId: notificacion.entidadId, ejercicio: notificacion.ejercicio } })
+                        : '/autonomo/calendario', { state: { obligacionId: notificacion.entidadId } })
                 }
                 break
             case 'DOCUMENTO_VALIDADO':
@@ -88,13 +86,7 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
     }
 
     const abrirNotificacion = async (notificacion: typeof notificaciones[0]) => {
-        if (!notificacion.leida) {
-            try {
-                await marcarComoLeida(notificacion.id)
-            } catch (error) {
-                console.error('Error al marcar notificación:', error)
-            }
-        }
+        if (!notificacion.leida) await marcarComoLeida(notificacion.id)
         irANotificacion(notificacion)
     }
 

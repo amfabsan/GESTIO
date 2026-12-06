@@ -37,8 +37,6 @@ public sealed class Notificacion
 
     public string? ClaveDeduplicacion { get; set; }
 
-    public int? Ejercicio { get; set; }
-
     /// <summary>
     /// Fecha de creación de la notificación
     /// </summary>
