@@ -5,6 +5,8 @@ using Gestio.Api.Infrastructure.Data;
 using Gestio.Api.Infrastructure.Identidad;
 using Gestio.Api.Infrastructure.Storage;
 using Gestio.Api.Services;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -71,6 +73,13 @@ if (builder.Configuration.GetValue<bool>($"{WhatsappOptions.Seccion}:Habilitado"
 else
     builder.Services.AddSingleton<IProveedorWhatsapp, Gestio.Api.Infrastructure.Whatsapp.ProveedorWhatsappDesactivado>();
 
+builder.Services.AddScoped<NotificacionesService>();
+builder.Services.AddScoped<EventosNotificacionesService>();
+builder.Services.AddScoped<ValidadorAccesoNotificacionesService>();
+
+// Para ejecutar tareas periódicas de recordatorios (ej: cada día a las 00:00)
+builder.Services.AddHostedService<RecordatoriosObligacionesBackgroundService>();
+
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 
@@ -108,3 +117,52 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+/// <summary>
+/// Servicio que se ejecuta periódicamente para generar recordatorios de obligaciones
+/// </summary>
+public sealed class RecordatoriosObligacionesBackgroundService : BackgroundService
+{
+    private readonly IServiceProvider _serviceProvider;
+    private readonly ILogger<RecordatoriosObligacionesBackgroundService> _logger;
+
+    public RecordatoriosObligacionesBackgroundService(IServiceProvider serviceProvider, ILogger<RecordatoriosObligacionesBackgroundService> logger)
+    {
+        _serviceProvider = serviceProvider;
+        _logger = logger;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        // Esperar hasta la siguiente medianoche para comenzar
+        var ahora = DateTime.UtcNow;
+        var proximaMedianoche = ahora.Date.AddDays(1);
+        var delay = proximaMedianoche - ahora;
+
+        await Task.Delay(delay, stoppingToken);
+
+        // Ejecutar diariamente
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            try
+            {
+                _logger.LogInformation("Iniciando generación de recordatorios de obligaciones");
+
+                using (var scope = _serviceProvider.CreateScope())
+                {
+                    var eventosService = scope.ServiceProvider.GetRequiredService<EventosNotificacionesService>();
+                    await eventosService.GenerarRecordatoriosObligacionesAsync(diasAntelacion: 7, stoppingToken);
+                }
+
+                _logger.LogInformation("Recordatorios de obligaciones generados exitosamente");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error al generar recordatorios de obligaciones");
+            }
+
+            // Esperar hasta la siguiente medianoche
+            await Task.Delay(TimeSpan.FromHours(24), stoppingToken);
+        }
+    }
+}
