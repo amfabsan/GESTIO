@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Gestio.Api.Infrastructure.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class Notificaciones : Migration
+    public partial class AddNotificaciones : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "notificaciones",
+                name: "Notificaciones",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -27,9 +27,9 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_notificaciones", x => x.Id);
+                    table.PrimaryKey("PK_Notificaciones", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_notificaciones_usuarios_UsuarioId",
+                        name: "FK_Notificaciones_usuarios_UsuarioId",
                         column: x => x.UsuarioId,
                         principalTable: "usuarios",
                         principalColumn: "Id",
@@ -37,26 +37,26 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_notificaciones_UsuarioId",
-                table: "notificaciones",
-                column: "UsuarioId");
+                name: "IX_Notificaciones_FechaCreacion",
+                table: "Notificaciones",
+                column: "FechaCreacion");
 
             migrationBuilder.CreateIndex(
-                name: "IX_notificaciones_Leida",
-                table: "notificaciones",
+                name: "IX_Notificaciones_Leida",
+                table: "Notificaciones",
                 column: "Leida");
 
             migrationBuilder.CreateIndex(
-                name: "IX_notificaciones_FechaCreacion",
-                table: "notificaciones",
-                column: "FechaCreacion");
+                name: "IX_Notificaciones_UsuarioId",
+                table: "Notificaciones",
+                column: "UsuarioId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "notificaciones");
+                name: "Notificaciones");
         }
     }
 }
