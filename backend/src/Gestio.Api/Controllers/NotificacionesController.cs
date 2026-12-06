@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Gestio.Api.Services;
 using System.Security.Claims;
+using System.Text.Json.Serialization;
 
 namespace Gestio.Api.Controllers;
 
@@ -87,14 +88,14 @@ public class NotificacionesController(
 }
 
 public record NotificacionDto(
-    Guid Id,
-    string Tipo,
-    string Mensaje,
-    Guid? EntidadId,
-    Guid? EntidadSecundariaId,
-    DateTimeOffset FechaCreacion,
-    bool Leida,
-    DateTimeOffset? FechaLectura
+    [property: JsonPropertyName("id")] Guid Id,
+    [property: JsonPropertyName("tipo")] string Tipo,
+    [property: JsonPropertyName("mensaje")] string Mensaje,
+    [property: JsonPropertyName("entidadId")] Guid? EntidadId,
+    [property: JsonPropertyName("entidadSecundariaId")] Guid? EntidadSecundariaId,
+    [property: JsonPropertyName("fechaCreacion")] DateTimeOffset FechaCreacion,
+    [property: JsonPropertyName("leida")] bool Leida,
+    [property: JsonPropertyName("fechaLectura")] DateTimeOffset? FechaLectura
 );
 
-public record CounterDto(int Cantidad);
+public record CounterDto([property: JsonPropertyName("cantidad")] int Cantidad);

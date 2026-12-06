@@ -83,21 +83,20 @@ public sealed class NotificacionesService
     /// <summary>
     /// Genera una notificación cuando hay un mensaje nuevo en la conversación de un documento
     /// </summary>
-    public async Task<Notificacion> NotificarMensajeNuevoAsync(Guid documentoId, Guid mensajeId, Guid usuarioIdRemitente, CancellationToken ct)
+    public async Task<Notificacion> NotificarMensajeNuevoAsync(Guid documentoId, Guid mensajeId, Guid destinatarioId, CancellationToken ct)
     {
         var documento = await _context.Documentos.AsNoTracking()
-            .Include(d => d.Usuario)
             .FirstOrDefaultAsync(d => d.Id == documentoId, ct)
             ?? throw new InvalidOperationException($"Documento {documentoId} no encontrado");
 
         var remitente = await _context.Usuarios.AsNoTracking()
-            .FirstOrDefaultAsync(u => u.Id == usuarioIdRemitente, ct)
-            ?? throw new InvalidOperationException($"Usuario {usuarioIdRemitente} no encontrado");
+            .FirstOrDefaultAsync(u => u.Id == documento.UsuarioId, ct)
+            ?? throw new InvalidOperationException($"Usuario {documento.UsuarioId} no encontrado");
 
         var notificacion = new Notificacion
         {
             Id = Guid.NewGuid(),
-            UsuarioId = documento.UsuarioId,
+            UsuarioId = destinatarioId,
             Tipo = TipoNotificacion.MENSAJE_NUEVO,
             Mensaje = $"Nuevo mensaje de {remitente.Nombre} {remitente.PrimerApellido} en {documento.NombreArchivo}",
             EntidadId = documentoId,

@@ -57,25 +57,6 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
         }
     }, [usuarioId])
 
-    const obtenerCuentaNoLeidas = useCallback(async () => {
-        if (!usuarioId) return
-
-        try {
-            const response = await fetch(`${API_BASE}/notificaciones/no-leidas/cantidad`, {
-                credentials: 'include',
-            })
-
-            if (!response.ok) {
-                throw new Error('Error al obtener contador')
-            }
-
-            const { cantidad } = await response.json()
-            setNoLeidasCount(cantidad)
-        } catch (err) {
-            console.error('Error al obtener contador de no leídas:', err)
-        }
-    }, [usuarioId])
-
     const marcarComoLeida = async (id: string) => {
         try {
             const response = await fetch(`${API_BASE}/notificaciones/${id}/leer`, {
@@ -137,19 +118,56 @@ export function useNotificaciones(usuarioId?: string): UseNotificacionesResult {
     useEffect(() => {
         if (!usuarioId) return
 
+        // Función interna para evitar dependencias circulares
+        const cargarInicial = async () => {
+            try {
+                setCargando(true)
+                setError(null)
+
+                const response = await fetch(`${API_BASE}/notificaciones?cantidad=50`, {
+                    credentials: 'include',
+                })
+
+                if (!response.ok) {
+                    throw new Error('Error al obtener notificaciones')
+                }
+
+                const datos = await response.json()
+                setNotificaciones(datos)
+
+                // Contar las no leídas
+                const sinLeer = datos.filter((n: Notificacion) => !n.leida).length
+                setNoLeidasCount(sinLeer)
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Error desconocido')
+            } finally {
+                setCargando(false)
+            }
+        }
+
         // Cargar inicial
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        obtenerNotificaciones().catch(() => {
-            // Ya logged en el callback
+        cargarInicial().catch(() => {
+            // Ya logged en cargarInicial
         })
 
-        const intervalo = setInterval(() => {
-            void obtenerCuentaNoLeidas()
-        }, 30000) // Cada 30 segundos solo el contador
+        // Actualizar contador cada 30 segundos
+        const intervalo = setInterval(async () => {
+            try {
+                const response = await fetch(`${API_BASE}/notificaciones/no-leidas/cantidad`, {
+                    credentials: 'include',
+                })
+
+                if (response.ok) {
+                    const { cantidad } = await response.json()
+                    setNoLeidasCount(cantidad)
+                }
+            } catch (err) {
+                console.error('Error al obtener contador de no leídas:', err)
+            }
+        }, 30000) // Cada 30 segundos
 
         return () => clearInterval(intervalo)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [usuarioId]) // Sin incluir obtenerNotificaciones ni obtenerCuentaNoLeidas
+    }, [usuarioId])
 
     return {
         notificaciones,

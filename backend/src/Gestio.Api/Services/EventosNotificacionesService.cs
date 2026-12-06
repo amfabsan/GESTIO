@@ -60,16 +60,13 @@ public sealed class EventosNotificacionesService
     /// <summary>
     /// Notifica cuando hay un mensaje nuevo en la conversación de un documento
     /// </summary>
-    public async Task NotificarMensajeDocumentoAsync(Guid documentoId, Guid mensajeId, Guid usuarioRemitenteId, CancellationToken ct)
+    public async Task NotificarMensajeDocumentoAsync(Guid documentoId, Guid mensajeId, Guid usuarioRemitenteId, Guid destinatarioId, CancellationToken ct)
     {
         // No notificar al remitente a sí mismo
-        var documento = await _context.Documentos.AsNoTracking()
-            .FirstOrDefaultAsync(d => d.Id == documentoId, ct);
+        if (destinatarioId == usuarioRemitenteId)
+            return;
 
-        if (documento?.UsuarioId != usuarioRemitenteId)
-        {
-            await _notificacionesService.NotificarMensajeNuevoAsync(documentoId, mensajeId, usuarioRemitenteId, ct);
-        }
+        await _notificacionesService.NotificarMensajeNuevoAsync(documentoId, mensajeId, destinatarioId, ct);
     }
 
     /// <summary>

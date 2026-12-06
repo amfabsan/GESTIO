@@ -102,7 +102,7 @@ public sealed class MensajesDocumentoController(
             {
                 try
                 {
-                    await eventosNotificaciones.NotificarMensajeDocumentoAsync(documentoId, mensaje.Id, usuario.Id, ct);
+                    await eventosNotificaciones.NotificarMensajeDocumentoAsync(documentoId, mensaje.Id, usuario.Id, destinatario, ct);
                 }
                 catch (Exception ex)
                 {
