@@ -14,6 +14,7 @@ import { BandejaValidacionPage } from '../pages/gestor/BandejaValidacionPage'
 import { EstimacionClientePage } from '../pages/gestor/EstimacionClientePage'
 import { UsersPage } from '../pages/UsersPage'
 import { MensajesPage } from '../pages/MensajesPage'
+import { NotificacionesPage } from '../pages/NotificacionesPage'
 import { useAuth } from '../context/useAuth'
 import { AppLayout } from '../components/layout/AppLayout'
 import { RoleGuard } from '../components/guards/RoleGuard'
@@ -30,6 +31,7 @@ export function AppRoutes() {
                 <Route index element={<HomeRedirect />} />
                 <Route path="users" element={<UsersPage />} />
                 <Route path="mensajes/:documentoId?" element={<MensajesPage />} />
+                <Route path="notificaciones" element={<NotificacionesPage />} />
 
                 <Route element={<RoleGuard rolPermitido="AUTONOMO" />}>
                     <Route path="autonomo/calendario" element={<CalendarioFiscalPage />} />
