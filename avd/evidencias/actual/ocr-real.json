@@ -1,0 +1,546 @@
+[
+  {
+    "Id": "REAL-001",
+    "Archivo": "FACTURA-001-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.095,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "COMERCIO DELTA S.L.",
+      "EmisorNif": "B12345674",
+      "FechaEmision": "2026-01-03",
+      "BaseImponible": 85.40,
+      "CuotaIva": 17.93
+    }
+  },
+  {
+    "Id": "REAL-002",
+    "Archivo": "FACTURA-002-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0835,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "SUMINISTROS NORTE S.L.",
+      "EmisorNif": "B98979651",
+      "FechaEmision": "2026-02-05",
+      "BaseImponible": 208.57,
+      "CuotaIva": 43.80
+    }
+  },
+  {
+    "Id": "REAL-003",
+    "Archivo": "FACTURA-003-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0856,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "PAPELERIA LEVANTE S.L.",
+      "EmisorNif": "B46128732",
+      "FechaEmision": "2026-03-07",
+      "BaseImponible": 331.74,
+      "CuotaIva": 69.67
+    }
+  },
+  {
+    "Id": "REAL-004",
+    "Archivo": "FACTURA-004-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0918,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "TALLERES RIBERA S.A.",
+      "EmisorNif": "A46281937",
+      "FechaEmision": "2026-04-09",
+      "BaseImponible": 454.91,
+      "CuotaIva": 95.53
+    }
+  },
+  {
+    "Id": "REAL-005",
+    "Archivo": "FACTURA-005-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0836,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "ELECTRICIDAD TURIA S.L.",
+      "EmisorNif": "B96552104",
+      "FechaEmision": "2026-05-11",
+      "BaseImponible": 578.08,
+      "CuotaIva": 121.40
+    }
+  },
+  {
+    "Id": "REAL-006",
+    "Archivo": "FACTURA-006-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0836,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "FERRETERIA CENTRAL S.L.",
+      "EmisorNif": "B46011276",
+      "FechaEmision": "2026-06-13",
+      "BaseImponible": 701.25,
+      "CuotaIva": 147.26
+    }
+  },
+  {
+    "Id": "REAL-007",
+    "Archivo": "FACTURA-007-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0996,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "INFORMATICA MAR S.L.",
+      "EmisorNif": "B12887345",
+      "FechaEmision": "2026-07-15",
+      "BaseImponible": 824.42,
+      "CuotaIva": 173.13
+    }
+  },
+  {
+    "Id": "REAL-008",
+    "Archivo": "FACTURA-008-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0883,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "LIMPIEZAS ALBA S.L.",
+      "EmisorNif": "B98712342",
+      "FechaEmision": "2026-08-17",
+      "BaseImponible": 947.59,
+      "CuotaIva": 198.99
+    }
+  },
+  {
+    "Id": "REAL-009",
+    "Archivo": "FACTURA-009-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.0859,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "TRANSPORTES SUR S.A.",
+      "EmisorNif": "A28765410",
+      "FechaEmision": "2026-09-19",
+      "BaseImponible": 1070.76,
+      "CuotaIva": 224.86
+    }
+  },
+  {
+    "Id": "REAL-010",
+    "Archivo": "FACTURA-010-pdf-texto.pdf",
+    "Grupo": "pdf_texto",
+    "Segundos": 0.1273,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "ASESORES BLASCO S.L.",
+      "EmisorNif": "B46550018",
+      "FechaEmision": "2026-10-21",
+      "BaseImponible": 1193.93,
+      "CuotaIva": 250.73
+    }
+  },
+  {
+    "Id": "REAL-011",
+    "Archivo": "FACTURA-001-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 20.7041,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "COMERCIO DELTA S.L.",
+      "EmisorNif": "B12345674",
+      "FechaEmision": "2026-01-03",
+      "BaseImponible": 85.40,
+      "CuotaIva": 17.93
+    }
+  },
+  {
+    "Id": "REAL-012",
+    "Archivo": "FACTURA-002-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 20.3023,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "SUMINISTROS NORTE S.L.",
+      "EmisorNif": "B98979651",
+      "FechaEmision": "2026-02-05",
+      "BaseImponible": 208.57,
+      "CuotaIva": 43.80
+    }
+  },
+  {
+    "Id": "REAL-013",
+    "Archivo": "FACTURA-003-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.8577,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "PAPELERIA LEVANTE S.L.",
+      "EmisorNif": "B46128732",
+      "FechaEmision": "2026-03-07",
+      "BaseImponible": 331.74,
+      "CuotaIva": 69.67
+    }
+  },
+  {
+    "Id": "REAL-014",
+    "Archivo": "FACTURA-004-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 20.0507,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "TALLERES RIBERA S.A.",
+      "EmisorNif": "A46281937",
+      "FechaEmision": "2026-04-09",
+      "BaseImponible": 454.91,
+      "CuotaIva": 95.53
+    }
+  },
+  {
+    "Id": "REAL-015",
+    "Archivo": "FACTURA-005-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.6734,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "ELECTRICIDAD TURIA S.L.",
+      "EmisorNif": "B96552104",
+      "FechaEmision": "2026-05-11",
+      "BaseImponible": 578.08,
+      "CuotaIva": 121.40
+    }
+  },
+  {
+    "Id": "REAL-016",
+    "Archivo": "FACTURA-006-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.8623,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "FERRETERIA CENTRAL S.L.",
+      "EmisorNif": "B46011276",
+      "FechaEmision": "2026-06-13",
+      "BaseImponible": 701.25,
+      "CuotaIva": 147.26
+    }
+  },
+  {
+    "Id": "REAL-017",
+    "Archivo": "FACTURA-007-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.7428,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "INFORMATICA MAR S.L.",
+      "EmisorNif": "B12887345",
+      "FechaEmision": "2026-07-15",
+      "BaseImponible": 824.42,
+      "CuotaIva": 173.13
+    }
+  },
+  {
+    "Id": "REAL-018",
+    "Archivo": "FACTURA-008-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.6947,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "LIMPIEZAS ALBA S.L.",
+      "EmisorNif": "B98712342",
+      "FechaEmision": "2026-08-17",
+      "BaseImponible": 947.59,
+      "CuotaIva": 198.99
+    }
+  },
+  {
+    "Id": "REAL-019",
+    "Archivo": "FACTURA-009-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.8394,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "TRANSPORTES SUR S.A.",
+      "EmisorNif": "A28765410",
+      "FechaEmision": "2026-09-19",
+      "BaseImponible": 1070.76,
+      "CuotaIva": 224.86
+    }
+  },
+  {
+    "Id": "REAL-020",
+    "Archivo": "FACTURA-010-300ppp.png",
+    "Grupo": "imagen_300ppp",
+    "Segundos": 19.9116,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "ASESORES BLASCO S.L.",
+      "EmisorNif": "B46550018",
+      "FechaEmision": "2026-10-21",
+      "BaseImponible": 1193.93,
+      "CuotaIva": 250.73
+    }
+  },
+  {
+    "Id": "REAL-021",
+    "Archivo": "FACTURA-001-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.3642,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "COMERCIO DELTA S.L.",
+      "EmisorNif": "B12345674",
+      "FechaEmision": "2026-01-03",
+      "BaseImponible": 85.40,
+      "CuotaIva": 17.93
+    }
+  },
+  {
+    "Id": "REAL-022",
+    "Archivo": "FACTURA-002-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.8579,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "SUMINISTROS NORTE S.L.",
+      "EmisorNif": "B98979651",
+      "FechaEmision": "2026-02-05",
+      "BaseImponible": 208.57,
+      "CuotaIva": 43.80
+    }
+  },
+  {
+    "Id": "REAL-023",
+    "Archivo": "FACTURA-003-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.7648,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "PAPELERIA LEVANTE S.L.",
+      "EmisorNif": "B46128732",
+      "FechaEmision": "2026-03-07",
+      "BaseImponible": 331.74,
+      "CuotaIva": 69.67
+    }
+  },
+  {
+    "Id": "REAL-024",
+    "Archivo": "FACTURA-004-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.3878,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "TALLERES RIBERA S.A.",
+      "EmisorNif": "A46281937",
+      "FechaEmision": "2026-04-09",
+      "BaseImponible": 454.91,
+      "CuotaIva": 95.53
+    }
+  },
+  {
+    "Id": "REAL-025",
+    "Archivo": "FACTURA-005-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.4044,
+    "Correctos": 4,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [
+      "FechaEmision: esperado=\u00222026-05-11\u0022, obtenido=null"
+    ],
+    "Campos": {
+      "EmisorNombre": "ELECTRICIDAD TURIA S.L.",
+      "EmisorNif": "B96552104",
+      "FechaEmision": null,
+      "BaseImponible": 578.08,
+      "CuotaIva": 121.40
+    }
+  },
+  {
+    "Id": "REAL-026",
+    "Archivo": "FACTURA-006-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.6619,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "FERRETERIA CENTRAL S.L.",
+      "EmisorNif": "B46011276",
+      "FechaEmision": "2026-06-13",
+      "BaseImponible": 701.25,
+      "CuotaIva": 147.26
+    }
+  },
+  {
+    "Id": "REAL-027",
+    "Archivo": "FACTURA-007-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.3854,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "INFORMATICA MAR S.L.",
+      "EmisorNif": "B12887345",
+      "FechaEmision": "2026-07-15",
+      "BaseImponible": 824.42,
+      "CuotaIva": 173.13
+    }
+  },
+  {
+    "Id": "REAL-028",
+    "Archivo": "FACTURA-008-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.269,
+    "Correctos": 4,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [
+      "FechaEmision: esperado=\u00222026-08-17\u0022, obtenido=null"
+    ],
+    "Campos": {
+      "EmisorNombre": "LIMPIEZAS ALBA S.L.",
+      "EmisorNif": "B98712342",
+      "FechaEmision": null,
+      "BaseImponible": 947.59,
+      "CuotaIva": 198.99
+    }
+  },
+  {
+    "Id": "REAL-029",
+    "Archivo": "FACTURA-009-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.2852,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "TRANSPORTES SUR S.A.",
+      "EmisorNif": "A28765410",
+      "FechaEmision": "2026-09-19",
+      "BaseImponible": 1070.76,
+      "CuotaIva": 224.86
+    }
+  },
+  {
+    "Id": "REAL-030",
+    "Archivo": "FACTURA-010-150ppp-giro-5.png",
+    "Grupo": "imagen_150ppp_giro",
+    "Segundos": 15.358,
+    "Correctos": 5,
+    "Comparados": 5,
+    "Error": null,
+    "Version": "tesseract v5.4.0.20240606; RapidOcrNet 4.2.0 / PP-OCRv5 latin",
+    "ErroresCampos": [],
+    "Campos": {
+      "EmisorNombre": "ASESORES BLASCO S.L.",
+      "EmisorNif": "B46550018",
+      "FechaEmision": "2026-10-21",
+      "BaseImponible": 1193.93,
+      "CuotaIva": 250.73
+    }
+  }
+]

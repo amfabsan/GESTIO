@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
     Calculator,
     CalendarDays,
@@ -10,7 +10,6 @@ import {
     Inbox,
     Menu,
     MessagesSquare,
-    UserPlus,
     Users,
     UsersRound,
     X,
@@ -20,7 +19,8 @@ import { useConversaciones } from '../../features/documentos/hooks/useConversaci
 import { obtenerEtiquetaRol, obtenerIniciales, obtenerNombreCompleto } from '../../utils/usuarios'
 
 type Icono = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
-type Enlace = { ruta: string; texto: string; icono: Icono }
+// «tambien»: otras rutas en las que el enlace cuenta como activo (p. ej. una pestaña de la misma pantalla).
+type Enlace = { ruta: string; texto: string; icono: Icono; tambien?: string[] }
 
 // Solo rutas que existen. Lo que el Figma trae sin backend (Ayuda, Cerrar sesión…) no se muestra.
 const ENLACES_AUTONOMO: Enlace[] = [
@@ -34,8 +34,8 @@ const ENLACES_AUTONOMO: Enlace[] = [
 ]
 
 const ENLACES_GESTOR: Enlace[] = [
-    { ruta: '/gestor/clientes', texto: 'Clientes', icono: UsersRound },
-    { ruta: '/gestor/solicitudes', texto: 'Solicitudes', icono: UserPlus },
+    // Solicitudes es una pestaña de Clientes (Figma «Gestor_Clientes_Solicitudes»), no un enlace propio.
+    { ruta: '/gestor/clientes', texto: 'Clientes', icono: UsersRound, tambien: ['/gestor/solicitudes'] },
     { ruta: '/gestor/bandeja-validacion', texto: 'Bandeja', icono: ClipboardCheck },
 ]
 
@@ -50,6 +50,7 @@ function Separador() {
 
 export function BarraLateral() {
     const { perfilActivo, esGestor } = useAuth()
+    const { pathname } = useLocation()
     const [abierta, setAbierta] = useState(false)
     const refNav = useRef<HTMLElement>(null)
     const refBoton = useRef<HTMLButtonElement>(null)
@@ -110,9 +111,9 @@ export function BarraLateral() {
                 } bg-degradado-gestio`}
             >
                 <ul className="flex flex-col gap-[25px]">
-                    {enlaces.map(({ ruta, texto, icono: IconoEnlace }) => (
+                    {enlaces.map(({ ruta, texto, icono: IconoEnlace, tambien = [] }) => (
                         <li key={ruta}>
-                            <NavLink className={claseEnlace} to={ruta}>
+                            <NavLink className={({ isActive }) => claseEnlace({ isActive: isActive || tambien.some(r => pathname.startsWith(r)) })} to={ruta}>
                                 <IconoEnlace className="size-4 shrink-0" aria-hidden />
                                 {texto}
                             </NavLink>

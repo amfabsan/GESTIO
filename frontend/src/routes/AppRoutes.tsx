@@ -9,7 +9,6 @@ import { FacturacionPage } from '../pages/autonomo/FacturacionPage'
 import { EstimacionPage } from '../pages/autonomo/EstimacionPage'
 import { FacturasClientePage } from '../pages/gestor/FacturasClientePage'
 import { ClientesPage } from '../pages/gestor/ClientesPage'
-import { SolicitudesPage } from '../pages/gestor/SolicitudesPage'
 import { BandejaValidacionPage } from '../pages/gestor/BandejaValidacionPage'
 import { EstimacionClientePage } from '../pages/gestor/EstimacionClientePage'
 import { UsersPage } from '../pages/UsersPage'
@@ -48,7 +47,7 @@ export function AppRoutes() {
                     <Route path="gestor/clientes/:autonomoId/facturas" element={<FacturasClientePage />} />
                     <Route path="gestor/clientes/:autonomoId/estimacion" element={<EstimacionClientePage />} />
                     <Route path="gestor/clientes" element={<ClientesPage />} />
-                    <Route path="gestor/solicitudes" element={<SolicitudesPage />} />
+                    <Route path="gestor/solicitudes" element={<ClientesPage pestana="solicitudes" />} />
                     <Route path="gestor/bandeja-validacion" element={<BandejaValidacionPage />} />
                 </Route>
 

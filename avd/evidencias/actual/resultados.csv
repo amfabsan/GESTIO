@@ -1,0 +1,648 @@
+﻿Id;Requisito;Clase;Prueba;Resultado;DuracionMs
+XUNIT-aeb99c0ad0db;RF01 A1 + RNF01;LectorRealAvdTests;Gestio.Api.Tests.LectorRealAvdTests.RF01_A1_RNF01_Corpus30Documentos_PrecisionEnLegiblesYDuracionMenorDe30s;Passed;359507,9
+XUNIT-5c82182dcf63;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,4
+XUNIT-d7d2e24b7743;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,6
+XUNIT-c8ede6b7b1f9;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;0,7
+XUNIT-22677e2d8688;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-daf8601930d1;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-c850531212fc;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-7f76bfb242ba;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,8
+XUNIT-5ca428e5d85a;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-1f8ae9687468;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;6,6
+XUNIT-132c0bf2e286;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,6
+XUNIT-50ebed8e0955;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,8
+XUNIT-62288498101e;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 0,01, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;4,3
+XUNIT-a63357932d6d;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-162e55aba58d;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-1f14fca53836;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-ced7f863b7a4;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;0,7
+XUNIT-b217c07dfda0;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,5
+XUNIT-0d8c64ce19f9;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-65f997983b86;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-81bea7aa0e8b;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-48b036ad42f7;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-062690ec2c12;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-c05b7619a6a0;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,8
+XUNIT-6c1833438f0b;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-7e1a20c6a167;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-b314e9a3f7eb;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,6
+XUNIT-8ff3b42b01d4;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,4
+XUNIT-a1f570ad621c;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;0,8
+XUNIT-861c66056cf2;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,0
+XUNIT-0987657bc3c9;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-f36631fbecfc;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;2,1
+XUNIT-6cf43fde63ca;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-cd30b1cfd557;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,3
+XUNIT-12650046d0a4;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-9f109da4c464;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,9
+XUNIT-6438ee87a205;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 100, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,4
+XUNIT-8be73145b6b8;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,0
+XUNIT-0f82c512a5a6;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-11b0920b5297;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,4
+XUNIT-3baf72ad006d;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-26d91611d0f5;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,4
+XUNIT-d1a064399753;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-39fce0059181;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,0
+XUNIT-8946f1f1b06d;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-9f8afaf25283;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,3
+XUNIT-ba5deaa3683b;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-fd8911bbe898;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-2ffb4f56418b;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12,34, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-f153ce064fc2;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;0,6
+XUNIT-398bd9f2f7b4;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-d7387bfdf0df;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-5a258cebfb1a;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;2,0
+XUNIT-855c69b56398;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-31e2e922036e;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-313191074e8e;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;96,2
+XUNIT-a518ddc1d283;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;4,8
+XUNIT-f42771509374;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-c6b57071d9b4;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-76d10bbd0ac1;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,0
+XUNIT-d0d5df019c83;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 1234,56, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-7f2b8a1cb1c7;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,5
+XUNIT-070b680f185f;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-4719c7318149;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-918d8584c76b;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-cfb382015abe;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;5,8
+XUNIT-47365699c2e9;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-a405aa897d52;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-14a997e4e354;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-515117e0e662;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-99c9d05f41df;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-77ff784dbd44;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,3
+XUNIT-7625b4c6a8c9;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 12345,67, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-1373a629101f;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;5,0
+XUNIT-26534f14f671;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-f9e8646d7e48;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;8,8
+XUNIT-46cb9ea2d538;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-7791433a7303;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-b01c394f9949;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-961ee1c6896e;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-07453e3f0dce;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-bf0332a8dfe7;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;4,8
+XUNIT-0f4d7387d35c;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-ceabd54add17;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;2,1
+XUNIT-a518ec0e652d;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9,99, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,4
+XUNIT-b61d7659f1ad;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,3
+XUNIT-aeaa4ee76ee7;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-b9122851a1ff;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,0
+XUNIT-d9930c6d8b55;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-3c4e7132e7cc;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,8
+XUNIT-1b9fff501462;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-50ce949e5f8e;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-a1993c72e0fd;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-0c0d11a8d64c;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-d9f557c90903;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,3
+XUNIT-d7cc98e2c4f3;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,8
+XUNIT-8b253e131883;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 99,90, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-2c2a09ef0366;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,3
+XUNIT-dbf7f6236aeb;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-895506c30ced;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-6a087f86154a;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-85eae9c972c8;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,9
+XUNIT-a1aa6165a3f7;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,0
+XUNIT-9a54caca6af6;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-b81e2327d669;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-e2240077c4eb;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;13,0
+XUNIT-c1ce830364b2;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-f2ebe4559050;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,8
+XUNIT-ed9d95a2ef84;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 9999,99, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-23c0f6c727b6;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;0,9
+XUNIT-00a02e5c9104;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""F2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-ee1c6737680e;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-a0ffcad0c316;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""F2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;0,9
+XUNIT-299a0e5b2514;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;0,8
+XUNIT-bf3b7b81bc36;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""F2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,4
+XUNIT-ccf3fd3778f8;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""CRLF"")";Passed;1,1
+XUNIT-bea7d7342cf2;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""N2"", etiqueta: ""IMPORTE TOTAL"", finDeLinea: ""LF"")";Passed;1,5
+XUNIT-27547ba6392f;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-25ae8a2cee5d;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""N2"", etiqueta: ""TOTAL A PAGAR"", finDeLinea: ""LF"")";Passed;1,2
+XUNIT-f3e7c8efd8da;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""CRLF"")";Passed;1,2
+XUNIT-bbf7f33830e2;RF01 A2;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF01_A2_TotalGenerado_SeLeeExactoYNoSeInventanBaseNiCuota(importe: 999999,99, formato: ""N2"", etiqueta: ""TOTAL"", finDeLinea: ""LF"")";Passed;1,1
+XUNIT-cbaa7335b2a8;RF01 A3;LectorRealAvdTests;Gestio.Api.Tests.LectorRealAvdTests.RF01_A3_ImagenEnBlanco_RegistraElFalloYConservaElOriginal;Passed;12937,5
+XUNIT-72acd47be36d;RF02;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_OriginalAusente_ReintentoQuedaEnErrorSinLlamarAlLector;Passed;34,1
+XUNIT-d7005515afe5;RF02 A1 + RNF02;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A1_RNF02_FalloRecuperable_ReintentoConservaHistorialYOriginalIntacto(fallo: ""cancelacion"")";Passed;16,2
+XUNIT-0a44f3ef2cb7;RF02 A1 + RNF02;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A1_RNF02_FalloRecuperable_ReintentoConservaHistorialYOriginalIntacto(fallo: ""ilegible"")";Passed;19,3
+XUNIT-3f3d1bd00f4e;RF02 A1 + RNF02;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A1_RNF02_FalloRecuperable_ReintentoConservaHistorialYOriginalIntacto(fallo: ""io"")";Passed;13,7
+XUNIT-1f33371c6fea;RF02 A1 + RNF02;ExtraccionReintentoAvdTests;"Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A1_RNF02_FalloRecuperable_ReintentoConservaHistorialYOriginalIntacto(fallo: ""sin-campos"")";Passed;11,2
+XUNIT-297ac3dfe002;RF02 A2;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A2_UsuarioAjeno_NoPuedeReextraerNiDescargar_YNoSeEjecutaElLector;Passed;27,7
+XUNIT-6c13e3900db3;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: ACLARACION_SOLICITADA, reintento: False, permitida: False);Passed;9,6
+XUNIT-cdd30408d0cb;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: ACLARACION_SOLICITADA, reintento: True, permitida: False);Passed;4,4
+XUNIT-00c68901748d;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: ERROR, reintento: False, permitida: False);Passed;3,9
+XUNIT-2a5b2a7cca0c;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: ERROR, reintento: True, permitida: True);Passed;263,8
+XUNIT-d4517baddc53;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: EXTRAYENDO_DATOS, reintento: False, permitida: False);Passed;8,0
+XUNIT-667d94665735;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: EXTRAYENDO_DATOS, reintento: True, permitida: False);Passed;1144,2
+XUNIT-6d9e1aac5529;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: PENDIENTE_VALIDACION, reintento: False, permitida: False);Passed;7,9
+XUNIT-4140f9af08b6;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: PENDIENTE_VALIDACION, reintento: True, permitida: True);Passed;6,1
+XUNIT-fc5e49637de3;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: SUBIDO, reintento: False, permitida: True);Passed;7,9
+XUNIT-8507631cc5f8;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: SUBIDO, reintento: True, permitida: False);Passed;19,4
+XUNIT-14b9e15ad324;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: VALIDADO, reintento: False, permitida: False);Passed;4,0
+XUNIT-2abde4732400;RF02 A3;ExtraccionReintentoAvdTests;Gestio.Api.Tests.ExtraccionReintentoAvdTests.RF02_A3_EstadoYOperacion_SoloSeAdmitenLasTransicionesPermitidas(estado: VALIDADO, reintento: True, permitida: False);Passed;5,9
+XUNIT-a71adf0b7b73;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.ConImportesIncompletos_NoSeComprueba;Passed;0,3
+XUNIT-ae80a7b3c0db;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.ConVariasBases_NoSeCompruebanLosImportes;Passed;0,4
+XUNIT-fef8905dbe14;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.CuotaDeIva_SeComparaConBasePorTipo(baseImponible: 10,050000000000001, tipo: 10, cuota: 1,01, esperaAnomalia: False);Passed;0,0
+XUNIT-ece34e9b6030;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.CuotaDeIva_SeComparaConBasePorTipo(baseImponible: 100, tipo: 21, cuota: 10, esperaAnomalia: True);Passed;0,2
+XUNIT-27484b6c77c8;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.CuotaDeIva_SeComparaConBasePorTipo(baseImponible: 100, tipo: 21, cuota: 21, esperaAnomalia: False);Passed;0,0
+XUNIT-e1ef118c26e8;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.CuotaDeIva_SeComparaConBasePorTipo(baseImponible: 100, tipo: 21, cuota: 21,010000000000002, esperaAnomalia: False);Passed;0,5
+XUNIT-4b1d2a2a674f;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.CuotaDeIva_SeComparaConBasePorTipo(baseImponible: 100, tipo: 21, cuota: 21,02, esperaAnomalia: True);Passed;0,0
+XUNIT-e99233bf84fa;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.CuotaDeIva_SeComparaConBasePorTipo(baseImponible: 82,640000000000001, tipo: 21, cuota: 17,350000000000001, esperaAnomalia: False);Passed;0,4
+XUNIT-627276ebb261;suite existente;AnomaliasTests;"Gestio.Api.Tests.AnomaliasTests.NifAusente_SoloEnFacturas(texto: ""FACTURA Nº 12"", esperaAnomalia: True)";Passed;2,5
+XUNIT-d0dc3aa5424b;suite existente;AnomaliasTests;"Gestio.Api.Tests.AnomaliasTests.NifAusente_SoloEnFacturas(texto: ""Factura simplificada Nº 12"", esperaAnomalia: False)";Passed;0,3
+XUNIT-630a92121108;suite existente;AnomaliasTests;"Gestio.Api.Tests.AnomaliasTests.NifAusente_SoloEnFacturas(texto: ""Recibo de entrega"", esperaAnomalia: False)";Passed;0,5
+XUNIT-7a5de5194c3f;suite existente;AnomaliasTests;"Gestio.Api.Tests.AnomaliasTests.NifAusente_SoloEnFacturas(texto: ""TICKET 0012\nGracias por su visita"", esperaAnomalia: False)";Passed;0,0
+XUNIT-b7b8c888282a;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.NifAusente_SoloEnFacturas(texto: null, esperaAnomalia: False);Passed;0,0
+XUNIT-5923ad9f43ad;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Pa131_SinBaseImponible_SeIndicaQueNoHayDatosSuficientes;Passed;1,4
+XUNIT-dfb14c91d167;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Pa1534_GestorVeLaAnomaliaJuntoAlDocumento_YAlCorregirseQuedaResuelta;Passed;1835,3
+XUNIT-dc57f008db42;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Pa1534_LaAnomaliaNoCambiaImportesNiImpideRevisar;Passed;20,1
+XUNIT-50976bf0297f;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Pa1534_LaExplicacionIncluyeCuotaCalculoYDiferencia;Passed;0,6
+XUNIT-773adfccbfa7;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Pa1534_UnaCorreccionQueIntroduceUnDescuadreLoDetecta_YAlDeshacerloSeResuelve;Passed;19,3
+XUNIT-a3909162bd6e;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Pa1535_SoloPropietarioYGestorConVinculacionActivaVenLasAnomalias;Passed;77,2
+XUNIT-39d1a6faf98e;suite existente;AnomaliasTests;"Gestio.Api.Tests.AnomaliasTests.Total_NoSeComprueba_ConConceptosQueAlteranElTotal(texto: ""FACTURA\nRecargo de equivalencia 5,2%"")";Passed;0,2
+XUNIT-c8efa67b3bb8;suite existente;AnomaliasTests;"Gestio.Api.Tests.AnomaliasTests.Total_NoSeComprueba_ConConceptosQueAlteranElTotal(texto: ""FACTURA\nRetención IRPF 15%: -15,00"")";Passed;0,2
+XUNIT-4b462a496a12;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Total_SeComparaConBaseMasIva(total: 120,98999999999999, esperaAnomalia: False);Passed;0,7
+XUNIT-22832ecf478a;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Total_SeComparaConBaseMasIva(total: 121, esperaAnomalia: False);Passed;0,1
+XUNIT-b55daab1b488;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Total_SeComparaConBaseMasIva(total: 121,01000000000001, esperaAnomalia: False);Passed;80,5
+XUNIT-c22e10e2cba3;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Total_SeComparaConBaseMasIva(total: 121,02, esperaAnomalia: True);Passed;0,1
+XUNIT-9a25779dd539;suite existente;AnomaliasTests;Gestio.Api.Tests.AnomaliasTests.Total_SeComparaConBaseMasIva(total: 130, esperaAnomalia: True);Passed;0,6
+XUNIT-26ebbe78de46;suite existente;ChecklistObligacionesTests;Gestio.Api.Tests.ChecklistObligacionesTests.DeniegaChecklistAPropietarioAjenoYGestorSinVinculacionActiva;Passed;34,9
+XUNIT-541263b2bf25;suite existente;ChecklistObligacionesTests;Gestio.Api.Tests.ChecklistObligacionesTests.MarcarConfirmarYDevolverConservaHistorialYActualizaEstado;Passed;496,5
+XUNIT-b9ecce1dbf7b;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.D1_Trigger_ImpideBorrarElCodigoPorSql;NotExecuted;1,0
+XUNIT-11cdea87bb23;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.D1_Trigger_ImpideCambiarElCodigoConExecuteUpdate;NotExecuted;1,0
+XUNIT-23ad1bfc7adb;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.D1_Trigger_ImpideCambiarElCodigoConSaveChanges;NotExecuted;1,0
+XUNIT-0b9306382e1a;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.D4_VariasFacturasEmitidasSinCodigo_PuedenConvivir;NotExecuted;1,0
+XUNIT-d7b063cba4a3;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Emision_PasarDeBorradorAEmitidaAsignandoCodigo_SePermite;NotExecuted;1,0
+XUNIT-ecb286e71b56;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.EsFormatoValido_AceptaMayusculasMinusculasYDigitos;Passed;0,3
+XUNIT-3abe9695466e;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Generar_Devuelve22CaracteresDelAlfabetoBase62;Passed;0,6
+XUNIT-f5aa590482e9;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Generar_UsaLos62CaracteresDelAlfabeto;Passed;20,5
+XUNIT-04938742c65e;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.PA1608_Bd_DosFacturasNoPuedenCompartirCodigo;NotExecuted;1,0
+XUNIT-3b0103bf0fe8;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Req2_DiezMilCodigosGenerados_SonTodosDistintos;Passed;8,3
+XUNIT-045ee0317ca7;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Req5_Bd_UnBorradorNoPuedeTenerCodigoAlInsertar;NotExecuted;1,0
+XUNIT-dc17425ec275;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Req5_Bd_UnaFacturaConCodigoNoPuedeVolverABorrador;NotExecuted;1,0
+XUNIT-902402544504;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Req5_ElCheckDeLaBdAsumeQueEmitidaVale2;Passed;0,4
+XUNIT-6ec6a52d76b3;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: """")";Passed;0,2
+XUNIT-e88d4edbac91;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""../../api/facturas/xxxx"")";Passed;0,0
+XUNIT-cd31b406410c;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAA%2FAAAAAAAAA"")";Passed;0,0
+XUNIT-ce9a70e5f2ba;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAAAAAAAAAAAA A"")";Passed;0,0
+XUNIT-8a8dc612a014;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAAAAAAAAAAAA-A"")";Passed;0,3
+XUNIT-cb453f8cd29e;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAAAAAAAAAAAAA"")";Passed;0,0
+XUNIT-84ad92de4fe9;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAAAAAAAAAAAAAAA"")";Passed;0,0
+XUNIT-fa8b39c36cff;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAAAAAAAAAAAA_A"")";Passed;0,0
+XUNIT-f99e46b3039f;suite existente;CodigoPublicoFacturaTests;"Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: ""AAAAAAAAAAAAAAAAAAAAñA"")";Passed;0,0
+XUNIT-35e33d3f96e4;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Req7_EsFormatoValido_RechazaEnlacesMalformados(codigo: null);Passed;0,0
+XUNIT-870e025adfd6;suite existente;CodigoPublicoFacturaTests;Gestio.Api.Tests.CodigoPublicoFacturaTests.Trigger_NoBloqueaOtrasActualizacionesDeLaFactura;NotExecuted;1,0
+XUNIT-9ca4ee5d92f9;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaDniNieYNifDeEmpresaConControlValido(nif: "" 1234 5678-z "")";Passed;1,7
+XUNIT-1c19e9641572;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaDniNieYNifDeEmpresaConControlValido(nif: ""12345678Z"")";Passed;0,5
+XUNIT-16b842645961;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaDniNieYNifDeEmpresaConControlValido(nif: ""B99286320"")";Passed;1031,8
+XUNIT-64eb57f01cb6;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaDniNieYNifDeEmpresaConControlValido(nif: ""Q1234567D"")";Passed;0,5
+XUNIT-036b5e064fcf;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaDniNieYNifDeEmpresaConControlValido(nif: ""X1234567L"")";Passed;0,5
+XUNIT-8fe0354514f9;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""+34 (91) 234-56-78"")";Passed;0,4
+XUNIT-0bd91883fd8a;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""+34 612 345 678"")";Passed;0,7
+XUNIT-463d56daa7cc;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""612 345 678"")";Passed;6,8
+XUNIT-0aa0adacaf3b;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""612345678"")";Passed;0,9
+XUNIT-a67f7c50d432;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""712345678"")";Passed;0,6
+XUNIT-51e5adfa1008;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""812345678"")";Passed;0,7
+XUNIT-39aafdc51e68;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_AceptaTelefonoEspanolValido(telefono: ""912345678"")";Passed;16,9
+XUNIT-ca28234bd4d8;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaIdentificadoresConEstructuraOControlInvalido(nif: ""12345678A"")";Passed;0,2
+XUNIT-cb625234e917;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaIdentificadoresConEstructuraOControlInvalido(nif: ""1234567Z"")";Passed;1,8
+XUNIT-8e4db1af9e62;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaIdentificadoresConEstructuraOControlInvalido(nif: ""B99286321"")";Passed;0,2
+XUNIT-7de5e5aa36d6;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaIdentificadoresConEstructuraOControlInvalido(nif: ""I12345678"")";Passed;0,2
+XUNIT-9907a0dfc486;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaIdentificadoresConEstructuraOControlInvalido(nif: ""Q12345674"")";Passed;0,4
+XUNIT-310677716c37;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaIdentificadoresConEstructuraOControlInvalido(nif: ""X1234567A"")";Passed;0,2
+XUNIT-ee53f70c8787;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""+34 512345678"")";Passed;0,8
+XUNIT-c6d6352fcf00;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""+34 61234567"")";Passed;0,2
+XUNIT-c30a999c4cc5;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""0034612345678"")";Passed;0,2
+XUNIT-ece95c1efa52;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""123456789"")";Passed;0,2
+XUNIT-e22ab1897d63;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""512345678"")";Passed;10,4
+XUNIT-cbb56a5f0a82;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""61234567"")";Passed;0,3
+XUNIT-72d390a86a42;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""6123456789"")";Passed;0,2
+XUNIT-0dfddebe3d22;suite existente;ContactosTests;"Gestio.Api.Tests.ContactosTests.Crear_RechazaTelefonoEspanolInvalido(telefono: ""teléfono"")";Passed;0,2
+XUNIT-1818b4255115;suite existente;ContactosTests;Gestio.Api.Tests.ContactosTests.Eliminar_PermiteContactoSinFacturas;Passed;29,8
+XUNIT-9b09600784bd;suite existente;ContactosTests;Gestio.Api.Tests.ContactosTests.Eliminar_RechazaContactoUsadoPorFactura;Passed;111,0
+XUNIT-7f8a2c3bcac0;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_ConDatosInvalidos_DejaPendienteYSeñalaCamposAfectados;Passed;9,5
+XUNIT-1e4c27904af5;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_DocumentoYaValidado_SeRechaza;Passed;11,0
+XUNIT-d2ed0bb78f87;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_EstadoNoValido_SeRechazaYNoCambiaEstado(estado: ERROR);Passed;21,5
+XUNIT-6c372644b829;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_EstadoNoValido_SeRechazaYNoCambiaEstado(estado: EXTRAYENDO_DATOS);Passed;1815,6
+XUNIT-58d89fdc5172;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_EstadoNoValido_SeRechazaYNoCambiaEstado(estado: SUBIDO);Passed;15,3
+XUNIT-d7f5533a5efa;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: 21, cuotaIva: 21, total: 106, errorEsperado: null);Passed;6,8
+XUNIT-8cf7c7affb74;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: 21, cuotaIva: 21, total: 121, errorEsperado: null);Passed;13,0
+XUNIT-98698a0e84db;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: 21, cuotaIva: 21, total: 130, errorEsperado: ""Total"")";Passed;10,0
+XUNIT-9c8fb303b38a;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: 21, cuotaIva: 25, total: 125, errorEsperado: ""Cuota de IVA"")";Passed;7,5
+XUNIT-22786375d372;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: 21, cuotaIva: null, total: 110, errorEsperado: ""Total"")";Passed;20,4
+XUNIT-1f5c430ded17;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: 21, cuotaIva: null, total: 121, errorEsperado: null);Passed;7,7
+XUNIT-f696c52ca4fa;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 100, tipoIva: null, cuotaIva: 21, total: 130, errorEsperado: ""Total"")";Passed;6,9
+XUNIT-a8ecde9fa60e;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 82,640000000000001, tipoIva: 21, cuotaIva: 17,350000000000001, total: 99,989999999999995, errorEsperado: null);Passed;8,4
+XUNIT-af152b0eee3b;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Aprobar_ValidaCoherenciaDeImportes(baseImponible: 99, tipoIva: null, cuotaIva: null, total: 109,7, errorEsperado: null);Passed;7,1
+XUNIT-43a78b1afd65;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.CambiarCategoria_AsignaYCambia_RegistraElCambioEnElHistorial;Passed;119,3
+XUNIT-52320f25f222;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.CambiarCategoria_DistintaDeLaPropuesta_ConservaPropuestaYConfianza;Passed;26,4
+XUNIT-ca84a43c5cb1;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.CambiarCategoria_FueraDelCatalogo_SeRechazaYNoCambia(categoria: """")";Passed;2,3
+XUNIT-816c939335fe;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.CambiarCategoria_FueraDelCatalogo_SeRechazaYNoCambia(categoria: ""0"")";Passed;4,5
+XUNIT-e9033015513d;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.CambiarCategoria_FueraDelCatalogo_SeRechazaYNoCambia(categoria: ""99"")";Passed;4,1
+XUNIT-4d0e740f4a20;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.CambiarCategoria_FueraDelCatalogo_SeRechazaYNoCambia(categoria: ""SALARIO"")";Passed;5,5
+XUNIT-033724e02943;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.CambiarCategoria_FueraDelCatalogo_SeRechazaYNoCambia(categoria: ""SIN_CLASIFICAR"")";Passed;26,8
+XUNIT-150087704cf7;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.CambiarCategoria_FueraDelCatalogo_SeRechazaYNoCambia(categoria: null);Passed;4,1
+XUNIT-5bec223ad171;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.CambiarCategoria_MismaCategoria_NoRegistraCambio;Passed;6,9
+XUNIT-565a75971e27;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.CambiarCategoria_SinPermiso_SeDeniegaYNoRegistraNada;Passed;10,7
+XUNIT-9d5d27a97fdc;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.CorregirYAprobar_QuedanEnElHistorialConSuActorYValores;Passed;12,5
+XUNIT-88893c27a83b;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Corregir_ConImportesIncoherentes_NoGuardaCambios;Passed;15,8
+XUNIT-ff5f5ebb89a0;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.ErrorOCR_ConservaOriginal_YReintentoConHistorial_YPermisos;Passed;54,5
+XUNIT-bb31022fad6d;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.GestorSinVinculacionActiva_NoPuedeConsultarNiAprobar;Passed;11,3
+XUNIT-6953b75881ae;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.GetDocumento_AutonomoAjenoNoPuedeConsultarlo;Passed;12,8
+XUNIT-8a2ddc8a8931;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.GetDocumentos_AutonomoSoloVeLosSuyos_YGestorVeLosDeSusClientes;Passed;22,7
+XUNIT-d62909846179;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.GetDocumentos_GestorSoloVeDocumentosConVinculacionActiva;Passed;7,6
+XUNIT-167bae2ac9a9;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.Historial_LeeTiposPersistidosPorVersionesAnteriores(almacenado: ""PROCESAMIENTO_COMPLETADO"", esperado: PROCESAMIENTO_COMPLETADO)";Passed;0,6
+XUNIT-c23be5cd46c9;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.Historial_LeeTiposPersistidosPorVersionesAnteriores(almacenado: ""PROCESAMIENTO_ERROR"", esperado: PROCESAMIENTO_ERROR)";Passed;0,4
+XUNIT-27ae465e1463;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Historial_SinPermisoSeRespondeComoNoEncontrado_YSinSesionNoAutenticado;Passed;17,3
+XUNIT-8a25353ba600;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.PA1970_PA1972_PA1973_EstadoIntermedioRegistrado_SinPropuestasNiEdicion_YFinSinAprobar;Passed;38,7
+XUNIT-4ba88a4a8d98;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.PA1974_PA1975_ErrorYReintentoConservanEjecuciones_YOcultanLaExtraccionAnterior;Passed;30,8
+XUNIT-74e335284b39;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.ProcesamientoCorrecto_PermiteReextraccionConHistorial_YRechazaValidado;Passed;16,9
+XUNIT-cbae901fe865;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.Procesar_GuardaLaConfianzaDeCadaCampo_YLaDevuelveLaApi;Passed;17,6
+XUNIT-b7c804ed1cb3;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.SubirAsync_Duplicado_RegistraElEventoComoDelSistema;Passed;41,2
+XUNIT-568b84cd827d;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.SubirAsync_FallaElAlmacenamiento_NoCreaDocumento;Passed;1,3
+XUNIT-b1f6e37dd0e6;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.SubirAsync_Gestor_NoPuedeSubir;Passed;1,2
+XUNIT-18d5929c8efb;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.SubirAsync_MismoArchivoDosVeces_NoSeBloquea;Passed;28,0
+XUNIT-3e6349eb3e2e;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.SubirAsync_PdfValido_GuardaOriginalMetadatosYEvento;Passed;32,1
+XUNIT-a740c9f0398b;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.SubirAsync_SuperaTamanoMaximo_NoCreaDocumento;Passed;1,3
+XUNIT-6b437c1c8efa;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.SubirAsync_TipoRealNoPermitido_NoCreaDocumento(nombreArchivo: ""documento.docx"", bytes: [37, 80, 68, 70, 45])";Passed;0,5
+XUNIT-72ae79f11399;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.SubirAsync_TipoRealNoPermitido_NoCreaDocumento(nombreArchivo: ""foto.png"", bytes: [255, 216, 255, 224, 0])";Passed;4,0
+XUNIT-e364fef141ff;suite existente;DocumentosTests;"Gestio.Api.Tests.DocumentosTests.SubirAsync_TipoRealNoPermitido_NoCreaDocumento(nombreArchivo: ""virus.pdf"", bytes: [77, 90, 144, 0, 3])";Passed;0,9
+XUNIT-3a8ba90458d2;suite existente;DocumentosTests;Gestio.Api.Tests.DocumentosTests.TextoReconocidoSinCampos_TerminaEnError_YConservaOriginal;Passed;8,1
+XUNIT-96f42fc663b5;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.AusentesYTotalesAmbiguosQuedanNull;Passed;1,2
+XUNIT-77c24695f587;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.DireccionEnCabecera_NoSeProponeComoEmisor;Passed;91,3
+XUNIT-3159ab5f4f00;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.ImportesYTotalEnLineasSeparadas_YFechaSinEtiqueta;Passed;0,9
+XUNIT-9f5a1f4ebc91;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.NoUsaElClienteComoEmisor_NiVencimientoComoEmision;Passed;1,2
+XUNIT-9107fefa01dd;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.NormalizaImportes_YNoMezclaCliente;Passed;7,6
+XUNIT-cc8b915f4ee6;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.TablaFiscal_FechaEnCabecera_YNombreLegalSinEtiqueta;Passed;8,4
+XUNIT-f04d9b215329;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.TextoSinCamposNoEsUnaExtraccionUtil;Passed;1,4
+XUNIT-26f74ca58036;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.TotalConIva_NoSeConfundeConImportePorCliente;Passed;1,4
+XUNIT-04d4be1751f0;suite existente;ExtractorCamposTests;Gestio.Api.Tests.ExtractorCamposTests.VariosTiposDeIva_NoSeSumanNiSeEligeUnaFila;Passed;12,6
+XUNIT-a9da957d28f1;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.AsociaColumnas_YTotalEnLaMismaFilaDeLasCabeceras;Passed;3,6
+XUNIT-c928017bfb5d;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.ConfianzaPorCampo_SaleDeLaPuntuacionDelMotor;Passed;15,5
+XUNIT-2f1e8986cf7c;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.ContradiccionEntreLecturasFiables_NoSeResuelvePorMayoria;Passed;6,5
+XUNIT-3c7a71febbce;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.EmisorYClienteEnColumnasParalelas_NoSeMezclan;Passed;5,8
+XUNIT-d5089ab8e4ff;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.NumeroDebajoDeFactura_NoConfundeFechaEnOtraColumna;Passed;5,7
+XUNIT-046b9b4aab52;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.PorClienteNoEsUnBloqueDeDestinatario;Passed;15,7
+XUNIT-78ffdf82838b;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.RegionalDelCliente_NoReemplazaElNifDelEmisor;Passed;15,1
+XUNIT-4656d8e23f02;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.RelecturasConcordantesRecuperanNif_SinSustituirCaracteres;Passed;8,5
+XUNIT-cadeca5b34ff;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.RelecturasContradictorias_DejanCampoNull;Passed;145,0
+XUNIT-f9c8db5f2a9b;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.TextoNativoPdf_ConservaPosicionesSinInventarConfianza;Passed;12,5
+XUNIT-eb292a13cf91;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.TotalSeLeeDeLaZona_NoSeCalculaConBaseYCuota;Passed;8,3
+XUNIT-925b710379d8;suite existente;ExtractorDisposicionTests;Gestio.Api.Tests.ExtractorDisposicionTests.VariasFilasFiscales_NoSeEligeUnaFilaNiSeSuman;Passed;20,2
+XUNIT-894ba861abe5;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.Calcular_AgrupaBasesCuotasYRetencion;Passed;2,6
+XUNIT-fafffd989329;suite existente;FacturacionTests;"Gestio.Api.Tests.FacturacionTests.Calcular_RechazaLineasInvalidas(descripcion: ""Servicio"", cantidad: 0, precio: 10, iva: 21, codigo: ""Factura.Linea.CantidadNoValida"")";Passed;0,0
+XUNIT-7369d819a479;suite existente;FacturacionTests;"Gestio.Api.Tests.FacturacionTests.Calcular_RechazaLineasInvalidas(descripcion: ""Servicio"", cantidad: 1, precio: -1, iva: 21, codigo: ""Factura.Linea.PrecioNoValido"")";Passed;0,0
+XUNIT-ec402fb882b4;suite existente;FacturacionTests;"Gestio.Api.Tests.FacturacionTests.Calcular_RechazaLineasInvalidas(descripcion: ""Servicio"", cantidad: 1, precio: 10, iva: 5, codigo: ""Factura.Linea.IvaNoValido"")";Passed;17,1
+XUNIT-e1ce3718b9f8;suite existente;FacturacionTests;"Gestio.Api.Tests.FacturacionTests.Calcular_RechazaLineasInvalidas(descripcion: null, cantidad: 1, precio: 10, iva: 21, codigo: ""Factura.Linea.DescripcionObligatoria"")";Passed;3,2
+XUNIT-dd98f807c8a0;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.Calcular_RedondeaMitadesAwayFromZeroEnCuotaYRetencion;Passed;5,0
+XUNIT-a61a9700771b;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.Comprobar_ExigeDireccionActivaYPermiteCorregirContacto;Passed;18,0
+XUNIT-75c3e47ef12f;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.Emitir_AsignaNumerosSecuencialesPorSerie;Passed;1537,5
+XUNIT-f4ed9b87de2b;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.Emitir_ExigeDireccionFiscalDelEmisorYSoloElPropietarioPuedeGuardarla;Passed;7,9
+XUNIT-60eb29d70faf;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.Emitir_RepetidaConservaNumeroYSnapshotYRechazaCambiosPosteriores;Passed;88,7
+XUNIT-aed7a347d98f;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.GestorVinculadoSoloConsultaYGestorNoVinculadoNoAccede;Passed;4,6
+XUNIT-2dc3981f529a;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.GuardarBorrador_PermiteFacturaIncompletaSinNumero;Passed;11,5
+XUNIT-277d8d6f450f;suite existente;FacturacionTests;Gestio.Api.Tests.FacturacionTests.NumeracionConcurrente_AsignaNumerosDistintosPorBloqueoYRestriccionUnica;NotExecuted;1,0
+XUNIT-37d1921c9519;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.D2_ElListadoNoLlevaQr;Passed;12,7
+XUNIT-9eef4594163c;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.D4_UnaFacturaEmitidaAntesDeUT23_SeConsultaSinQr;Passed;8,3
+XUNIT-b65e3b1f9c72;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.LaRespuestaPublica_NoSeCacheaNiEnviaReferer;Passed;14,6
+XUNIT-84d038c378e7;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1601_ConsultasSucesivasDelDetalle_DevuelvenElMismoQr;Passed;8,3
+XUNIT-4c5471f4e35a;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1602_ElDetalleDeUnaFacturaEmitida_TraeElQrConLaUrlPublica;Passed;9,0
+XUNIT-ddba9ffb007c;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1603_ElDetalleDeUnBorrador_NoTraeQr;Passed;2,5
+XUNIT-d3a71a8a2f7b;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1604_EnlacesNoValidos_DanEl404IdenticoYSinDatos;Passed;80,5
+XUNIT-ce796667ae29;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1605_ElControladorPublico_NoDependeDelUsuario;Passed;0,8
+XUNIT-eaaffb5d985c;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1605_SinSesion_DevuelveLosDatosMinimosYElAviso;Passed;1552,5
+XUNIT-539be379a3fc;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1607_ElControladorPublico_SoloTieneUnaAccionGet;Passed;0,9
+XUNIT-a65be39d474d;suite existente;FacturasPublicasControllerTests;Gestio.Api.Tests.FacturasPublicasControllerTests.PA1607_ElJsonPublico_SoloTieneLosCincoCamposPermitidos;Passed;23,2
+XUNIT-4b3ee2137e6d;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.AvisoDeImportesIncoherentes_NoCambiaNiCompletaLoLeido;Passed;2,4
+XUNIT-b4911a068548;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.CifConGuionTrasLaLetra_SeLee;Passed;1,5
+XUNIT-a5c99c6c1599;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.ConfianzaDelNombre_SeMideConSusPalabrasYNoConPalabrasSueltas;Passed;7,6
+XUNIT-4db0ac7749a7;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.DesglosesYAdvertencias_SeRecuperanDelJsonPersistido_YDelHistoricoAntiguo;Passed;1,9
+XUNIT-8c4b12a8bd5e;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.DireccionConNombreDeMes_NoEsUnaFecha;Passed;1,1
+XUNIT-7abd2d214ed0;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.DireccionPartidaEnDosLineas_NoSeTomaComoNombre;Passed;1,4
+XUNIT-8566bf4bb6ba;suite existente;MejorasOcrTests;"Gestio.Api.Tests.MejorasOcrTests.FechaConMesEnLetra_SeLee(texto: ""Emitida el 15-DIC-19"", anio: 2019, mes: 12, dia: 15)";Passed;1,7
+XUNIT-d7b01d700fa2;suite existente;MejorasOcrTests;"Gestio.Api.Tests.MejorasOcrTests.FechaConMesEnLetra_SeLee(texto: ""Fecha: 4 de marzo de 2017"", anio: 2017, mes: 3, dia: 4)";Passed;16,7
+XUNIT-101b0bd4a768;suite existente;MejorasOcrTests;"Gestio.Api.Tests.MejorasOcrTests.FechaConMesEnLetra_SeLee(texto: ""Fecha\n|Sáb. 04/Mar/2017 | 106 | 4 |"", anio: 2017, mes: 3, dia: 4)";Passed;1,3
+XUNIT-20f6f7a10e66;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.FilaFiscalConCabeceraIlegible_SeReconocePorCoherencia;Passed;1,6
+XUNIT-38e62f7d154e;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.FilaFiscalConCuotaMalLeida_ConservaBaseTipoYTotalSinInventarLaCuota;Passed;3,1
+XUNIT-80e0eb90406e;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.FotoLejana_SeDetectanLasEsquinasDelPapelYSeRecorta;Passed;239,1
+XUNIT-8ddb848e415c;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.Iluminacion_EliminaLaSombraDeUnPliegue;Passed;84,8
+XUNIT-3a9f3c5012ea;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.Inclinacion_SeDetectaYDisminuyeAlEnderezar;Passed;713,5
+XUNIT-b6032828187b;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.LineasDeProducto_NoSeConfundenConUnaFilaFiscal;Passed;4,2
+XUNIT-d5e9307c8163;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.NifIncorrecto_SeSeñalaSinCorregirlo;Passed;2,0
+XUNIT-b53b8d0efe7e;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.NifReleidoConConfianzaBaja_ExigeControlYDosPreparacionesDistintas;Passed;12,9
+XUNIT-b0aedce15cb4;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.NombreSinEtiqueta_EsLaLineaAnteriorALaDireccionAunqueHayaRuidoEncima;Passed;1,9
+XUNIT-c430f4353968;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.NumeroAbreviadoYNifSinEtiqueta_SeLeenLiteralmente;Passed;1,6
+XUNIT-55a937e0cc17;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.PalabraMalLeidaBajoFactura_NoSeTomaComoNumero;Passed;9,2
+XUNIT-b8e3e89a89ac;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.PapelQueLlenaLaFotoOSaleDelEncuadre_NoSeRecorta;Passed;272,8
+XUNIT-cbc10ca4f1b7;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.PendienteDeCobro_NoReemplazaUnTotalQueNoSeHaPodidoLeer;Passed;1,1
+XUNIT-2b810d8f59af;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.Perspectiva_SoloSeRectificaConBordesEstables;Passed;118,9
+XUNIT-d88c9a4cd9cb;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.RegionesDeOtraGeometria_NoSeSuperponenEnLaFotoOriginal;Passed;5,0
+XUNIT-051a82a93cda;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.TablaConVariosIva_ConservaCadaFilaSinSumarBases;Passed;1,6
+XUNIT-38e9526406ff;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.TotalConLaCifraPartida_NoAportaUnTotalFalso;Passed;6,6
+XUNIT-d46754ca0188;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.TotalFiableConcordante_NoSePierdePorUnaLecturaDebilDistinta;Passed;8,2
+XUNIT-d21d8b596c6f;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.TvaSeReconoceComoEtiquetaDeIva;Passed;1,1
+XUNIT-992085aabcc6;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.Umbral_ConservaTintaSobreFondoConSombra;Passed;10,2
+XUNIT-30aa3744ddf1;suite existente;MejorasOcrTests;Gestio.Api.Tests.MejorasOcrTests.VariosTiposEtiquetados_ConservanCuotasSinInventarBases;Passed;1,7
+XUNIT-113480b7e36a;suite existente;MensajesDocumentoTests;Gestio.Api.Tests.MensajesDocumentoTests.ConversacionPersiste_AvisaAlDestinatario_YNoModificaLaValidacion;Passed;1560,1
+XUNIT-6ab9006f5809;suite existente;MensajesDocumentoTests;Gestio.Api.Tests.MensajesDocumentoTests.RechazaBlancosYLongitudExcesiva_YAceptaElLimite;Passed;19,2
+XUNIT-97c2dcea3396;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.Api_SinUsuarioRechazaLasTresOperaciones;Passed;12,4
+XUNIT-fe288b72e616;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.CatalogoIncluyeModelos111Y115SegunRetencionesDelPerfil;Passed;11,2
+XUNIT-49bd85726173;suite existente;ObligacionesFiscalesTests;"Gestio.Api.Tests.ObligacionesFiscalesTests.PA1610_CatalogoReducidoYFechasDelEjercicio(iva: ""GENERAL"", irpf: ""ESTIMACION_DIRECTA_NORMAL"", modeloIva: ""303"", modeloIrpf: ""130"")";Passed;19,1
+XUNIT-ce87d5393138;suite existente;ObligacionesFiscalesTests;"Gestio.Api.Tests.ObligacionesFiscalesTests.PA1610_CatalogoReducidoYFechasDelEjercicio(iva: ""GENERAL"", irpf: ""ESTIMACION_OBJETIVA"", modeloIva: ""303"", modeloIrpf: ""131"")";Passed;9,3
+XUNIT-ca9b3bd14b8c;suite existente;ObligacionesFiscalesTests;"Gestio.Api.Tests.ObligacionesFiscalesTests.PA1610_CatalogoReducidoYFechasDelEjercicio(iva: ""RECARGO_EQUIVALENCIA"", irpf: ""ESTIMACION_DIRECTA_NORMAL"", modeloIva: null, modeloIrpf: ""130"")";Passed;7,6
+XUNIT-fa9c8859296a;suite existente;ObligacionesFiscalesTests;"Gestio.Api.Tests.ObligacionesFiscalesTests.PA1610_CatalogoReducidoYFechasDelEjercicio(iva: ""RECARGO_EQUIVALENCIA"", irpf: ""ESTIMACION_OBJETIVA"", modeloIva: null, modeloIrpf: ""131"")";Passed;7,1
+XUNIT-af74ed14e8d6;suite existente;ObligacionesFiscalesTests;"Gestio.Api.Tests.ObligacionesFiscalesTests.PA1610_CatalogoReducidoYFechasDelEjercicio(iva: ""SIMPLIFICADO"", irpf: ""ESTIMACION_DIRECTA_SIMPLIFICADA"", modeloIva: ""303"", modeloIrpf: ""130"")";Passed;17,9
+XUNIT-49fd51f57089;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.PA1612_PA1621_DetalleConHistorialYAvisoYNoEncontrada;Passed;10,1
+XUNIT-6a5195a6096a;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.PA1613_RepeticionConservaIdsEHistorialEIndiceUnico;Passed;39,9
+XUNIT-18b8bf5bcc6d;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.PA1614_SinPerfilNoGeneraNiHeredaYValidaEjercicio;Passed;7,8
+XUNIT-59cc2dbdcae0;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.PA1615_PA1616_ActualizarPendientesEliminarNoAplicablesYConservarPresentada;Passed;98,0
+XUNIT-5871c46a5e7f;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.PA1617_PA1618_PA1620_AislamientoYVinculacionActivaEnTodasLasOperaciones;Passed;92,4
+XUNIT-780042238e0f;suite existente;ObligacionesFiscalesTests;Gestio.Api.Tests.ObligacionesFiscalesTests.PA1622_CadaEjercicioUsaSuPropioPerfil;Passed;1533,9
+XUNIT-bf100c8c4a52;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.AcuerdoDeDosMotores_NoSeAnulaPorUnaSolaSegmentacionErronea;Passed;7,4
+XUNIT-08886455b111;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.CiudadAntesDelNif_NoCompiteConUnaRazonSocialLeidaCompleta;Passed;1,4
+XUNIT-3d54ffe35934;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.DosLecturasCompletasFiables_NoSeAnulanPorUnaRegionDebil;Passed;146,1
+XUNIT-a1aa55e968bf;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.FilasDeIvaParciales_SeComplementanSinCalcularBases;Passed;20,2
+XUNIT-3b4d73b08a92;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.IdentificadorFiscalEnLineaLegal_ExigeControlValidoSiSuEtiquetaEsIlegible;Passed;11,0
+XUNIT-88d0713c0c3d;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.LineasDelMotor_NoMezclanNombreConDireccionQueSolapaSuCaja;Passed;17,2
+XUNIT-fe1222b304fb;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.MotorLocal_AbreModelosPublicadosYNoInventaTextoEnImagenBlanca;Passed;692,6
+XUNIT-532d758c6c76;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.NombreConEspaciosYPuntuacionDistintos_ConservaUnaLecturaLiteral;Passed;6,2
+XUNIT-fa1ec96c3f27;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.NumeroBajoSuColumna_NoSeConfundeConPrecioNiMesa;Passed;15,9
+XUNIT-3df68891ecd6;suite existente;OcrLatinTests;Gestio.Api.Tests.OcrLatinTests.RazonSocialYCifEnLaMismaLineaDelPie_SeSeparan;Passed;1,3
+XUNIT-83cb520793ec;suite existente;PerfilesFiscalesTests;Gestio.Api.Tests.PerfilesFiscalesTests.Api_ValidaDatosYPermisosConCodigosHttpExistentes;Passed;15,3
+XUNIT-e3ae7d25ffdd;suite existente;PerfilesFiscalesTests;Gestio.Api.Tests.PerfilesFiscalesTests.PA1664_CrearYRecuperar;Passed;49,7
+XUNIT-f5cc95915708;suite existente;PerfilesFiscalesTests;Gestio.Api.Tests.PerfilesFiscalesTests.PA1665_ActualizarSinDuplicadosConHistorialYNoRegistrarSinCambios;Passed;35,0
+XUNIT-d4f38e274b77;suite existente;PerfilesFiscalesTests;Gestio.Api.Tests.PerfilesFiscalesTests.PA1666_NoHeredarEjercicios;Passed;4,9
+XUNIT-08ecd2084d05;suite existente;PerfilesFiscalesTests;"Gestio.Api.Tests.PerfilesFiscalesTests.PA1667_IncompletoNoPersiste(iva: ""GENERAL"", irpf: ""ESTIMACION_DIRECTA_NORMAL"", trabajadores: null, local: False)";Passed;3,8
+XUNIT-76e61e5fd1e3;suite existente;PerfilesFiscalesTests;"Gestio.Api.Tests.PerfilesFiscalesTests.PA1667_IncompletoNoPersiste(iva: ""GENERAL"", irpf: null, trabajadores: True, local: False)";Passed;388,2
+XUNIT-a1feea403e38;suite existente;PerfilesFiscalesTests;Gestio.Api.Tests.PerfilesFiscalesTests.PA1667_IncompletoNoPersiste(iva: null, irpf: null, trabajadores: null, local: null);Passed;2,4
+XUNIT-525e41062730;suite existente;PerfilesFiscalesTests;"Gestio.Api.Tests.PerfilesFiscalesTests.PA1668_CatalogoCerrado(iva: ""GENERAL"", irpf: ""INVALIDO"")";Passed;2,1
+XUNIT-5df1ed7467e5;suite existente;PerfilesFiscalesTests;"Gestio.Api.Tests.PerfilesFiscalesTests.PA1668_CatalogoCerrado(iva: ""INVALIDO"", irpf: ""ESTIMACION_DIRECTA_NORMAL"")";Passed;9,3
+XUNIT-46cb7c4974a6;suite existente;PerfilesFiscalesTests;"Gestio.Api.Tests.PerfilesFiscalesTests.PA1668_CatalogoCerrado(iva: ""general"", irpf: ""ESTIMACION_DIRECTA_NORMAL"")";Passed;2,4
+XUNIT-d66a9fdc7efd;suite existente;PerfilesFiscalesTests;Gestio.Api.Tests.PerfilesFiscalesTests.PA1669_SoloGestorVinculadoEscribeYAutonomoSoloConsulta;Passed;9,1
+XUNIT-fe6c6436f14d;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.Colision_DelCodigo_SeInformaComoTalYRevierteLaEmision;NotExecuted;1,0
+XUNIT-dc011e62421f;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.ConstruirUrl_NoDuplicaLaBarraFinal(baseConfigurada: ""  http://192.168.1.20:5173/  "")";Passed;0,2
+XUNIT-61cca2ba58af;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.ConstruirUrl_NoDuplicaLaBarraFinal(baseConfigurada: ""http://192.168.1.20:5173"")";Passed;0,0
+XUNIT-66179032fccf;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.ConstruirUrl_NoDuplicaLaBarraFinal(baseConfigurada: ""http://192.168.1.20:5173/"")";Passed;3,8
+XUNIT-056677d3bbf9;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.ConstruirUrl_RechazaUnCodigoMalformado;Passed;0,4
+XUNIT-5b621dc17051;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.D7_UnaUrlBaseNoValida_SeRechazaAlCrearElServicio(baseConfigurada: """")";Passed;0,0
+XUNIT-ef4fbc12aaf2;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.D7_UnaUrlBaseNoValida_SeRechazaAlCrearElServicio(baseConfigurada: ""/f"")";Passed;0,0
+XUNIT-d143bc8decec;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.D7_UnaUrlBaseNoValida_SeRechazaAlCrearElServicio(baseConfigurada: ""ftp://192.168.1.20"")";Passed;0,0
+XUNIT-a5322c21754d;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.D7_UnaUrlBaseNoValida_SeRechazaAlCrearElServicio(baseConfigurada: ""http://192.168.1.20/#x"")";Passed;0,0
+XUNIT-a94d930a8695;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.D7_UnaUrlBaseNoValida_SeRechazaAlCrearElServicio(baseConfigurada: ""http://192.168.1.20/?nif=1"")";Passed;12,7
+XUNIT-081f61f64012;suite existente;QrFacturaServicioTests;"Gestio.Api.Tests.QrFacturaServicioTests.D7_UnaUrlBaseNoValida_SeRechazaAlCrearElServicio(baseConfigurada: ""http://u:p@192.168.1.20"")";Passed;0,2
+XUNIT-67df46ded4fb;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1601_ReemitirYConsultarDeNuevo_ConservanElMismoCodigoYLaMismaUrl;Passed;14,7
+XUNIT-e4792c4400cb;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1603_UnBorradorNoTieneCodigoNiQr;Passed;12,0
+XUNIT-052980fdf639;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1604_CodigoInexistenteModificadoOMalformado_DanElMismoErrorSinDatos;Passed;247,9
+XUNIT-a548baf49918;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1604_UnCodigoEnUnaFacturaNoEmitida_NoSeEnseña;Passed;1291,0
+XUNIT-296e4f0af164;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1605_EnPostgreSql_EmitirYConsultarPublicamente;NotExecuted;1,0
+XUNIT-a0a82f79b20e;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1605_LaConsultaPublica_DevuelveLosDatosDeLaFacturaEmitida;Passed;13,9
+XUNIT-92aa77a6255e;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1605_LaConsultaPublica_NoDependeDelUsuario;Passed;2,8
+XUNIT-8fad94483db6;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1607_LaFacturaPublica_TieneExactamenteLosCuatroCamposPermitidos;Passed;11,7
+XUNIT-79f6be92ecab;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1608_DosFacturasEmitidas_TienenCodigosYUrlsDistintos;Passed;31,5
+XUNIT-b967736dbcbf;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.PA1609_ElQrCodificaSoloLaBaseYElCodigo_SinDatosFiscales;Passed;7,6
+XUNIT-a526652060a7;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.Para_DevuelveUnPngYEsDeterminista;Passed;4,9
+XUNIT-fce345399cfb;suite existente;QrFacturaServicioTests;Gestio.Api.Tests.QrFacturaServicioTests.Req1_AlEmitir_LaFacturaRecibeUnCodigoPublicoValido;Passed;6,5
+XUNIT-713f9c0dd163;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2024-01-01T18:20:30Z"", esperado: ""2024-01-01T19:20:30+01:00"")";Passed;0,0
+XUNIT-6af9597e5c26;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2026-03-29T00:59:59Z"", esperado: ""2026-03-29T01:59:59+01:00"")";Passed;0,0
+XUNIT-563c1dfbab2e;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2026-03-29T01:00:00Z"", esperado: ""2026-03-29T03:00:00+02:00"")";Passed;0,0
+XUNIT-b992192acf4d;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2026-06-16T13:24:01.987Z"", esperado: ""2026-06-16T15:24:01+02:00"")";Passed;0,0
+XUNIT-8cfeab66209b;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2026-06-16T13:24:01Z"", esperado: ""2026-06-16T15:24:01+02:00"")";Passed;0,2
+XUNIT-f91955726702;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2026-10-25T00:30:00Z"", esperado: ""2026-10-25T02:30:00+02:00"")";Passed;0,0
+XUNIT-cea1a747f7d0;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.FechaHoraHuso_UsaLaHoraDeMadridConSuDesfase(utc: ""2026-10-25T01:30:00Z"", esperado: ""2026-10-25T02:30:00+01:00"")";Passed;0,1
+XUNIT-b3b2d59e0a19;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Huella_CoincideConElEjemploOficialDeLaAeat;Passed;0,3
+XUNIT-36995b8970b7;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Huella_EncadenaConLaHuellaAnterior_VectoresIndependientes;Passed;16,7
+XUNIT-1bd99967e8d5;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Huella_NoDependeDeLaCulturaDelHilo;Passed;0,8
+XUNIT-4f2b2dda3953;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Huella_RechazaImportesConMasDeDosDecimales;Passed;2,8
+XUNIT-1c9ecf7cef74;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1592_RegistroDeOtroAutonomoMezclado_SeDetecta;Passed;0,2
+XUNIT-91be2b215ded;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""CuotaTotal"")";Passed;0,0
+XUNIT-57a250384fd4;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""FechaExpedicionFactura"")";Passed;0,0
+XUNIT-597e38a92bb7;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""FechaHoraHusoGenRegistro"")";Passed;5,9
+XUNIT-2c1d5eaf617d;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""Huella"")";Passed;0,1
+XUNIT-db441396204a;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""IdEmisorFactura"")";Passed;28,5
+XUNIT-7000d633d114;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""NumSerieFactura"")";Passed;0,1
+XUNIT-390e2d988ba2;suite existente;RegistroEncadenadoHuellaTests;"Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_CualquierCampoDeLaHuellaAlterado_SeDetectaEnEseRegistro(campo: ""TipoFactura"")";Passed;0,1
+XUNIT-0bf73644f28a;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_DatoAlterado_SeñalaElRegistroAfectado;Passed;4,8
+XUNIT-66fedc9f1d6b;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1594_FechaGeneracionAlterada_SinTocarElTextoHasheado_SeDetecta;Passed;0,5
+XUNIT-0ea596155bce;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_EnlaceAlRegistroAnteriorAlterado_SeDetecta;Passed;0,8
+XUNIT-30ede605de96;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_HuellaAnteriorAlterada_SeDetectaEnEseRegistro;Passed;0,5
+XUNIT-476eff7389f4;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_HuellaAnteriorRecalculadaParaOcultarElCambio_SeDetectaPorElEnlace;Passed;0,6
+XUNIT-cbe89c0521a2;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_InicioDeCadenaConAnterior_SeDetecta;Passed;1,2
+XUNIT-c1173f7a4e5e;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_RegistroEliminadoDeLaCadena_SeDetectaElHueco;Passed;0,2
+XUNIT-e1afd739ad7c;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_SecuenciaDuplicada_SeDetecta;Passed;1,1
+XUNIT-ca8749850985;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.PA1595_SeñalaSoloElPrimerRegistroIncoherente;Passed;0,7
+XUNIT-8ab56d316d8a;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Verificar_CadenaCorrecta_EsCoherente;Passed;2,0
+XUNIT-7b36d94f0b4d;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Verificar_CadenaVacia_EsCoherente;Passed;0,5
+XUNIT-645eaf40f2c2;suite existente;RegistroEncadenadoHuellaTests;Gestio.Api.Tests.RegistroEncadenadoHuellaTests.Verificar_InicioDeCadenaConHuellaAnteriorVaciaEnLugarDeNull_SigueSiendoCoherente;Passed;0,4
+XUNIT-be9c9b45b543;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.FkRestrict_NoSePuedeBorrarUnaFacturaConRegistro;NotExecuted;1,0
+XUNIT-20966bdac695;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.HuellaAnterior_SoloYSiempreQueHayRegistroAnterior;NotExecuted;1,0
+XUNIT-b17c0e3c59f4;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.Modelo_CoincideConLaUltimaMigracion;Passed;1118,6
+XUNIT-b9ec2c095baf;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1589_UnaFacturaSoloTieneUnRegistroDeAlta;NotExecuted;1,0
+XUNIT-28177544e0de;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1590_DosRegistrosNoOcupanLaMismaPosicion;NotExecuted;1,0
+XUNIT-302c064cdf28;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1590_UnRegistroSoloTieneUnSucesor_LaCadenaNoSeDivide;NotExecuted;1,0
+XUNIT-b6ae7bda980a;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1592_CadaAutonomoTieneSuPropiaCadena;NotExecuted;1,0
+XUNIT-ae5c7e41e71a;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1592_UnRegistroNoPuedeEngancharseALaCadenaDeOtroAutonomo;NotExecuted;1,0
+XUNIT-8bce6e07e86a;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_GuardaEF_ImpideEliminarUnRegistro;Passed;10,8
+XUNIT-b0ee21d432d4;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_GuardaEF_ImpideModificarUnRegistro;Passed;1031,8
+XUNIT-4601d24da303;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_GuardaEF_NoGuardaNadaDelLoteSiHayUnRegistroAlterado;Passed;41,2
+XUNIT-1a20ff256fc8;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_GuardaEF_PermiteCrearRegistros;Passed;2,7
+XUNIT-ed6d50e6a22c;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_Trigger_ImpideDeletePorSqlYExecuteDelete;NotExecuted;1,0
+XUNIT-ddaa9642ccef;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_Trigger_ImpideExecuteUpdateQueNoPasaPorSaveChanges;NotExecuted;1,0
+XUNIT-1bf3f23f385f;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_Trigger_ImpideTruncate;NotExecuted;1,0
+XUNIT-37b1bc474b20;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.PA1598_Trigger_ImpideUpdatePorSql;NotExecuted;1,0
+XUNIT-f7adea643f48;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.Persistencia_LaCadenaLeidaDeLaBdSigueSiendoCoherente;NotExecuted;1,0
+XUNIT-8d89c355c0ae;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.Requisito3_ElRegistroUnoNoPuedeTenerAnterior;NotExecuted;1,0
+XUNIT-23b5dfff92c9;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.Requisito3_SoloElRegistroUnoEsInicioDeCadena;NotExecuted;1,0
+XUNIT-7d3d20e2ba0e;suite existente;RegistroFacturacionPersistenciaTests;Gestio.Api.Tests.RegistroFacturacionPersistenciaTests.Requisito3_UnSegundoInicioDeCadenaDelMismoAutonomo_SeRechaza;NotExecuted;1,0
+XUNIT-63b455cf0508;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.ConflictoDeNumeracion_SeInformaComoNumeroEnConflicto_YNoComoFalloDelRegistro;NotExecuted;1,0
+XUNIT-512485501b52;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.Criterio1_PrimeraFacturaEmitida_CreaUnUnicoRegistroComoInicioDeCadena;Passed;11,2
+XUNIT-36541d2a2164;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.Criterio2_DosFacturasSucesivas_ElSegundoApuntaAlPrimero_YLaCadenaEsCoherente;Passed;25,0
+XUNIT-f4cffa72d93f;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.D6_ImporteTotalNoDescuentaLaRetencion;Passed;1293,4
+XUNIT-0026f428dd60;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.Listar_DevuelveLaCadenaEnOrdenConSuEnlaceYSuRepresentacionCanonica;Passed;12,0
+XUNIT-6031009276f3;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1589_DosConfirmacionesSimultaneasDeLaMismaFactura_UnSoloRegistro;NotExecuted;1,0
+XUNIT-4be694f3761a;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1589_ReintentarLaEmision_NoCreaUnSegundoRegistro;Passed;25,0
+XUNIT-88592e185fad;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1590_EmisionesSimultaneasDelMismoAutonomo_FormanUnaSecuenciaLineal;NotExecuted;1,0
+XUNIT-686192dfffe0;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1591_SiFallaLaCreacionDelRegistro_SeRevierteLaEmisionYSeInforma;NotExecuted;1,0
+XUNIT-22d9c0c07d0b;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1591_TrasUnFallo_UnSaveChangesPosteriorNoGuardaLaEmision;NotExecuted;1,0
+XUNIT-8a850fe6c48c;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1591_ViolacionDeUnicidadDelRegistro_RevierteLaEmisionConSuPropioError;NotExecuted;1,0
+XUNIT-8515a599c529;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1592_FacturasDeDosAutonomos_FormanCadenasIndependientes;Passed;28,1
+XUNIT-057142fa6a25;suite existente;RegistroFacturacionServicioTests;"Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1593_GestorSinVinculacionActivaConEseAutonomo_NoPuedeConsultar(caso: ""finalizada"")";Passed;18,1
+XUNIT-79add4d8ce85;suite existente;RegistroFacturacionServicioTests;"Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1593_GestorSinVinculacionActivaConEseAutonomo_NoPuedeConsultar(caso: ""otra-asesoria"")";Passed;11,3
+XUNIT-c38ac9a503a2;suite existente;RegistroFacturacionServicioTests;"Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1593_GestorSinVinculacionActivaConEseAutonomo_NoPuedeConsultar(caso: ""pendiente"")";Passed;11,4
+XUNIT-8de45d0203c1;suite existente;RegistroFacturacionServicioTests;"Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1593_GestorSinVinculacionActivaConEseAutonomo_NoPuedeConsultar(caso: ""vinculado-a-otro"")";Passed;7,0
+XUNIT-f5db45b3e057;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1593_SinAutorizacion_NoSePuedenConsultarNiVerificarLosRegistrosDeOtroAutonomo;Passed;7,4
+XUNIT-c60599ccff43;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PA1594_EnUnEntornoDePruebas_UnDatoModificadoEnLaBd_SeDetectaYSeSeñalaElRegistro;NotExecuted;1,0
+XUNIT-fd242dc2c4fe;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PrepararAlta_FueraDeLaTransaccionConBloqueo_SeRechaza;NotExecuted;1,0
+XUNIT-58006b6f8e43;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.PrepararAlta_RechazaUnaFacturaQueNoEstaEmitida;Passed;2,2
+XUNIT-51000da45142;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.UnaViolacionRealDelIndiceDeNumeracion_InformaTableNameFacturas;NotExecuted;1,0
+XUNIT-99da807c491f;suite existente;RegistroFacturacionServicioTests;Gestio.Api.Tests.RegistroFacturacionServicioTests.Verificar_SinRegistros_EsCoherente;Passed;25,6
+XUNIT-b5fc07251d94;suite existente;RegistrosFacturacionControllerTests;Gestio.Api.Tests.RegistrosFacturacionControllerTests.D4_GestorConVinculacionActiva_Recibe200EnLasDosRutas;Passed;8,9
+XUNIT-ac8e03b927ef;suite existente;RegistrosFacturacionControllerTests;Gestio.Api.Tests.RegistrosFacturacionControllerTests.PA1593_OtroAutonomo_Recibe403ConProblemDetails;Passed;6,8
+XUNIT-35a90c8c99ed;suite existente;RegistrosFacturacionControllerTests;Gestio.Api.Tests.RegistrosFacturacionControllerTests.PA1598_ElServicioNoOfreceOperacionesDeModificacionNiBorrado;Passed;1,0
+XUNIT-b37c9dab4ecf;suite existente;RegistrosFacturacionControllerTests;Gestio.Api.Tests.RegistrosFacturacionControllerTests.PA1598_NingunaRutaDeLaApiPermiteModificarOEliminarRegistros;Passed;28,9
+XUNIT-ddc023f0eac7;suite existente;RegistrosFacturacionControllerTests;Gestio.Api.Tests.RegistrosFacturacionControllerTests.Propietario_ListaSuCadenaYLaVerifica_200;Passed;1634,7
+XUNIT-0f92fc2e9b9b;suite existente;RegistrosFacturacionControllerTests;Gestio.Api.Tests.RegistrosFacturacionControllerTests.SinUsuarioAutenticado_LasDosRutasDevuelven401;Passed;2,7
+XUNIT-5b858ed8ac77;suite existente;UsuariosTests;Gestio.Api.Tests.UsuariosTests.SeedAsync_CreaPerfilesConNombreYApellidos_YElEndpointLosDevuelve;Passed;36,0
+XUNIT-74d0a6b367c6;suite existente;UsuariosTests;Gestio.Api.Tests.UsuariosTests.SeedAsync_NoSobrescribeUsuariosExistentes;Passed;1368,6
+XUNIT-40d54d9b4c33;suite existente;VinculacionEvidenciasChecklistTests;Gestio.Api.Tests.VinculacionEvidenciasChecklistTests.AprobarDocumentoProponeEvidenciaAutomaticamente;Passed;55,1
+XUNIT-6e4b5d56d477;suite existente;VinculacionEvidenciasChecklistTests;Gestio.Api.Tests.VinculacionEvidenciasChecklistTests.ConfirmarYRetirarActualizaChecklistYConservaHistorial;Passed;596,5
+XUNIT-e28e12f95f96;suite existente;VinculacionEvidenciasChecklistTests;Gestio.Api.Tests.VinculacionEvidenciasChecklistTests.NoProponeDocumentoPendienteCategoriaPeriodoODuenoDistintos;Passed;76,0
+XUNIT-b68ff42a67e3;suite existente;VinculacionEvidenciasChecklistTests;Gestio.Api.Tests.VinculacionEvidenciasChecklistTests.ProponeUnaVezSoloDocumentoValidadoDelMismoAutonomoYPeriodo;Passed;39,1
+XUNIT-211fc600d3c3;suite existente;VinculacionEvidenciasChecklistTests;Gestio.Api.Tests.VinculacionEvidenciasChecklistTests.RechazoSeConservaYNoSeVuelveAProponerEnUnReintento;Passed;7,7
+XUNIT-99b3c025ca2f;suite existente;VinculacionEvidenciasChecklistTests;Gestio.Api.Tests.VinculacionEvidenciasChecklistTests.ReintentoRetiraPropuestaQueYaNoCumpleLaCategoriaYConservaHistorial;Passed;30,1
+XUNIT-d0155e23afe7;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.AceptarAsync_AdministradorDeLaAsesoria_ActivaLaSolicitud;Passed;1104,2
+XUNIT-347dec218c58;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.AceptarAsync_AutonomoConOtraActiva_DevuelveConflicto;Passed;31,2
+XUNIT-448ac1074674;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.AceptarAsync_OtroGestor_NoPuedeAceptar;Passed;3,6
+XUNIT-258920f10ac8;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.FinalizarAsync_Administrador_ConservaLaVinculacionComoFinalizada;Passed;12,7
+XUNIT-4ecf85772daf;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.GestorSinPermisosDeAdministracion_NoGestionaVinculaciones;Passed;10,1
+XUNIT-fc7125b73573;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.GetVinculaciones_IncluyeNifDelAutonomo;Passed;62,9
+XUNIT-a269ea277588;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.RechazarAsync_AdministradorDeLaAsesoria_ConservaLaSolicitudRechazada;Passed;7,3
+XUNIT-57ba347a9326;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.RechazarAsync_OtroGestor_NoPuedeRechazar;Passed;5,1
+XUNIT-358bf139d96a;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.RechazarAsync_VinculacionActiva_DevuelveEstadoNoValido;Passed;5,6
+XUNIT-9bb99ed02225;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.SolicitarAsync_AsesoriaYaVinculada_DevuelveConflicto;Passed;14,4
+XUNIT-92e6fdd9e899;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.SolicitarAsync_CodigoDesconocido_NoCreaVinculacion;Passed;8,4
+XUNIT-c669e9370035;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.SolicitarAsync_CodigoValido_CreaSolicitudPendiente;Passed;2,6
+XUNIT-9fbb0e4be21e;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.SolicitarAsync_MismaParejaConSolicitudPendiente_DevuelveConflicto;Passed;5,1
+XUNIT-095271c819fb;suite existente;VinculacionesTests;Gestio.Api.Tests.VinculacionesTests.Solicitar_CodigoValido_DevuelveElNombreDeLaAsesoria;Passed;25,0
+XUNIT-c43e45eee45a;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.EntregasFallidas_DeOtroNumeroOSinErrores_NoRompen;Passed;2,0
+XUNIT-e4b4e92b893a;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.EntregasFallidas_SeLeenConSuCodigoYMotivo_YSinElTelefono;Passed;7,5
+XUNIT-6e87880d5e7e;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Firma_AusenteMalFormadaODeOtraLongitud_NoEsValida(cabecera: """")";Passed;0,0
+XUNIT-fabbbe72b758;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Firma_AusenteMalFormadaODeOtraLongitud_NoEsValida(cabecera: ""sha1=0000000000000000000000000000000000000000"")";Passed;0,4
+XUNIT-d519736a0872;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Firma_AusenteMalFormadaODeOtraLongitud_NoEsValida(cabecera: ""sha256="")";Passed;0,4
+XUNIT-870dcbf67a9e;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Firma_AusenteMalFormadaODeOtraLongitud_NoEsValida(cabecera: ""sha256=abcd"")";Passed;0,0
+XUNIT-5960e7a49445;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Firma_AusenteMalFormadaODeOtraLongitud_NoEsValida(cabecera: ""sha256=zz"")";Passed;0,5
+XUNIT-54f4ae9a2598;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Firma_AusenteMalFormadaODeOtraLongitud_NoEsValida(cabecera: null);Passed;0,0
+XUNIT-7dd62b99f161;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Firma_CalculadaConElAppSecret_EsValida;Passed;0,4
+XUNIT-3a90345561da;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Firma_ConOtroSecretoOConElCuerpoAlterado_NoEsValida;Passed;0,2
+XUNIT-a9388a11ba75;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Firma_VectorConocido_EsValida;Passed;0,1
+XUNIT-25b56c41b0ce;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Lector_DescartaRemitentesConFormatoNoValido(remitente: """")";Passed;0,6
+XUNIT-54c147b98b14;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Lector_DescartaRemitentesConFormatoNoValido(remitente: ""+34600111222"")";Passed;4,9
+XUNIT-379b59bcf370;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Lector_DescartaRemitentesConFormatoNoValido(remitente: ""abc"")";Passed;0,1
+XUNIT-26c0c1f45d1d;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Lector_IgnoraEstadosDeEntrega;Passed;2,9
+XUNIT-5daa03e252ee;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Lector_IgnoraMensajesDeOtroPhoneNumberId;Passed;0,3
+XUNIT-f66808161dc1;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Lector_ImagenSinIdDeAdjunto_EsTipoNoAdmitido;Passed;10,2
+XUNIT-a37c3e39f7e6;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Lector_JsonRoto_Lanza;Passed;0,6
+XUNIT-844534434c01;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Lector_OtroObjetoOJsonSinMensajes_NoDevuelveNada;Passed;2,7
+XUNIT-c4b74dd76b46;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Lector_TraduceImagenDocumentoTextoYOtros;Passed;8,2
+XUNIT-62b897b243aa;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Opciones_DeshabilitadoNoExigeNada_YHabilitadoLoExigeTodo;Passed;0,3
+XUNIT-8d2b49c2cd0d;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_ContentLengthDeclaradaMayorQueElMaximo_NoLeeElCuerpo;Passed;0,7
+XUNIT-9e1669866b45;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_CortaLaDescargaAlPasarDelMaximo_AunqueNoSeDeclareLaLongitud;Passed;43,8
+XUNIT-edf901ce4551;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_DescargaEnDosPasosConElTokenEnAmbos;Passed;8,5
+XUNIT-20c380b998d2;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_EnviaElTextoAlEndpointDeMensajesDelNumeroConfigurado;Passed;3,9
+XUNIT-7a2b35cd9494;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_ErrorDeLaGraphApi_ConservaElMotivoDeMeta;Passed;6,5
+XUNIT-0e57f01cb221;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_ErrorDeLaGraphApi_Lanza;Passed;28,7
+XUNIT-6559fd54f380;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_NoEnviaElTokenAUnaUrlQueNoSeaHttps;Passed;3,8
+XUNIT-6616fbf208de;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Proveedor_ObtieneMetadatosConElToken;Passed;10,2
+XUNIT-66f4d3bc29e7;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_ConElCanalDeshabilitado_Es404;Passed;10,7
+XUNIT-6268af8664ae;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_ContentLengthDeclaradaMayorQueElMaximo_Es413;Passed;4,3
+XUNIT-0e00fc080f32;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_CuerpoDemasiadoGrande_Es413SinCalcularNada;Passed;4,6
+XUNIT-03ceb11c2f0c;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_EntregaFallida_SeRegistraYRespondeOk;Passed;29,6
+XUNIT-0d7f7747d21a;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_JsonConTiposInesperados_NoEs500;Passed;10,6
+XUNIT-5e119f2ac1fc;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_JsonRotoPeroFirmado_Es400;Passed;5,1
+XUNIT-8763caa1d8b0;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_NotificacionFirmadaDosVeces_UnDocumentoYUnaConfirmacion;Passed;301,9
+XUNIT-b74c7c29d5c2;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_RetoDeVerificacion_DevuelveElRetoSoloConElTokenCorrecto;Passed;4,6
+XUNIT-e85f47b1ce81;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Webhook_SinFirmaValida_Es401YNoProcesaNada(firmar: False, cabeceraOSecreto: ""sha256=0000"")";Passed;5,5
+XUNIT-3516312ca55f;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_SinFirmaValida_Es401YNoProcesaNada(firmar: False, cabeceraOSecreto: null);Passed;68,2
+XUNIT-51f52808a5b2;suite existente;WhatsappMetaTests;"Gestio.Api.Tests.WhatsappMetaTests.Webhook_SinFirmaValida_Es401YNoProcesaNada(firmar: True, cabeceraOSecreto: ""otro-secreto"")";Passed;6,5
+XUNIT-1db53496382f;suite existente;WhatsappMetaTests;Gestio.Api.Tests.WhatsappMetaTests.Webhook_UnMensajeQueFallaEnElMismoLote_NoImpideTratarLosDemas;Passed;26,0
+XUNIT-fffdbab47c6d;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.CodigoEnMinusculas_SeRechaza;NotExecuted;1,0
+XUNIT-dd491ecaedb1;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.CodigoSinCaducidad_SeRechaza;NotExecuted;1,0
+XUNIT-134bb33e1eaf;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.CodigoSinTelefonoPendiente_SeRechaza;NotExecuted;1,0
+XUNIT-7ef97662c22b;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.DocumentoDeWhatsappSinReferencia_SeRechaza;NotExecuted;1,0
+XUNIT-7d979fc45fa8;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.DocumentoWebConReferencia_SeRechaza;NotExecuted;1,0
+XUNIT-49cbbd80c21f;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.DocumentosSinReferencia_NoChocanEntreSi;NotExecuted;1,0
+XUNIT-d50b22a1ff30;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.DosCodigosDeVerificacionIguales_SeRechazan;NotExecuted;1,0
+XUNIT-da053eb7748a;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.ElMismoTelefonoPendienteEnDosCuentas_SePermite;NotExecuted;1,0
+XUNIT-6faec930120e;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.PA3603_DosDocumentosConLaMismaReferenciaDeMensaje_SeRechazan;NotExecuted;1,0
+XUNIT-487fdb66ed7f;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.PA3603_ReclamarDosVecesElMismoMensaje_Falla;NotExecuted;1,0
+XUNIT-de8e424c862b;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.PA3605_ElMismoTelefonoVerificadoEnDosCuentas_SeRechaza;NotExecuted;1,0
+XUNIT-2b01afcd4ff2;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.TelefonoConFormatoDistintoDeE164SinMas_SeRechaza;NotExecuted;1,0
+XUNIT-0f468be24f7b;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.TelefonoPendienteConEspacios_SeRechaza;NotExecuted;1,0
+XUNIT-9fcd28b4d2ad;suite existente;WhatsappPersistenciaTests;Gestio.Api.Tests.WhatsappPersistenciaTests.UnAutonomoSoloTieneUnaFilaDeNumero;NotExecuted;1,0
+XUNIT-9c32e9b3dea3;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.ArchivoIdenticoAUnoSubidoPorLaWeb_SeIncorporaConAvisoDeDuplicado;Passed;26,9
+XUNIT-29bf299b079e;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.D1_ElProcesadorEnSegundoPlano_ProcesaLoEncoladoYRecuperaLosPendientesAlArrancar;Passed;101,2
+XUNIT-a016cd2a0b06;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.DocumentoSinExtension_RecibeLaDeSuTipo;Passed;8,2
+XUNIT-abcc525898da;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.EnCursoAbandonadoSinArchivo_UnaNuevaEntregaLoTrataComoNuevo;Passed;9,1
+XUNIT-6780104a6ce1;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.EnCursoAbandonado_SeReencolaConUnaNuevaEntrega;Passed;3,9
+XUNIT-5f345bf6201f;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.EnCursoRecienteSinArchivo_NoSeTocaNiSeResponde;Passed;3,7
+XUNIT-a599c40eb1fb;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.EnPostgreSql_FotoRecibidaYEntregadaDosVeces_UnDocumentoUnaConfirmacion;NotExecuted;1,0
+XUNIT-f1060521e27d;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.ErrorDeBaseDeDatosAlReclamar_SeRegistraYSePropaga;Passed;4,9
+XUNIT-4958f498c737;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.FallaElEnvioDeLaConfirmacion_ElDocumentoSeConserva;Passed;9,6
+XUNIT-6ab7362dbe95;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.FallaLaDescarga_SeRegistraYSeRespondeConError;Passed;4,8
+XUNIT-530e16291f2a;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.FalloTemporal_YNuevaEntregaDelMismoMensaje_SeReprocesaYConfirmaUnaVez;Passed;15,1
+XUNIT-0a36d77c5b37;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.IntentosAgotados_SeAbandonaConErrorYSinDescargar;Passed;15,1
+XUNIT-9c69bbe2c1fe;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.MensajeQueNoEsArchivoNiTexto_DeNumeroVinculado_RecibeElMotivo;Passed;4,9
+XUNIT-69be09274cca;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.NumeroDesvinculadoMientrasEsperabaEnLaCola_NoSeAsignaANadie;Passed;7,0
+XUNIT-2a0557458e7c;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3600_FotoJpgDesdeNumeroVerificado_CreaDocumentoSuyoConOrigenWhatsappYConfirma;Passed;8,2
+XUNIT-9e4aeb4d3d36;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3600_LaConfirmacionSeEnviaConElDocumentoGuardadoYAntesDeExtraer;Passed;27,2
+XUNIT-b7402cb77c93;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3601_PdfValido_SigueLosMismosEstadosYEventosQueUnaSubidaWeb;Passed;34,6
+XUNIT-95a87c118373;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3602_ContenidoQueNoCoincideConLaExtension_SeRechaza;Passed;4,3
+XUNIT-2b22b4d23dc2;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3602_DemasiadoGrandeAlDescargar_NoCreaDocumento;Passed;4,3
+XUNIT-5763e21101b8;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3602_DemasiadoGrandeSegunLosMetadatos_NoSeDescargaNiCreaDocumento;Passed;4,9
+XUNIT-fe0690b02aef;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3602_FormatoNoAdmitido_NoCreaDocumentoYExplicaElMotivo;Passed;5,7
+XUNIT-3fc69ce52888;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3603_ElMismoEventoDosVeces_UnSoloDocumentoYUnaSolaConfirmacion;Passed;7,3
+XUNIT-422b865247df;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3603_SegundaEntregaConLaPrimeraEnCurso_NoSeEncolaOtraVez;Passed;3,8
+XUNIT-40a6b2311338;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3603_TextoRepetido_NoSeRespondeDosVeces;Passed;3,6
+XUNIT-294aef740872;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3604_FallaElAlmacenamiento_NoHayDocumentoNiConfirmacionDeRecepcion;Passed;9,0
+XUNIT-ccb0dbbb6888;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3604_FallaLaBaseDeDatosAlGuardar_NoHayConfirmacionDeRecepcion;Passed;6,1
+XUNIT-10a92b2b3367;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3605_CodigoEnviadoPorElCanal_VinculaElNumeroYLoConfirma;Passed;4,4
+XUNIT-c5020470b227;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3605_NumeroSinVerificarTodavia_NoPuedeEnviarDocumentos;Passed;13,5
+XUNIT-2d15354fba28;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3606_LaRespuestaNoContieneDatosDeNingunaCuenta;Passed;8,8
+XUNIT-e990f55a7659;suite existente;WhatsappRecepcionTests;"Gestio.Api.Tests.WhatsappRecepcionTests.PA3606_NumeroNoVinculado_NadieRecibeElArchivoYLaRespuestaEsSiempreLaMisma(tipo: DOCUMENTO, mediaId: ""m1"", texto: null)";Passed;30,7
+XUNIT-08553c402c37;suite existente;WhatsappRecepcionTests;"Gestio.Api.Tests.WhatsappRecepcionTests.PA3606_NumeroNoVinculado_NadieRecibeElArchivoYLaRespuestaEsSiempreLaMisma(tipo: IMAGEN, mediaId: ""m1"", texto: null)";Passed;3,9
+XUNIT-53d889923c6a;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3606_NumeroNoVinculado_NadieRecibeElArchivoYLaRespuestaEsSiempreLaMisma(tipo: OTRO, mediaId: null, texto: null);Passed;4,1
+XUNIT-36024eb17e3f;suite existente;WhatsappRecepcionTests;"Gestio.Api.Tests.WhatsappRecepcionTests.PA3606_NumeroNoVinculado_NadieRecibeElArchivoYLaRespuestaEsSiempreLaMisma(tipo: TEXTO, mediaId: null, texto: ""GESTIO-ZZZZZZ"")";Passed;6,4
+XUNIT-dc66e3f3cbbe;suite existente;WhatsappRecepcionTests;"Gestio.Api.Tests.WhatsappRecepcionTests.PA3606_NumeroNoVinculado_NadieRecibeElArchivoYLaRespuestaEsSiempreLaMisma(tipo: TEXTO, mediaId: null, texto: ""hola"")";Passed;4,1
+XUNIT-d98a37c03c71;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3607_ElGestorSoloVeElDocumentoRecibidoSiLaVinculacionEstaActiva(estado: ACTIVA, loVe: True);Passed;30,0
+XUNIT-14fc4b1f1790;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3607_ElGestorSoloVeElDocumentoRecibidoSiLaVinculacionEstaActiva(estado: FINALIZADA, loVe: False);Passed;12,4
+XUNIT-23b34d4e74af;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.PA3607_ElGestorSoloVeElDocumentoRecibidoSiLaVinculacionEstaActiva(estado: PENDIENTE, loVe: False);Passed;1908,0
+XUNIT-3a4213cb9184;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.Reproceso_ConElDocumentoYaCreado_NoDuplicaNiConfirma;Passed;14,7
+XUNIT-bda0e7bb18a3;suite existente;WhatsappRecepcionTests;Gestio.Api.Tests.WhatsappRecepcionTests.TextoDeNumeroVinculado_RecibeLaAyuda;Passed;4,0
+XUNIT-7200f0c417a5;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Api_ConElCanalDeshabilitado_NoDevuelveQr;Passed;10,7
+XUNIT-c12f4491529e;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Api_ConVerificacionPendiente_DevuelveLosQrDelCanalYDelCodigo;Passed;98,3
+XUNIT-c72c04abc492;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Api_DevuelveLosTelefonosEnmascarados;Passed;58,5
+XUNIT-06d917e037bd;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Api_SinUsuario_Es401_YComoGestor_Es403;Passed;8,7
+XUNIT-7daf68ce8c09;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.CambiarDeNumero_ElAnteriorSigueActivoHastaVerificarElNuevo;Passed;20,0
+XUNIT-5826e43b3ed5;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_ConTextoAlrededorOMalFormado_NoEsCodigo(mensaje: ""GESTIO-ABC23"")";Passed;0,0
+XUNIT-e5dbb5641248;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_ConTextoAlrededorOMalFormado_NoEsCodigo(mensaje: ""GESTIO-ABC2345"")";Passed;0,5
+XUNIT-f462993b8db2;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_ConTextoAlrededorOMalFormado_NoEsCodigo(mensaje: ""Hola, mi código es GESTIO-ABC234"")";Passed;0,0
+XUNIT-554806fee35d;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_ConTextoAlrededorOMalFormado_NoEsCodigo(mensaje: ""hola"")";Passed;0,0
+XUNIT-6a0d26079650;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_ConTextoAlrededorOMalFormado_NoEsCodigo(mensaje: null);Passed;0,2
+XUNIT-7b44f671eec1;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_GeneradoCumpleElFormatoGuardadoYNoUsaSimbolosAmbiguos;Passed;0,7
+XUNIT-011d881fd917;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_SeLeeSinDistinguirMayusculasNiEspacios(mensaje: ""  gestio-abc234 "", esperado: ""GESTIO-ABC234"")";Passed;0,2
+XUNIT-31830009f7c7;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_SeLeeSinDistinguirMayusculasNiEspacios(mensaje: ""GESTIO ABC 234"", esperado: ""GESTIO-ABC234"")";Passed;0,0
+XUNIT-0b7fd6048d70;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_SeLeeSinDistinguirMayusculasNiEspacios(mensaje: ""GESTIO-ABC234"", esperado: ""GESTIO-ABC234"")";Passed;0,0
+XUNIT-081ab41ae8a2;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Codigo_SeLeeSinDistinguirMayusculasNiEspacios(mensaje: ""gestioabc234"", esperado: ""GESTIO-ABC234"")";Passed;0,3
+XUNIT-bb7d8b834b5c;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Desvincular_BorraElNumeroYUnaSegundaVezNoHayNada;Passed;14,3
+XUNIT-b96a20a25d60;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Desvincular_ComoGestor_SeProhibe;Passed;10,5
+XUNIT-7d6a7898b076;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Iniciar_ComoGestor_SeProhibe;Passed;16,2
+XUNIT-b0a62f655b0a;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Iniciar_ConElCanalDeshabilitado_NoGeneraCodigo;Passed;26,6
+XUNIT-589711aa2fcc;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Iniciar_ConElNumeroYaVerificado_EsConflicto;Passed;7,2
+XUNIT-4326f2d18abf;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Iniciar_ConTelefonoNoValido_NoGuardaNada;Passed;17,7
+XUNIT-a01b89991366;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Obtener_ComoGestor_SeProhibe;Passed;4,4
+XUNIT-864cdc1d05c0;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_CodigoCaducado_SeRechaza;Passed;27,3
+XUNIT-af9cd21082bc;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_CodigoEnviadoDesdeOtroNumero_SeRechaza;Passed;6,9
+XUNIT-047fed31dc4f;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_CodigoInexistente_SeRechazaIgualQueUnoCaducado;Passed;25,0
+XUNIT-debb1d579a57;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_CodigoVigenteDesdeElNumeroEscrito_VerificaYBorraLaVerificacionPendiente;Passed;12,6
+XUNIT-5245f44a1912;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_DosCuentasVerificanElMismoNumeroALaVez_SoloUnaLoConsigue;NotExecuted;1,0
+XUNIT-491d02aa4101;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_EnPostgreSql_IniciarVerificarYCaducar;NotExecuted;1,0
+XUNIT-3c5300cfd9df;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_Iniciar_GuardaElNumeroPendienteConUnCodigoQueCaducaA15Minutos;Passed;1268,9
+XUNIT-58ef3e4c6ee1;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.PA3605_NumeroYaVerificadoEnOtraCuenta_SeRechazaSinQuitarseloALaPrimera;Passed;68,3
+XUNIT-1328b3ddd0b6;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.QrWhatsapp_EnlacesAWaMeConSoloDigitos_YElCodigoEscapado;Passed;0,7
+XUNIT-2c6e6d4db24d;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Reiniciar_InvalidaElCodigoAnterior;Passed;22,0
+XUNIT-33bf42e9d735;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: """")";Passed;0,0
+XUNIT-3fc51990fdf9;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""+0 600 111 222"")";Passed;0,0
+XUNIT-4077fabf621f;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""+34 600 111 222 333 444"")";Passed;0,2
+XUNIT-45e9cef55034;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""1234"")";Passed;0,0
+XUNIT-7d21e6d9b566;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""34+600111222"")";Passed;0,0
+XUNIT-f95c9875a601;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""447700900123"")";Passed;0,0
+XUNIT-e0ffb05bef95;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""912345678"")";Passed;0,0
+XUNIT-49fc3040711a;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: ""abc"")";Passed;0,3
+XUNIT-3867e7ea60ad;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_NoValido_DevuelveNull(entrada: null);Passed;0,0
+XUNIT-76b47d334a2d;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeEnmascaraDejandoSoloLasTresUltimasCifras(telefono: ""15550123456"", esperado: ""+••••••••456"")";Passed;0,3
+XUNIT-246eb673a0d8;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeEnmascaraDejandoSoloLasTresUltimasCifras(telefono: ""34600111222"", esperado: ""+••••••••222"")";Passed;0,0
+XUNIT-257b45edc3bc;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeEnmascaraDejandoSoloLasTresUltimasCifras(telefono: ""351912345678"", esperado: ""+•••••••••678"")";Passed;0,2
+XUNIT-c7729d21baf9;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeNormalizaAE164SinMas(entrada: ""+1 (555) 012-3456"", esperado: ""15550123456"")";Passed;0,3
+XUNIT-ceda96458d6b;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeNormalizaAE164SinMas(entrada: ""+34 600 111 222"", esperado: ""34600111222"")";Passed;0,0
+XUNIT-8f4709b8cd73;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeNormalizaAE164SinMas(entrada: ""0034600111222"", esperado: ""34600111222"")";Passed;0,5
+XUNIT-778dc4e87839;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeNormalizaAE164SinMas(entrada: ""34-600-111-222"", esperado: ""34600111222"")";Passed;0,0
+XUNIT-10365918f026;suite existente;WhatsappVerificacionTests;"Gestio.Api.Tests.WhatsappVerificacionTests.Telefono_SeNormalizaAE164SinMas(entrada: ""600111222"", esperado: ""34600111222"")";Passed;0,0
+XUNIT-7a9e897fee60;suite existente;WhatsappVerificacionTests;Gestio.Api.Tests.WhatsappVerificacionTests.TextoQueNoEsUnCodigo_NoEsUnIntentoDeVerificacion;Passed;6,4
