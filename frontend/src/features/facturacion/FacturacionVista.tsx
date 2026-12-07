@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { Eye, Pencil, Trash2, Users } from 'lucide-react'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { btnSecundario } from '../../components/ui/estilos'
 import { DireccionAutocomplete } from '../../components/ui/DireccionAutocomplete'
-import { listarContactos, type Contacto } from '../contactos/contactosApi'
+import { crearContacto, listarContactos, type Contacto, type GuardarContacto } from '../contactos/contactosApi'
+import { FormularioContacto } from '../contactos/components/FormularioContacto'
 import { obtenerDetalleError } from '../../services/apiClient'
 import { formatearEuros } from '../../utils/formato'
 import { FacturaFormulario } from './FacturaFormulario'
@@ -28,6 +28,9 @@ export function FacturacionVista({ autonomoId, soloLectura = false, emisorNombre
   const [registros, setRegistros] = useState<RegistroFacturacion[]>([])
   const [errorRegistros, setErrorRegistros] = useState<string | null>(null)
   const [contactos, setContactos] = useState<Contacto[]>([])
+  const [dialogoContacto, setDialogoContacto] = useState(false)
+  const [guardandoContacto, setGuardandoContacto] = useState(false)
+  const [errorContacto, setErrorContacto] = useState<string | null>(null)
   const [direccionFiscalEmisor, setDireccionFiscalEmisor] = useState('')
   const [facturaEditada, setFacturaEditada] = useState<Factura | null>(null)
   // El cliente vive aquí porque lo elige «Clientes habituales». Se fija en los mismos tres sitios donde
@@ -64,6 +67,21 @@ export function FacturacionVista({ autonomoId, soloLectura = false, emisorNombre
   }, [autonomoId, soloLectura])
 
   useEffect(() => { void cargar() }, [cargar])
+
+  const guardarContacto = async (datos: GuardarContacto) => {
+    setGuardandoContacto(true)
+    setErrorContacto(null)
+    try {
+      const creado = await crearContacto(autonomoId, datos)
+      setContactos(actuales => [...actuales, creado])
+      if (creado.activo && (creado.clasificacion === 'CLIENTE' || creado.clasificacion === 'AMBOS')) setContactoId(creado.id)
+      setDialogoContacto(false)
+    } catch (excepcion) {
+      setErrorContacto(obtenerDetalleError(excepcion) ?? 'No se ha podido crear el contacto.')
+    } finally {
+      setGuardandoContacto(false)
+    }
+  }
 
   const borradores = useMemo(() => facturas.filter(factura => factura.estado === 'BORRADOR'), [facturas])
   const emitidas = useMemo(() => facturas.filter(factura => factura.estado === 'EMITIDA'), [facturas])
@@ -278,6 +296,7 @@ export function FacturacionVista({ autonomoId, soloLectura = false, emisorNombre
                       <span className="mb-1 block text-xs text-white/75">Dirección fiscal (obligatoria para emitir)</span>
                       <DireccionAutocomplete
                         multiline
+                        disabled={guardando}
                         className="w-full rounded-control border border-white/20 bg-white/10 px-3 py-2 text-right text-sm text-white placeholder:text-white/50 outline-none focus:border-white/60"
                         value={direccionFiscalEmisor}
                         onChange={setDireccionFiscalEmisor}
@@ -320,18 +339,27 @@ export function FacturacionVista({ autonomoId, soloLectura = false, emisorNombre
                               <span className="block truncate text-sm font-medium text-tinta">{cliente.nombre}</span>
                               <span className="block truncate text-xs text-texto-suave">{cliente.email || `NIF ${cliente.nif}`}</span>
                             </span>
-                            <input type="radio" name="cliente-factura" className="size-4 accent-acento" checked={contactoId === cliente.id} onChange={() => setContactoId(cliente.id)} />
+                            <input type="radio" name="cliente-factura" className="size-4 accent-acento disabled:cursor-not-allowed" checked={contactoId === cliente.id} disabled={guardando} onChange={() => setContactoId(cliente.id)} />
                           </label>
                         </li>
                       ))}
                     </ul>
                   )}
-                  <Link to="/autonomo/contactos" className="mt-4 flex h-11 items-center justify-center rounded-pastilla border border-borde bg-white text-sm font-semibold text-tinta transition-colors hover:bg-fondo">Añadir clientes</Link>
+                  <button type="button" className="mt-4 flex h-11 w-full items-center justify-center rounded-pastilla border border-borde bg-white text-sm font-semibold text-tinta transition-colors hover:bg-fondo disabled:cursor-not-allowed disabled:opacity-50" disabled={guardando || guardandoContacto} onClick={() => { setErrorContacto(null); setDialogoContacto(true) }}>Añadir cliente</button>
                 </aside>
               </div>
             )}
       </div>
       {modal && <FacturaDetalleModal factura={modal.factura} modo={modal.modo} cargando={guardando} error={modal.error} onVolver={() => setModal(null)} onConfirmar={() => void confirmarEmision()} onCerrar={() => setModal(null)} onEditar={irAEdicionDesdeModal} onConsultar={() => setModal(actual => actual ? { ...actual, modo: 'consulta' } : actual)} />}
+      {dialogoContacto && <div className="fixed inset-0 z-[60] flex items-end justify-center bg-tinta/55 p-0 sm:items-center sm:p-4" onMouseDown={evento => { if (evento.target === evento.currentTarget && !guardandoContacto) setDialogoContacto(false) }}>
+        <section role="dialog" aria-modal="true" aria-labelledby="titulo-alta-contacto-factura" className="max-h-[95vh] w-full overflow-y-auto rounded-t-2xl bg-fondo p-5 shadow-2xl sm:max-w-xl sm:rounded-2xl sm:p-7">
+          <div className="mb-5">
+            <h2 id="titulo-alta-contacto-factura" className="text-2xl text-tinta">Añadir cliente</h2>
+            <p className="mt-1 text-sm text-texto-suave">Introduce los datos para incorporarlo a tu agenda.</p>
+          </div>
+          <FormularioContacto key="nuevo-cliente-factura" enviando={guardandoContacto} error={errorContacto} onCancelar={() => setDialogoContacto(false)} onGuardar={datos => void guardarContacto(datos)} />
+        </section>
+      </div>}
       {eliminar && <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/55 p-4"><section role="alertdialog" aria-modal="true" aria-labelledby="titulo-eliminar-factura" className="w-full max-w-md rounded-2xl bg-fondo p-6 shadow-2xl"><h2 id="titulo-eliminar-factura" className="text-xl font-bold">Eliminar borrador</h2><p className="mt-2 text-sm text-tinta">¿Quieres eliminar este borrador? Esta acción no se puede deshacer.</p>{errorEliminar && <p role="alert" className="mt-3 text-sm text-error">{errorEliminar}</p>}<div className="mt-5 flex justify-end gap-2"><button className={btnSecundario} type="button" onClick={() => setEliminar(null)}>Cancelar</button><button className="rounded-pastilla bg-error px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90" type="button" onClick={() => void confirmarEliminacion()}>Eliminar</button></div></section></div>}
     </section>
   )

@@ -77,9 +77,10 @@ type Props = {
   maxLength?: number
   multiline?: boolean
   ariaInvalid?: boolean
+  disabled?: boolean
 }
 
-export function DireccionAutocomplete({ value, onChange, className, placeholder, maxLength = 500, multiline = false, ariaInvalid }: Props) {
+export function DireccionAutocomplete({ value, onChange, className, placeholder, maxLength = 500, multiline = false, ariaInvalid, disabled = false }: Props) {
   const [enfocado, setEnfocado] = useState(false)
   const [consultaCargando, setConsultaCargando] = useState('')
   const [resultado, setResultado] = useState<{ consulta: string; predicciones: PrediccionDireccion[] } | null>(null)
@@ -171,7 +172,8 @@ export function DireccionAutocomplete({ value, onChange, className, placeholder,
   }
 
   const propsCampo = {
-    className,
+    className: `${className} disabled:cursor-not-allowed disabled:opacity-60`,
+    disabled,
     maxLength,
     placeholder,
     value,
@@ -190,7 +192,7 @@ export function DireccionAutocomplete({ value, onChange, className, placeholder,
   return (
     <div className="relative">
       {multiline ? <textarea {...propsCampo} rows={2} /> : <input {...propsCampo} type="text" />}
-      {enfocado && (faltaClave || cargando || errorConsulta || predicciones.length > 0) && (
+      {!disabled && enfocado && (faltaClave || cargando || errorConsulta || predicciones.length > 0) && (
         <div className="absolute z-30 mt-1 w-full overflow-hidden rounded-control border border-borde bg-white shadow-lg">
           {faltaClave && <p role="status" className="px-3 py-2 text-xs text-texto-suave">Configura la clave de Google Places para activar las sugerencias. Puedes escribir la dirección manualmente.</p>}
           {cargando && <p role="status" className="px-3 py-2 text-xs text-texto-suave">Buscando direcciones…</p>}

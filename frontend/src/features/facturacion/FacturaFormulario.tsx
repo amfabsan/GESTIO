@@ -147,16 +147,24 @@ export function FacturaFormulario({ factura, contactoId, contactos, guardando, o
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-acento text-xs font-bold text-white" aria-hidden="true">1</span>
             Antes de empezar, selecciona el cliente en «Clientes habituales».
           </p>
-        ) : !cliente.direccion && (
-          <div className="mt-4 rounded-control bg-aviso-fondo p-4 text-sm">
-            <p className="font-medium text-aviso">A {cliente.nombre} le falta la dirección fiscal; es necesaria para emitir. Puedes guardar el borrador mientras tanto.</p>
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-              <DireccionAutocomplete className={`${claseCampo} bg-white`} placeholder="Calle, número, CP y municipio" value={direccion} onChange={valor => { setDireccionEditada({ contactoId: cliente.id, valor }); setErrorDireccion(''); setMensajeDireccion('') }} />
-              <button className={`${btnSecundario} shrink-0`} type="button" disabled={guardandoDireccion || !direccion.trim()} onClick={() => void guardarDireccion()}>{guardandoDireccion ? 'Guardando…' : 'Guardar en el contacto'}</button>
-            </div>
-            {errorDireccion && <p role="alert" className="mt-2 text-xs text-error">{errorDireccion}</p>}
-            {mensajeDireccion && <p role="status" className="mt-2 text-xs text-ok">{mensajeDireccion}</p>}
-          </div>
+        ) : (
+          <section className="mt-4 rounded-control border border-borde bg-white p-4" aria-label="Datos fiscales del cliente">
+            <p className="text-xs font-semibold uppercase tracking-wide text-texto-suave">Cliente</p>
+            <p className="mt-1 font-semibold text-tinta">{cliente.nombre}</p>
+            <p className="text-sm text-texto-suave">NIF {cliente.nif}</p>
+            <p className="text-sm text-texto-suave">{direccion || 'Dirección fiscal sin indicar'}</p>
+            {!direccion && (
+              <div className="mt-3 rounded-control bg-aviso-fondo p-4 text-sm">
+                <p className="font-medium text-aviso">La dirección fiscal es necesaria para emitir. Puedes guardar el borrador mientras tanto.</p>
+                <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <DireccionAutocomplete className={`${claseCampo} bg-white`} placeholder="Calle, número, CP y municipio" value={direccion} onChange={valor => { setSucio(true); setDireccionEditada({ contactoId: cliente.id, valor }); setErrorDireccion(''); setMensajeDireccion('') }} />
+                  <button className={`${btnSecundario} shrink-0`} type="button" disabled={guardando || guardandoDireccion || !direccion.trim()} onClick={() => void guardarDireccion()}>{guardandoDireccion ? 'Guardando…' : 'Guardar en el contacto'}</button>
+                </div>
+                {errorDireccion && <p role="alert" className="mt-2 text-xs text-error">{errorDireccion}</p>}
+                {mensajeDireccion && <p role="status" className="mt-2 text-xs text-ok">{mensajeDireccion}</p>}
+              </div>
+            )}
+          </section>
         )}
 
         <div className="mt-5 space-y-5">
