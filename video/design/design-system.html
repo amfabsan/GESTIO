@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GESTIO · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens copiados de frontend/src/index.css (@theme). No se inventa ningún valor. */
+:root{
+  --acento:#7c36f8; --acento-hover:#6a25e6; --acento-suave:#f0e8fe;
+  --tinta:#141e38; --tinta-hover:#26314f;
+  --fondo:#eff2f4; --tarjeta:#fff; --borde:#dfdfdc;
+  --texto-suave:#64748b; --texto-gris:#666; --texto-tenue:#94a3b8;
+  --ok:#277023; --ok-fondo:#d3ffc9; --aviso:#b47113; --aviso-fondo:#ffeed1;
+  --error:#b3261e; --error-fondo:#ffc9c9; --info:#1d6ae4; --info-fondo:#d8e5fa;
+  --r-control:10px; --r-tarjeta:24px; --r-pastilla:999px;
+  --sombra:0 8px 24px -12px rgb(15 23 42 / .04), 0 1px 3px 0 rgb(15 23 42 / .05);
+  --degradado:linear-gradient(180deg,#141e38 30%,#30158a 65%,#6225cd 100%);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 'Geist','Geist Variable',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 32px 80px}
+.card{background:var(--tarjeta);border-radius:var(--r-tarjeta);box-shadow:var(--sombra);padding:28px}
+.etq{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--texto-suave)}
+section{margin-top:56px}
+h2{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 0 20px}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g3,.g4{grid-template-columns:1fr}}
+
+/* Cabecera */
+header{display:grid;grid-template-columns:260px 1fr;border-radius:var(--r-tarjeta);overflow:hidden;box-shadow:var(--sombra);background:var(--tarjeta)}
+.side{background:var(--degradado);color:#fff;padding:28px 14px;display:flex;flex-direction:column;gap:10px;min-height:360px}
+.side .wm{font-size:24px;font-weight:700;padding:0 12px 18px}
+.nav{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:var(--r-control);font-size:16px;font-weight:500;color:rgb(255 255 255 / .85)}
+.nav.on{background:var(--acento);color:#fff}
+.nav svg{width:16px;height:16px}
+.head-main{padding:44px;display:flex;flex-direction:column;justify-content:center}
+.head-main h1{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:10px 0 14px}
+.head-main p{color:var(--texto-suave);margin:0;max-width:520px}
+@media(max-width:760px){header{grid-template-columns:1fr}.side{min-height:0}}
+
+/* Color */
+.sw{border-radius:var(--r-tarjeta);overflow:hidden;background:var(--tarjeta);box-shadow:var(--sombra)}
+.sw .c{height:130px}
+.sw .t{padding:16px 18px}
+.sw b{display:block;font-size:16px}
+.sw .hex{font-size:13px;color:var(--texto-suave)}
+.sw small{display:block;margin-top:6px;color:var(--texto-gris);font-size:13px;line-height:1.4}
+.pair{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px}
+.pair span{font-weight:600}
+.pair .mono{font-size:12px;margin-left:auto}
+
+/* Tipografía */
+.type-row{display:flex;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid var(--borde)}
+.type-row:last-child{border:0}
+.type-row .etq{width:120px;flex:none}
+.ladder{display:flex;flex-wrap:wrap;gap:18px 28px;font-size:30px}
+
+/* Componentes */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-pastilla);padding:10px 20px;font:600 14px 'Geist',sans-serif;border:0;cursor:pointer}
+.btn-p{background:var(--tinta);color:#fff}.btn-p:hover{background:var(--tinta-hover)}
+.btn-s{background:var(--tarjeta);color:var(--tinta);border:1px solid var(--borde)}.btn-s:hover{background:var(--fondo)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-pastilla);font-size:13px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.input{width:100%;height:42px;border:1px solid var(--borde);border-radius:var(--r-control);padding:0 14px;font:16px 'Geist',sans-serif;background:#fff;color:var(--tinta)}
+.input:focus{outline:2px solid var(--acento);outline-offset:1px}
+.kpi b{display:block;font-size:40px;letter-spacing:-.03em;margin-top:6px}
+.feat{background:var(--degradado);color:#fff}
+.feat .etq{color:rgb(255 255 255 / .7)}
+
+/* Iconos */
+.ic{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px;font-size:13px;color:var(--texto-suave)}
+.ic svg{width:28px;height:28px;color:var(--tinta)}
+
+/* Wordmarks */
+.wmt{height:180px;border-radius:var(--r-tarjeta);display:grid;place-items:center;font-size:56px;font-weight:800;letter-spacing:-.03em;box-shadow:var(--sombra)}
+footer{margin-top:64px;color:var(--texto-suave);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1 · Cabecera: barra lateral real de la app + título -->
+  <header>
+    <div class="side" id="side"><div class="wm">GESTIO</div></div>
+    <div class="head-main">
+      <div class="etq">Design system · v3 · diciembre 2026</div>
+      <h1>GESTIO</h1>
+      <p>Referencia visual del frontend: colores, tipografía, componentes, iconos y wordmarks, tal como están definidos en <span class="mono">frontend/src/index.css</span> y <span class="mono">components/ui/estilos.ts</span>.</p>
+    </div>
+  </header>
+
+  <!-- 2 · Jerarquía de color -->
+  <section>
+    <div class="etq">Color</div><h2>Jerarquía</h2>
+    <div class="grid g3">
+      <div class="sw"><div class="c" style="background:var(--acento)"></div><div class="t"><b>Acento</b><span class="hex mono">#7C36F8 · hover #6A25E6</span><small>Navegación activa, elementos destacados, foco.</small></div></div>
+      <div class="sw"><div class="c" style="background:var(--tinta)"></div><div class="t"><b>Tinta</b><span class="hex mono">#141E38 · hover #26314F</span><small>Texto principal, botón primario, barra lateral.</small></div></div>
+      <div class="sw"><div class="c" style="background:var(--fondo);box-shadow:inset 0 0 0 1px var(--borde);border-radius:var(--r-tarjeta) var(--r-tarjeta) 0 0"></div><div class="t"><b>Fondo</b><span class="hex mono">#EFF2F4</span><small>Fondo de la app, bajo tarjetas blancas.</small></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="sw"><div class="c" style="height:80px;background:var(--acento-suave)"></div><div class="t"><b>Acento suave</b><span class="hex mono">#F0E8FE</span></div></div>
+      <div class="sw"><div class="c" style="height:80px;background:#fff;box-shadow:inset 0 -1px var(--borde)"></div><div class="t"><b>Tarjeta</b><span class="hex mono">#FFFFFF</span></div></div>
+      <div class="sw"><div class="c" style="height:80px;background:var(--borde)"></div><div class="t"><b>Borde</b><span class="hex mono">#DFDFDC</span></div></div>
+      <div class="sw"><div class="c" style="height:80px;background:var(--degradado)"></div><div class="t"><b>Degradado</b><span class="hex mono">#141E38 → #30158A → #6225CD</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3 · Paleta extendida: estados y textos -->
+  <section>
+    <div class="etq">Color</div><h2>Estados y textos</h2>
+    <div class="grid g4">
+      <div class="pair" style="background:var(--ok-fondo);color:var(--ok)"><span>Correcto</span><span class="mono">#277023 / #D3FFC9</span></div>
+      <div class="pair" style="background:var(--aviso-fondo);color:var(--aviso)"><span>Aviso</span><span class="mono">#B47113 / #FFEED1</span></div>
+      <div class="pair" style="background:var(--error-fondo);color:var(--error)"><span>Error</span><span class="mono">#B3261E / #FFC9C9</span></div>
+      <div class="pair" style="background:var(--info-fondo);color:var(--info)"><span>Info</span><span class="mono">#1D6AE4 / #D8E5FA</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card" style="padding:18px 20px"><span style="color:var(--texto-suave);font-weight:600">Texto suave</span> <span class="mono" style="font-size:12px;color:var(--texto-tenue)">#64748B</span></div>
+      <div class="card" style="padding:18px 20px"><span style="color:var(--texto-gris);font-weight:600">Texto gris</span> <span class="mono" style="font-size:12px;color:var(--texto-tenue)">#666666</span></div>
+      <div class="card" style="padding:18px 20px"><span style="color:var(--texto-tenue);font-weight:600">Texto tenue</span> <span class="mono" style="font-size:12px;color:var(--texto-tenue)">#94A3B8</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · Tipografía -->
+  <section>
+    <div class="etq">Tipografía</div><h2>Geist</h2>
+    <div class="card">
+      <div class="type-row"><span class="etq">Título</span><span style="font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1.05">Previsión del 4T</span></div>
+      <div class="type-row"><span class="etq">Subtítulo</span><span style="font-size:24px;font-weight:700">Bandeja de validación</span></div>
+      <div class="type-row"><span class="etq">Cuerpo</span><span>Los documentos subidos por el autónomo esperan revisión del gestor.</span></div>
+      <div class="type-row"><span class="etq">Etiqueta</span><span class="etq" style="width:auto">Estado del documento</span></div>
+      <div class="type-row"><span class="etq">Factura</span><span style="font-family:Inter,sans-serif">Documento fiscal impreso: Inter</span></div>
+      <div class="type-row"><span class="etq">Pesos</span><div class="ladder"><span style="font-weight:300">Aa 300</span><span style="font-weight:400">Aa 400</span><span style="font-weight:500">Aa 500</span><span style="font-weight:600">Aa 600</span><span style="font-weight:700">Aa 700</span><span style="font-weight:800">Aa 800</span></div></div>
+    </div>
+  </section>
+
+  <!-- 6 · Componentes (estilos.ts) -->
+  <section>
+    <div class="etq">Componentes</div><h2>Botones, insignias, campos y tarjetas</h2>
+    <div class="grid g3">
+      <div class="card"><div class="etq" style="margin-bottom:14px">Botones · pastilla</div>
+        <div class="row"><button class="btn btn-p">Primario</button><button class="btn btn-s">Secundario</button><button class="btn btn-p" disabled>Inactivo</button></div></div>
+      <div class="card"><div class="etq" style="margin-bottom:14px">Insignias</div>
+        <div class="row"><span class="pill" style="background:var(--ok-fondo);color:var(--ok)">Validado</span><span class="pill" style="background:var(--aviso-fondo);color:var(--aviso)">Pendiente</span><span class="pill" style="background:var(--error-fondo);color:var(--error)">Rechazado</span><span class="pill" style="background:var(--acento-suave);color:var(--acento)">Gestor</span></div></div>
+      <div class="card"><div class="etq" style="margin-bottom:14px">Campo · radio 10px</div>
+        <input class="input" value="B00000000" aria-label="NIF de ejemplo"></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card kpi"><span class="etq">Tarjeta · radio 24px</span><b>1.145 €</b><span style="color:var(--texto-suave);font-size:14px">Sin borde, sombra suave</span></div>
+      <div class="card kpi feat"><span class="etq">Tarjeta destacada</span><b>2.775 €</b><span style="font-size:14px;opacity:.8">Degradado de la barra lateral</span></div>
+      <div class="card"><span class="etq">Navegación</span>
+        <div style="margin-top:12px;background:var(--tinta);border-radius:16px;padding:10px" id="navdemo"></div></div>
+    </div>
+  </section>
+
+  <!-- 7 · Iconos (lucide-react, trazo 2) -->
+  <section>
+    <div class="etq">Iconos</div><h2>Lucide · línea, trazo 2</h2>
+    <div class="card" style="padding:8px"><div class="grid g4" id="icons" style="gap:0"></div></div>
+  </section>
+
+  <!-- 8 · Wordmarks -->
+  <section>
+    <div class="etq">Marca</div><h2>Wordmarks</h2>
+    <div class="grid g3">
+      <div class="wmt" style="background:#fff;color:var(--tinta)">GESTIO</div>
+      <div class="wmt" style="background:var(--tinta);color:#fff"><span>GEST<span style="color:#b28cff">IO</span></span></div>
+      <div class="wmt" style="background:var(--degradado);color:#fff">GESTIO</div>
+    </div>
+  </section>
+
+  <footer><span class="mono">design/design-system.html · v3</span><span>Fuente: frontend/src/index.css · components/ui/estilos.ts · BarraLateral.tsx · Brand book A4: design/brand-book-a4.pdf</span></footer>
+</div>
+
+<script>
+{
+  // Trazos exactos de lucide-react 1.70 (node_modules/lucide-react/dist/esm/icons)
+  const I = {
+    'Inicio':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'Buzón':'<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    'Calendario':'<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
+    'Facturas':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    'Estimación':'<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+    'Contactos':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+    'Mi asesoría':'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+    'Bandeja':'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'
+  };
+  const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const names = Object.keys(I);
+  document.getElementById('icons').innerHTML = names.map(n => `<div class="ic">${svg(I[n])}${n}</div>`).join('');
+  document.getElementById('side').insertAdjacentHTML('beforeend',
+    names.slice(0, 7).map((n, i) => `<div class="nav${i === 1 ? ' on' : ''}">${svg(I[n])}${n}</div>`).join(''));
+  document.getElementById('navdemo').innerHTML =
+    ['Facturas', 'Estimación'].map((n, i) => `<div class="nav${i === 0 ? ' on' : ''}">${svg(I[n])}${n}</div>`).join('');
+}
+</script>
+</body>
+</html>
