@@ -246,7 +246,7 @@ public sealed class VinculacionEvidenciasChecklistTests
 
         public DocumentosService CrearDocumentosService() => new(
             Db, null!, Options.Create(new DocumentosOptions { TamanoMaximoBytes = 1024 }), TimeProvider.System,
-            NullLogger<DocumentosService>.Instance, null!, new AccesoDocumentos(Db), Servicio);
+            NullLogger<DocumentosService>.Instance, null!, new AccesoDocumentos(Db), vinculacionEvidencias: Servicio);
 
         public ValueTask DisposeAsync() => Db.DisposeAsync();
     }
