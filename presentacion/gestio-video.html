@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GESTIO — Vídeo de presentación</title>
+<meta name="claude:search" content="Presentación animada de unos dos minutos y medio del producto GESTIO, una plataforma de gestión fiscal para autónomos y gestorías. Se reproduce sola, escena a escena, con maquetas de captura de tickets por WhatsApp, validación del gestor, facturación VeriFactu, previsión de IVA y calendario fiscal. Pensada para grabarla en pantalla como vídeo de producto o pitch.">
+
+<style>
+  /* Paleta de GESTIO (frontend/src/index.css) */
+  :root {
+    --acento: #7c36f8; --acento-suave: #f0e8fe; --tinta: #141e38; --tinta-2: #26314f;
+    --fondo: #eff2f4; --tarjeta: #fff; --borde: #dfdfdc; --suave: #64748b;
+    --ok: #277023; --ok-f: #d3ffc9; --aviso: #b47113; --aviso-f: #ffeed1;
+    --error: #b3261e; --error-f: #ffc9c9; --info: #1d6ae4; --info-f: #d8e5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: 'Geist Variable', Inter, 'Segoe UI', system-ui, sans-serif; color: var(--tinta); }
+
+  /* Escenario fijo 1920×1080 escalado a la ventana: se graba igual en cualquier pantalla */
+  #stage { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%;
+    transform-origin: center; overflow: hidden; background: var(--fondo); }
+
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; padding: 0 160px; opacity: 0; visibility: hidden;
+    transition: opacity .7s ease, visibility 0s linear .7s; }
+  .scene.active { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+  .dark { background: radial-gradient(1200px 700px at 80% 10%, #2a1f5c 0%, transparent 60%), var(--tinta); color: #fff; }
+  .light { background: radial-gradient(900px 600px at 90% 0%, #e6dcfd 0%, transparent 60%), var(--fondo); }
+
+  /* Animaciones: solo corren cuando la escena está activa; --d = retardo */
+  .a, .al, .ar, .pop, .grow { opacity: 0; }
+  .scene.active .a   { animation: up .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both; }
+  .scene.active .al  { animation: fromL .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both; }
+  .scene.active .ar  { animation: fromR .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both; }
+  .scene.active .pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both; }
+  .scene.active .grow{ animation: grow 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s) both; transform-origin: left; }
+  @keyframes up    { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes fromL { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+  @keyframes fromR { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+  @keyframes pop   { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes grow  { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+  body.paused * { animation-play-state: paused !important; }
+
+  /* Tipografía */
+  .kicker { font-size: 26px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--acento); margin-bottom: 24px; }
+  .dark .kicker { color: #b28cff; }
+  h1 { font-size: 150px; font-weight: 800; letter-spacing: -.04em; line-height: .95; }
+  h2 { font-size: 84px; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; max-width: 1300px; }
+  h3 { font-size: 34px; font-weight: 700; }
+  p.lead { font-size: 36px; line-height: 1.4; color: var(--suave); max-width: 1100px; margin-top: 28px; }
+  .dark p.lead { color: #b9c1d9; }
+  .hl { color: var(--acento); }
+  .dark .hl { color: #b28cff; }
+
+  /* Piezas comunes */
+  .card { background: var(--tarjeta); border-radius: 24px; box-shadow: 0 30px 60px -30px rgb(20 30 56 / .35), 0 1px 3px rgb(20 30 56 / .08); color: var(--tinta); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .ok { background: var(--ok-f); color: var(--ok); } .warn { background: var(--aviso-f); color: var(--aviso); }
+  .err { background: var(--error-f); color: var(--error); } .info { background: var(--info-f); color: var(--info); }
+  .vi { background: var(--acento-suave); color: var(--acento); }
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 80px; align-items: center; }
+  .mono { font-family: 'Cascadia Code', Consolas, monospace; }
+
+  /* Logo */
+  .logo { display: flex; align-items: center; gap: 36px; }
+  .logo-mark { width: 170px; height: 170px; border-radius: 44px; background: linear-gradient(140deg, #9a63ff, var(--acento) 55%, #4b17b8);
+    display: grid; place-items: center; box-shadow: 0 30px 80px -20px rgb(124 54 248 / .7); }
+  .logo-mark svg { width: 96px; height: 96px; }
+
+  /* Escena 2: problemas */
+  .pains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 70px; }
+  .pain { padding: 40px 34px; }
+  .pain .ico { font-size: 56px; margin-bottom: 22px; }
+  .pain h3 { font-size: 30px; margin-bottom: 12px; }
+  .pain p { font-size: 22px; color: var(--suave); line-height: 1.45; }
+
+  /* Escena 3: puente autónomo–gestor */
+  .bridge { display: flex; align-items: center; justify-content: center; margin-top: 80px; }
+  .actor { width: 360px; text-align: center; }
+  .avatar { width: 180px; height: 180px; border-radius: 50%; margin: 0 auto 26px; display: grid; place-items: center; font-size: 84px; background: var(--tinta-2); }
+  .actor h3 { font-size: 38px; } .actor p { font-size: 24px; color: #b9c1d9; margin-top: 8px; }
+  .hub { width: 260px; height: 260px; border-radius: 64px; background: linear-gradient(140deg, #9a63ff, var(--acento) 55%, #4b17b8);
+    display: grid; place-items: center; font-size: 46px; font-weight: 800; color: #fff; box-shadow: 0 0 120px rgb(124 54 248 / .6); }
+  .wire { width: 230px; height: 6px; background: linear-gradient(90deg, transparent, #b28cff, transparent); position: relative; overflow: hidden; }
+  .scene.active .wire::after { content: ''; position: absolute; top: 0; width: 40px; height: 6px; border-radius: 6px; background: #fff;
+    box-shadow: 0 0 20px #fff; animation: flow 1.6s linear infinite; }
+  .scene.active .wire.rev::after { animation-direction: reverse; }
+  @keyframes flow { from { left: -40px; } to { left: 230px; } }
+
+  /* Escena 4: captura (móvil + extracción) */
+  .phone { width: 420px; height: 820px; border-radius: 60px; background: #0b0f1c; padding: 18px; box-shadow: 0 50px 100px -40px rgb(0 0 0 / .6); margin: 0 auto; }
+  .phone-in { width: 100%; height: 100%; border-radius: 44px; background: #efe7dd; overflow: hidden; display: flex; flex-direction: column; }
+  .wa-top { background: #075e54; color: #fff; padding: 46px 26px 22px; display: flex; gap: 16px; align-items: center; font-size: 24px; font-weight: 600; }
+  .wa-top .dot { width: 50px; height: 50px; border-radius: 50%; background: var(--acento); display: grid; place-items: center; font-size: 22px; }
+  .wa-top small { display: block; font-size: 17px; opacity: .8; font-weight: 400; }
+  .chat { padding: 26px 20px; display: flex; flex-direction: column; gap: 18px; }
+  .bubble { max-width: 86%; padding: 14px 18px; border-radius: 16px; font-size: 21px; line-height: 1.35; background: #fff; box-shadow: 0 1px 1px rgb(0 0 0 / .1); }
+  .bubble.me { align-self: flex-end; background: #d9fdd3; }
+  .ticket-img { width: 260px; height: 300px; border-radius: 10px; background: #fff; padding: 18px; font-size: 14px; line-height: 1.5; color: #555; position: relative; overflow: hidden; font-family: Consolas, monospace; }
+  .ticket-img b { display: block; font-size: 17px; color: #222; margin-bottom: 6px; }
+  .scan { position: absolute; left: 0; right: 0; height: 60px; background: linear-gradient(transparent, rgb(124 54 248 / .45)); border-bottom: 3px solid var(--acento); top: -60px; }
+  .scene.active .scan { animation: scan 1.6s ease-in-out var(--d,0s) 2 both; }
+  @keyframes scan { from { top: -60px; } to { top: 300px; } }
+  .extract { padding: 40px 46px; }
+  .extract h3 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .field { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--borde); font-size: 27px; }
+  .field span { color: var(--suave); } .field b { font-weight: 700; }
+
+  /* Escena 5: bandeja del gestor */
+  .tray { padding: 30px 40px; }
+  .row { display: grid; grid-template-columns: 70px 1.6fr 1fr 1fr 290px; align-items: center; gap: 20px; padding: 18px 10px; border-bottom: 1px solid var(--borde); font-size: 25px; }
+  .row.head { color: var(--suave); font-size: 19px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; }
+  .doc-ico { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: var(--fondo); }
+  .row.flag { background: #fff8ec; border-radius: 16px; box-shadow: inset 0 0 0 2px #f3c983; }
+  .note { margin-top: 22px; padding: 22px 30px; border-radius: 18px; background: var(--acento-suave); font-size: 24px; display: flex; gap: 18px; align-items: center; }
+
+  /* Escena 6: VeriFactu */
+  .chain { display: flex; align-items: center; margin-top: 60px; }
+  .block { width: 340px; padding: 30px; flex: none; }
+  .block .n { font-size: 20px; color: var(--suave); font-weight: 600; }
+  .block .amt { font-size: 40px; font-weight: 800; margin: 8px 0 18px; }
+  .block .h { font-size: 17px; padding: 12px 14px; border-radius: 10px; background: var(--fondo); line-height: 1.4; }
+  .block .h.prev { color: var(--suave); margin-bottom: 10px; }
+  .block .h.cur { background: var(--acento-suave); color: var(--acento); font-weight: 700; }
+  .link { width: 70px; height: 6px; background: var(--acento); flex: none; }
+  .qrbox { margin-left: 60px; padding: 28px; text-align: center; flex: none; }
+  .qrbox canvas { width: 220px; height: 220px; image-rendering: pixelated; display: block; }
+  .qrbox p { font-size: 19px; color: var(--suave); margin-top: 14px; }
+
+  /* Escena 7: estimación */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 60px; }
+  .kpi { padding: 44px; }
+  .kpi .lbl { font-size: 24px; color: var(--suave); font-weight: 600; }
+  .kpi .val { font-size: 86px; font-weight: 800; letter-spacing: -.03em; margin: 12px 0 18px; }
+  .bar { height: 16px; border-radius: 8px; background: var(--fondo); overflow: hidden; margin-top: 20px; }
+  .bar i { display: block; height: 100%; border-radius: 8px; }
+  .light-sem { display: flex; gap: 14px; margin-top: 10px; align-items: center; }
+  .light-sem i { width: 34px; height: 34px; border-radius: 50%; background: #e3e6ea; }
+
+  /* Escena 8: calendario */
+  .cal { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; margin-top: 46px; align-items: start; }
+  .month { padding: 34px; }
+  .month-h { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; margin-bottom: 20px; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .days div { height: 70px; border-radius: 14px; background: var(--fondo); font-size: 22px; padding: 8px 12px; color: var(--suave); position: relative; }
+  .days div.dl { background: var(--acento); color: #fff; font-weight: 700; }
+  .days div.dl::after { content: attr(data-m); position: absolute; bottom: 6px; left: 10px; font-size: 14px; opacity: .9; white-space: nowrap; }
+  .days div.blank { background: transparent; }
+  .check { padding: 34px 40px; }
+  .ci { display: flex; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--borde); font-size: 26px; }
+  .box { width: 40px; height: 40px; border-radius: 12px; border: 3px solid var(--borde); display: grid; place-items: center; color: transparent; font-size: 24px; flex: none; }
+  .scene.active .box.done { animation: tick .4s ease var(--d,0s) both; }
+  @keyframes tick { from { background: transparent; border-color: var(--borde); color: transparent; } to { background: var(--ok); border-color: var(--ok); color: #fff; } }
+  .ci small { display: block; font-size: 19px; color: var(--suave); }
+
+  /* Escena 9: roles */
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+  .role { padding: 50px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); border-radius: 28px; }
+  .role h3 { font-size: 44px; display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+  .role li { list-style: none; font-size: 28px; color: #d3d9ea; padding: 12px 0; display: flex; gap: 16px; }
+  .role li::before { content: '✓'; color: #b28cff; font-weight: 800; }
+
+  /* Escena 10: tecnología */
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+  .tech { padding: 36px 38px; display: flex; gap: 24px; align-items: center; }
+  .tech .t-ico { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; font-size: 36px; flex: none; }
+  .tech b { font-size: 28px; display: block; } .tech span { font-size: 21px; color: var(--suave); }
+
+  /* Escena final */
+  .end { align-items: center; text-align: center; }
+  .end .logo { justify-content: center; }
+  .end p.lead { margin-left: auto; margin-right: auto; }
+  .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgb(124 54 248 / .45), transparent 65%); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .scene.active .glow { animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.15); } }
+
+  /* HUD (se oculta con H para grabar) */
+  #hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; transition: opacity .3s; }
+  #progress { height: 5px; background: rgb(255 255 255 / .15); }
+  #progress i { display: block; height: 100%; width: 0; background: var(--acento); }
+  #info { display: flex; justify-content: space-between; padding: 8px 16px; font: 13px system-ui; color: #9aa3b8; background: rgb(0 0 0 / .55); }
+  body.rec #hud { opacity: 0; pointer-events: none; }
+  #cap { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); max-width: 80%; z-index: 9; background: rgb(0 0 0 / .72); color: #fff;
+    font: 22px/1.4 system-ui; padding: 12px 22px; border-radius: 10px; display: none; text-align: center; }
+  body.subs #cap { display: block; }
+  #start { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgb(10 14 28 / .92); color: #fff; font-family: system-ui; text-align: center; cursor: pointer; }
+  #start h2 { font-size: 44px; margin: 0 auto 18px; } #start p { font-size: 18px; color: #aab3c9; line-height: 1.8; }
+  #start kbd { background: #26314f; padding: 2px 8px; border-radius: 6px; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div>
+    <h2>GESTIO · Vídeo de presentación</h2>
+    <p>Haz clic o pulsa <kbd>Enter</kbd> para empezar (duración ≈ <span id="dur"></span>)<br>
+    <kbd>Espacio</kbd> pausa · <kbd>←</kbd> <kbd>→</kbd> escena anterior/siguiente · <kbd>R</kbd> reiniciar<br>
+    <kbd>H</kbd> ocultar barra (para grabar) · <kbd>S</kbd> mostrar guion de locución · <kbd>F</kbd> pantalla completa</p>
+  </div>
+</div>
+
+<div id="stage">
+
+  <!-- 1 · Intro -->
+  <section class="scene dark" data-dur="9" data-cap="GESTIO. La gestión fiscal del autónomo, sin papeles y sin sustos.">
+    <div class="logo">
+      <div class="logo-mark pop" style="--d:.2s">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg>
+      </div>
+      <h1 class="al" style="--d:.6s">GESTIO</h1>
+    </div>
+    <p class="lead a" style="--d:1.4s; font-size:44px; max-width:1300px">La gestión fiscal del autónomo, <span class="hl">sin papeles y sin sustos.</span></p>
+    <div class="a" style="--d:2.4s; margin-top:50px; display:flex; gap:16px">
+      <span class="pill vi">Autónomos</span><span class="pill vi">Gestorías</span><span class="pill vi">VeriFactu</span>
+    </div>
+  </section>
+
+  <!-- 2 · Problema -->
+  <section class="scene light" data-dur="15" data-cap="Cada trimestre se repite la misma historia: tickets perdidos, fotos sueltas por chat, plazos que se echan encima y ninguna idea de cuánto habrá que pagar.">
+    <div class="kicker a">El problema</div>
+    <h2 class="a" style="--d:.3s">Cada trimestre, <span class="hl">la misma historia.</span></h2>
+    <div class="pains">
+      <div class="card pain a" style="--d:1.4s"><div class="ico">🧾</div><h3>Tickets perdidos</h3><p>Papeles en la cartera, en el coche… y gastos que nunca se deducen.</p></div>
+      <div class="card pain a" style="--d:2.4s"><div class="ico">📱</div><h3>Fotos sueltas</h3><p>Documentos enviados a la gestoría por chat, correo o en mano.</p></div>
+      <div class="card pain a" style="--d:3.4s"><div class="ico">⏰</div><h3>Plazos encima</h3><p>Modelos 303 y 130 a última hora, con riesgo de recargos.</p></div>
+      <div class="card pain a" style="--d:4.4s"><div class="ico">❓</div><h3>Sin previsión</h3><p>Nadie sabe cuánto IVA o IRPF tocará pagar hasta el final.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · Solución -->
+  <section class="scene dark" data-dur="13" data-cap="GESTIO conecta al autónomo con su gestor en una sola plataforma: los documentos, las facturas y los plazos viven en el mismo sitio.">
+    <div class="kicker a">La solución</div>
+    <h2 class="a" style="--d:.3s">Un solo lugar para el autónomo <span class="hl">y su gestor.</span></h2>
+    <div class="bridge">
+      <div class="actor al" style="--d:1.2s"><div class="avatar">👩‍🔧</div><h3>Autónomo</h3><p>Sube, factura y consulta</p></div>
+      <div class="wire a" style="--d:2s"></div>
+      <div class="hub pop" style="--d:2.4s">GESTIO</div>
+      <div class="wire rev a" style="--d:2s"></div>
+      <div class="actor ar" style="--d:1.2s"><div class="avatar">👨‍💼</div><h3>Gestor</h3><p>Valida, revisa y asesora</p></div>
+    </div>
+  </section>
+
+  <!-- 4 · Captura de gastos -->
+  <section class="scene light" data-dur="19" data-cap="Capturar un gasto es tan fácil como enviar una foto por WhatsApp o subirla a la app. GESTIO lee el ticket y extrae el emisor, la fecha, la base imponible y el IVA automáticamente.">
+    <div class="split">
+      <div>
+        <div class="kicker a">1 · Captura de gastos</div>
+        <h2 class="a" style="--d:.3s; font-size:68px">Haz una foto. <span class="hl">GESTIO hace el resto.</span></h2>
+        <p class="lead a" style="--d:.8s; font-size:30px">Envía el ticket por WhatsApp o súbelo a tu buzón. El OCR extrae los datos y los deja listos para tu gestor.</p>
+        <div class="card extract ar" style="--d:6s; margin-top:34px; max-width:820px">
+          <h3>Datos extraídos <span class="pill ok pop" style="--d:10.5s">✓ Listo para validar</span></h3>
+          <div class="field a" style="--d:7s"><span>Emisor</span><b>Ferretería Turia S.L.</b></div>
+          <div class="field a" style="--d:7.7s"><span>NIF</span><b class="mono">B00000000</b></div>
+          <div class="field a" style="--d:8.4s"><span>Fecha</span><b>03/12/2026</b></div>
+          <div class="field a" style="--d:9.1s"><span>Base imponible</span><b>82,64 €</b></div>
+          <div class="field a" style="--d:9.8s; border:0"><span>IVA (21 %)</span><b>17,36 €</b></div>
+        </div>
+      </div>
+      <div class="phone pop" style="--d:.6s">
+        <div class="phone-in">
+          <div class="wa-top"><div class="dot">G</div><div>GESTIO<small>Asistente de documentos</small></div></div>
+          <div class="chat">
+            <div class="bubble me a" style="--d:2s">
+              <div class="ticket-img"><b>FERRETERÍA TURIA</b>NIF B00000000<br>03/12/2026 11:42<br><br>Tornillería .... 24,10<br>Taladro SDS ... 58,54<br><br>BASE ......... 82,64<br>IVA 21% ...... 17,36<br><b style="margin-top:8px">TOTAL 100,00 €</b><div class="scan" style="--d:3.2s"></div></div>
+            </div>
+            <div class="bubble a" style="--d:5.4s">✅ Recibido. He leído el ticket de <b>Ferretería Turia</b> por <b>100,00 €</b> y lo he guardado en tu buzón.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Bandeja del gestor -->
+  <section class="scene light" data-dur="16" data-cap="El gestor recibe los documentos de todos sus clientes en una bandeja de validación. GESTIO detecta anomalías, como un ticket duplicado, y permite resolver dudas con mensajes sobre el propio documento.">
+    <div class="kicker a">2 · Validación del gestor</div>
+    <h2 class="a" style="--d:.3s; font-size:72px">Todo revisado, <span class="hl">nada se escapa.</span></h2>
+    <div class="card tray a" style="--d:1s; margin-top:40px">
+      <div class="row head"><span></span><span>Documento</span><span>Cliente</span><span>Importe</span><span>Estado</span></div>
+      <div class="row a" style="--d:1.8s"><div class="doc-ico">🧾</div><b>Ferretería Turia S.L.</b><span>Laura Martí</span><span>100,00 €</span><span><span class="pill ok">Validado</span></span></div>
+      <div class="row a" style="--d:2.4s"><div class="doc-ico">⛽</div><b>Gasolinera Benimaclet</b><span>Pau Ferrer</span><span>62,30 €</span><span><span class="pill info">Pendiente</span></span></div>
+      <div class="row flag a" style="--d:3s"><div class="doc-ico">🍽️</div><b>Restaurante El Puerto</b><span>Laura Martí</span><span>48,90 €</span><span><span class="pill warn pop" style="--d:5s">⚠ Posible duplicado</span></span></div>
+      <div class="row a" style="--d:3.6s; border:0"><div class="doc-ico">💻</div><b>Tienda Informática Sur</b><span>Ana Soler</span><span>649,00 €</span><span><span class="pill info">Pendiente</span></span></div>
+      <div class="note a" style="--d:7s">💬 <span><b>Gestor:</b> «Laura, este ticket ya se subió el día 28. ¿Es el mismo gasto?»</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · Facturación VeriFactu -->
+  <section class="scene light" data-dur="19" data-cap="Las facturas se emiten desde GESTIO cumpliendo VeriFactu: cada registro lleva una huella SHA-256 encadenada con la anterior, de modo que no se puede alterar sin que se note, y un código QR para verificarla.">
+    <div class="kicker a">3 · Facturación VeriFactu</div>
+    <h2 class="a" style="--d:.3s; font-size:72px">Facturas que <span class="hl">no se pueden alterar.</span></h2>
+    <p class="lead a" style="--d:.8s">Cada factura emitida se encadena con la anterior mediante su huella SHA-256 y lleva un QR verificable.</p>
+    <div class="chain">
+      <div class="card block al" style="--d:2s"><div class="n">Factura 2026-0041</div><div class="amt">1.210,00 €</div>
+        <div class="h prev mono">anterior · 9f2c…a71e</div><div class="h cur mono">huella · 3b8d…04c9</div></div>
+      <div class="link grow" style="--d:3.4s"></div>
+      <div class="card block al" style="--d:4s"><div class="n">Factura 2026-0042</div><div class="amt">484,00 €</div>
+        <div class="h prev mono">anterior · 3b8d…04c9</div><div class="h cur mono">huella · e61a…9d2f</div></div>
+      <div class="link grow" style="--d:5.4s"></div>
+      <div class="card block al" style="--d:6s"><div class="n">Factura 2026-0043</div><div class="amt">2.662,00 €</div>
+        <div class="h prev mono">anterior · e61a…9d2f</div><div class="h cur mono">huella · 7c05…b38a</div></div>
+      <div class="card qrbox pop" style="--d:8.5s"><canvas id="qr" width="29" height="29"></canvas><p>Escanea y verifica</p></div>
+    </div>
+  </section>
+
+  <!-- 7 · Estimación -->
+  <section class="scene dark" data-dur="15" data-cap="Con los gastos validados y las facturas emitidas, GESTIO estima cuánto IVA tocará pagar este trimestre. Se acabaron las sorpresas.">
+    <div class="kicker a">4 · Previsión fiscal</div>
+    <h2 class="a" style="--d:.3s; font-size:72px">Sabe cuánto pagarás <span class="hl">antes de que llegue.</span></h2>
+    <div class="kpis">
+      <div class="card kpi a" style="--d:1.2s">
+        <div class="lbl">IVA repercutido · 4T</div><div class="val" data-count="3920" data-d="1.6">0 €</div>
+        <div class="bar"><i class="grow" style="--d:1.8s; width:78%; background:var(--acento)"></i></div>
+      </div>
+      <div class="card kpi a" style="--d:1.8s">
+        <div class="lbl">IVA soportado · 4T</div><div class="val" data-count="1145" data-d="2.2">0 €</div>
+        <div class="bar"><i class="grow" style="--d:2.4s; width:24%; background:var(--info)"></i></div>
+      </div>
+      <div class="card kpi a" style="--d:2.4s; box-shadow:0 0 0 4px var(--acento)">
+        <div class="lbl">A ingresar (modelo 303)</div><div class="val" data-count="2775" data-d="3.4" style="color:var(--acento)">0 €</div>
+        <div class="light-sem"><i></i><i class="pop" style="--d:5s; background:#f2a93b"></i><i></i><span class="pill warn pop" style="--d:5.4s; margin-left:10px">Reserva este importe</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Calendario -->
+  <section class="scene light" data-dur="14" data-cap="El calendario fiscal muestra cada obligación con su plazo, y un checklist trimestral indica qué falta por entregar, vinculado a los documentos que lo justifican.">
+    <div class="kicker a">5 · Calendario fiscal</div>
+    <h2 class="a" style="--d:.3s; font-size:72px">Ningún plazo <span class="hl">te pilla por sorpresa.</span></h2>
+    <div class="cal">
+      <div class="card month al" style="--d:1s">
+        <div class="month-h"><span>Enero 2027</span><span class="pill vi">3 plazos</span></div>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="card check ar" style="--d:1.6s">
+        <h3 style="margin-bottom:6px">Checklist 4T 2026</h3>
+        <div class="ci"><div class="box done" style="--d:3.2s">✓</div><div>Facturas emitidas registradas<small>43 facturas · VeriFactu</small></div></div>
+        <div class="ci"><div class="box done" style="--d:4.2s">✓</div><div>Gastos validados por el gestor<small>27 de 27 documentos</small></div></div>
+        <div class="ci"><div class="box done" style="--d:5.2s">✓</div><div>Modelo 303 · IVA trimestral<small>Vence el 30 de enero</small></div></div>
+        <div class="ci" style="border:0"><div class="box"></div><div>Modelo 130 · Pago fraccionado IRPF<small>Pendiente de revisión</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Roles -->
+  <section class="scene dark" data-dur="12" data-cap="El autónomo ve su negocio de un vistazo. El gestor lleva toda su cartera de clientes desde un único panel.">
+    <div class="kicker a">Dos perfiles, una plataforma</div>
+    <h2 class="a" style="--d:.3s; font-size:72px">Hecho para <span class="hl">los dos lados.</span></h2>
+    <div class="roles">
+      <div class="role al" style="--d:1s"><h3>👩‍🔧 Autónomo</h3><ul>
+        <li class="a" style="--d:1.8s">Buzón de documentos y envío por WhatsApp</li>
+        <li class="a" style="--d:2.4s">Facturación con VeriFactu</li>
+        <li class="a" style="--d:3s">Previsión de IVA</li>
+        <li class="a" style="--d:3.6s">Calendario y perfil fiscal</li></ul></div>
+      <div class="role ar" style="--d:1.4s"><h3>👨‍💼 Gestor</h3><ul>
+        <li class="a" style="--d:2.1s">Cartera de clientes y solicitudes</li>
+        <li class="a" style="--d:2.7s">Bandeja de validación con alertas</li>
+        <li class="a" style="--d:3.3s">Mensajería sobre cada documento</li>
+        <li class="a" style="--d:3.9s">Facturas y estimación por cliente</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 10 · Tecnología -->
+  <section class="scene light" data-dur="12" data-cap="Por dentro, GESTIO está construido con React 19 y ASP.NET Core 10 sobre PostgreSQL. El OCR funciona en local, y la huella y el QR de VeriFactu se calculan siempre en el servidor.">
+    <div class="kicker a">Tecnología</div>
+    <h2 class="a" style="--d:.3s; font-size:72px">Sólido <span class="hl">por dentro.</span></h2>
+    <div class="stack">
+      <div class="card tech pop" style="--d:1.2s"><div class="t-ico info">⚛️</div><div><b>React 19 + Vite</b><span>Frontend con Tailwind 4</span></div></div>
+      <div class="card tech pop" style="--d:1.6s"><div class="t-ico vi">⚙️</div><div><b>ASP.NET Core 10</b><span>API REST con EF Core 10</span></div></div>
+      <div class="card tech pop" style="--d:2s"><div class="t-ico info">🐘</div><div><b>PostgreSQL 17</b><span>Base de datos en Docker</span></div></div>
+      <div class="card tech pop" style="--d:2.4s"><div class="t-ico ok">🔍</div><div><b>OCR local</b><span>Extracción de campos del ticket</span></div></div>
+      <div class="card tech pop" style="--d:2.8s"><div class="t-ico ok">💬</div><div><b>WhatsApp Cloud API</b><span>Recepción de documentos</span></div></div>
+      <div class="card tech pop" style="--d:3.2s"><div class="t-ico vi">🔐</div><div><b>VeriFactu</b><span>SHA-256 encadenado y QR en el backend</span></div></div>
+    </div>
+  </section>
+
+  <!-- 11 · Cierre -->
+  <section class="scene dark end" data-dur="12" data-cap="GESTIO. Tus impuestos, al día.">
+    <div class="glow"></div>
+    <div class="logo" style="position:relative">
+      <div class="logo-mark pop" style="--d:.3s">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg>
+      </div>
+      <h1 class="al" style="--d:.7s">GESTIO</h1>
+    </div>
+    <p class="lead a" style="--d:1.5s; font-size:52px; color:#fff; position:relative">Tus impuestos, <span class="hl">al día.</span></p>
+    <p class="lead a" style="--d:2.6s; font-size:26px; position:relative">Proyecto PIN · Universitat Politècnica de València · 2026</p>
+  </section>
+
+</div>
+
+<div id="cap"></div>
+<div id="hud"><div id="progress"><i></i></div><div id="info"><span id="scn"></span><span id="clock"></span></div></div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const scenes = [...document.querySelectorAll('.scene')];
+  const durs = scenes.map(s => +s.dataset.dur);
+  const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+  const total = durs.reduce((a, b) => a + b, 0);
+  const COUNTER_SECONDS = 1.6;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  document.getElementById('dur').textContent = fmt(total);
+
+  // Escalado del escenario 1920×1080 a la ventana
+  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+  addEventListener('resize', fit); fit();
+
+  // QR decorativo (patrón de muestra, no codifica datos)
+  (function drawQr() {
+    const c = document.getElementById('qr').getContext('2d'), n = 29; let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    c.fillStyle = '#fff'; c.fillRect(0, 0, n, n); c.fillStyle = '#141e38';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (rnd() > .52) c.fillRect(x, y, 1, 1);
+    for (const [x, y] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+      c.fillStyle = '#fff'; c.fillRect(Math.max(0, x - 1), Math.max(0, y - 1), 9, 9);
+      c.fillStyle = '#141e38'; c.fillRect(x, y, 7, 7); c.fillStyle = '#fff'; c.fillRect(x + 1, y + 1, 5, 5);
+      c.fillStyle = '#141e38'; c.fillRect(x + 2, y + 2, 3, 3);
+    }
+  })();
+
+  // Calendario de enero de 2027 (empieza en viernes)
+  (function buildDays() {
+    const marks = { 20: '111', 30: '303 · 130', 31: '390' };
+    let html = '<div class="blank"></div>'.repeat(4);
+    for (let d = 1; d <= 31; d++) html += marks[d] ? `<div class="dl" data-m="${marks[d]}">${d}</div>` : `<div>${d}</div>`;
+    document.getElementById('days').innerHTML = html;
+  })();
+
+  // Reloj: avanza solo en reproducción; la escena activa se deriva del tiempo transcurrido
+  let t = 0, playing = false, last = 0, current = -1;
+
+  function show(i) {
+    scenes.forEach((s, j) => { if (j !== i) s.classList.remove('active'); });
+    const s = scenes[i];
+    s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); // reinicia animaciones
+    current = i;
+    document.getElementById('cap').textContent = s.dataset.cap;
+    document.getElementById('scn').textContent = `Escena ${i + 1}/${scenes.length}`;
+  }
+
+  function updateCounters() {
+    const local = t - starts[current];
+    scenes[current].querySelectorAll('[data-count]').forEach(e => {
+      const p = Math.max(0, Math.min(1, (local - +e.dataset.d) / COUNTER_SECONDS));
+      const eased = 1 - Math.pow(1 - p, 3);
+      e.textContent = Math.round(+e.dataset.count * eased).toLocaleString('es-ES') + ' €';
+    });
+  }
+
+  function tick(now) {
+    if (playing) t += (now - last) / 1000;
+    last = now;
+    if (t >= total) { t = total; setPlaying(false); }
+    let i = 0; while (i + 1 < starts.length && t >= starts[i + 1]) i++;
+    if (i !== current) show(i);
+    updateCounters();
+    document.querySelector('#progress i').style.width = (t / total * 100) + '%';
+    document.getElementById('clock').textContent = `${fmt(t)} / ${fmt(total)}${playing ? '' : ' · pausa'}`;
+    requestAnimationFrame(tick);
+  }
+
+  function setPlaying(p) { playing = p; document.body.classList.toggle('paused', !p); }
+  function jump(i) { i = Math.max(0, Math.min(scenes.length - 1, i)); t = starts[i]; show(i); }
+  function begin() { document.getElementById('start').remove(); jump(0); setPlaying(true); }
+
+  document.getElementById('start').addEventListener('click', begin);
+  addEventListener('keydown', e => {
+    if (document.getElementById('start')) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } return; }
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); if (t >= total) jump(0); setPlaying(!playing); }
+    else if (e.key === 'ArrowRight') jump(current + 1);
+    else if (e.key === 'ArrowLeft') jump(current - 1);
+    else if (k === 'r') { jump(0); setPlaying(true); }
+    else if (k === 'h') document.body.classList.toggle('rec');
+    else if (k === 's') document.body.classList.toggle('subs');
+    else if (k === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+
+  show(0); setPlaying(false);
+  requestAnimationFrame(n => { last = n; tick(n); });
+</script>
+</body>
+</html>
