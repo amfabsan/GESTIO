@@ -296,7 +296,6 @@ export function FacturacionVista({ autonomoId, soloLectura = false, emisorNombre
                       <span className="mb-1 block text-xs text-white/75">Dirección fiscal (obligatoria para emitir)</span>
                       <DireccionAutocomplete
                         multiline
-                        disabled={guardando}
                         className="w-full rounded-control border border-white/20 bg-white/10 px-3 py-2 text-right text-sm text-white placeholder:text-white/50 outline-none focus:border-white/60"
                         value={direccionFiscalEmisor}
                         onChange={setDireccionFiscalEmisor}
@@ -345,7 +344,7 @@ export function FacturacionVista({ autonomoId, soloLectura = false, emisorNombre
                       ))}
                     </ul>
                   )}
-                  <button type="button" className="mt-4 flex h-11 w-full items-center justify-center rounded-pastilla border border-borde bg-white text-sm font-semibold text-tinta transition-colors hover:bg-fondo disabled:cursor-not-allowed disabled:opacity-50" disabled={guardando || guardandoContacto} onClick={() => { setErrorContacto(null); setDialogoContacto(true) }}>Añadir cliente</button>
+                  <button type="button" className="mt-4 flex h-11 w-full items-center justify-center rounded-pastilla border border-borde bg-white text-sm font-semibold text-tinta transition-colors hover:bg-fondo" onClick={() => { setErrorContacto(null); setDialogoContacto(true) }}>Añadir cliente</button>
                 </aside>
               </div>
             )}

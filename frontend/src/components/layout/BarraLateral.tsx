@@ -4,6 +4,7 @@ import {
     Bell,
     Calculator,
     CalendarDays,
+    CircleHelp,
     ClipboardCheck,
     FileText,
     Handshake,
@@ -16,6 +17,7 @@ import {
     X,
 } from 'lucide-react'
 import { useAuth } from '../../context/useAuth'
+import { AyudaDialogo } from './AyudaDialogo'
 import { useConversaciones } from '../../features/documentos/hooks/useConversaciones'
 import { BandejNotificaciones } from '../../features/notificaciones/components/BandejNotificaciones'
 import { obtenerEtiquetaRol, obtenerIniciales, obtenerNombreCompleto } from '../../utils/usuarios'
@@ -24,7 +26,7 @@ type Icono = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
 // «tambien»: otras rutas en las que el enlace cuenta como activo (p. ej. una pestaña de la misma pantalla).
 type Enlace = { ruta: string; texto: string; icono: Icono; tambien?: string[] }
 
-// Solo rutas que existen. Lo que el Figma trae sin backend (Ayuda, Cerrar sesión…) no se muestra.
+// Enlaces de navegación; las acciones sin ruta (como Ayuda) se añaden aparte en el menú común.
 const ENLACES_AUTONOMO: Enlace[] = [
     { ruta: '/autonomo/inicio', texto: 'Inicio', icono: House },
     { ruta: '/autonomo/buzon', texto: 'Buzón', icono: Inbox },
@@ -56,8 +58,10 @@ export function BarraLateral() {
     const { perfilActivo, esGestor } = useAuth()
     const { pathname } = useLocation()
     const [abierta, setAbierta] = useState(false)
+    const [ayudaAbierta, setAyudaAbierta] = useState(false)
     const refNav = useRef<HTMLElement>(null)
     const refBoton = useRef<HTMLButtonElement>(null)
+    const refBotonAyuda = useRef<HTMLButtonElement>(null)
 
     const conversaciones = useConversaciones(perfilActivo?.id)
     const sinLeer = conversaciones?.datos.reduce((total, item) => total + item.sinLeer, 0) ?? 0
@@ -68,13 +72,24 @@ export function BarraLateral() {
         if (!abierta) return
         refNav.current?.querySelector<HTMLElement>('a')?.focus()
         const cerrarConEscape = (evento: KeyboardEvent) => {
-            if (evento.key !== 'Escape') return
+            if (evento.key !== 'Escape' || ayudaAbierta) return
             setAbierta(false)
             refBoton.current?.focus()
         }
         window.addEventListener('keydown', cerrarConEscape)
         return () => window.removeEventListener('keydown', cerrarConEscape)
-    }, [abierta])
+    }, [abierta, ayudaAbierta])
+
+    const cerrarAyuda = () => {
+        setAyudaAbierta(false)
+        window.requestAnimationFrame(() => refBotonAyuda.current?.focus())
+    }
+
+    const navegarDesdeAyuda = () => {
+        setAyudaAbierta(false)
+        if (abierta) setAbierta(false)
+        window.requestAnimationFrame(() => (abierta ? refBoton.current : refBotonAyuda.current)?.focus())
+    }
 
     if (!perfilActivo) return null
 
@@ -143,6 +158,18 @@ export function BarraLateral() {
                     )}
                 </NavLink>
 
+                <button
+                    ref={refBotonAyuda}
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="dialogo-ayuda"
+                    onClick={() => setAyudaAbierta(true)}
+                    className={`${claseEnlace({ isActive: false })} mt-3 w-full text-left`}
+                >
+                    <CircleHelp className="size-4 shrink-0" aria-hidden />
+                    Ayuda
+                </button>
+
                 <Separador />
 
                 {/* Tarjeta de cuenta del Figma. Lleva a la elección de perfil (Sprint 1 sin login), como el navbar anterior. */}
@@ -162,6 +189,7 @@ export function BarraLateral() {
                     </span>
                 </Link>
             </nav>
+            {ayudaAbierta && <AyudaDialogo onCerrar={cerrarAyuda} onNavegar={navegarDesdeAyuda} />}
         </>
     )
 }

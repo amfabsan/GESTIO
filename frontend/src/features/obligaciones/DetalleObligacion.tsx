@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, ChevronLeft, ExternalLink, FileText, RotateCcw, Sparkles, X } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ExternalLink, FileText, MessageCircle, RotateCcw, Sparkles, X } from 'lucide-react'
 import { obtenerDetalleError } from '../../services/apiClient'
 import { formatearFecha, formatearFechaHora } from '../../utils/formato'
 import { obtenerOriginal } from '../documentos/documentosApi'
@@ -17,12 +17,13 @@ const botonPastilla = 'inline-flex items-center justify-center gap-1.5 rounded-p
 
 // Panel derecho del Figma «Calendario_mes_modelo_303». Conserva todas las acciones del checklist (marcar aportado,
 // revisión del gestor, evidencias propuestas, historial); solo cambia la presentación.
-export function DetalleObligacion({ autonomoId, obligacionId, esGestor, onActualizado, onVolver }: {
+export function DetalleObligacion({ autonomoId, obligacionId, esGestor, onActualizado, onVolver, onAbrirChat }: {
   autonomoId: string
   obligacionId: string
   esGestor: boolean
   onActualizado: (obligacion: ObligacionFiscal) => void
   onVolver?: () => void
+  onAbrirChat?: (origen: HTMLElement) => void
 }) {
   const [detalle, setDetalle] = useState<ChecklistObligacion | null>(null)
   const [error, setError] = useState('')
@@ -107,12 +108,13 @@ export function DetalleObligacion({ autonomoId, obligacionId, esGestor, onActual
 
   return (
     <section className="rounded-[24px] border border-borde bg-tarjeta p-6 shadow-tarjeta" aria-label="Detalle de obligación">
-      <div className="flex items-center gap-3 border-b border-borde pb-4">
+      <div className="flex flex-wrap items-center gap-3 border-b border-borde pb-4">
         {onVolver && (
           <button type="button" onClick={onVolver} aria-label="Volver al resumen del checklist" className="grid size-9 shrink-0 place-items-center rounded-control bg-fondo text-tinta hover:bg-borde"><ChevronLeft className="size-5" /></button>
         )}
-        <h2 className="text-lg font-bold text-tinta">{o ? `Modelo ${o.modelo}` : 'Obligación'}</h2>
-        {o && <span className="ml-auto text-xs text-texto-suave">{o.periodo} · {o.ejercicio}</span>}
+        <h2 className="min-w-0 flex-1 text-lg font-bold text-tinta">{o ? `Modelo ${o.modelo}` : 'Obligación'}</h2>
+        {o && <span className={`${onAbrirChat ? 'mr-auto' : 'ml-auto'} text-xs text-texto-suave`}>{o.periodo} · {o.ejercicio}</span>}
+        {onAbrirChat && <button type="button" onClick={evento => onAbrirChat(evento.currentTarget)} className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pastilla border border-borde bg-fondo px-3 text-xs font-semibold text-tinta hover:bg-borde"><MessageCircle className="size-4" aria-hidden="true" />Chat con mi asesor</button>}
       </div>
       {error && <p role="alert" className="mt-4 rounded-control bg-error-fondo p-3 text-sm text-error">{error}</p>}
       {mensaje && <p role="status" className="mt-4 rounded-control bg-ok-fondo p-3 text-sm text-ok">{mensaje}</p>}
