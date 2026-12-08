@@ -59,6 +59,10 @@ public sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
         builder.Property(usuario => usuario.NombreAsesoria)
             .HasMaxLength(200);
 
+        builder.Property(usuario => usuario.DiasAntelacionNotificaciones)
+            .HasDefaultValue(7)
+            .IsRequired();
+
         builder.HasIndex(usuario => usuario.Email)
             .IsUnique();
 

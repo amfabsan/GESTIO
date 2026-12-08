@@ -50,6 +50,11 @@ builder.Services.AddScoped<ChecklistObligacionesService>();
 builder.Services.AddScoped<VinculacionEvidenciasChecklistService>();
 builder.Services.AddScoped<EstimacionIvaService>();
 builder.Services.AddScoped<InclusionGastoService>();
+// PB-28: Sistema de Notificaciones
+builder.Services.AddScoped<NotificacionesService>();
+builder.Services.AddScoped<EventosNotificacionesService>();
+builder.Services.AddScoped<ValidadorAccesoNotificacionesService>();
+builder.Services.AddHostedService<RecordatoriosObligacionesBackgroundService>();
 // UT27: canal de WhatsApp.
 builder.Services.AddOptions<WhatsappOptions>()
     .Bind(builder.Configuration.GetSection(WhatsappOptions.Seccion))

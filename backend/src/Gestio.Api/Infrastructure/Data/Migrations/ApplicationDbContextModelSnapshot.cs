@@ -852,6 +852,56 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                     b.ToTable("mensajes_whatsapp", (string)null);
                 });
 
+            modelBuilder.Entity("Gestio.Api.Domain.Entities.Notificacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("EntidadId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("EntidadSecundariaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ClaveDeduplicacion")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTimeOffset>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("FechaLectura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Leida")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Mensaje")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FechaCreacion");
+
+                    b.HasIndex("ClaveDeduplicacion")
+                        .IsUnique()
+                        .HasFilter("\"ClaveDeduplicacion\" IS NOT NULL");
+
+                    b.HasIndex("Leida");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Notificaciones");
+                });
+
             modelBuilder.Entity("Gestio.Api.Domain.Entities.NumeroWhatsapp", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1086,6 +1136,11 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
 
                     b.Property<string>("CodigoAsesoria")
                         .HasColumnType("varchar(10)");
+
+                    b.Property<int>("DiasAntelacionNotificaciones")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(7);
 
                     b.Property<string>("DireccionFiscal")
                         .HasMaxLength(500)
@@ -1532,6 +1587,17 @@ namespace Gestio.Api.Infrastructure.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Documento");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Gestio.Api.Domain.Entities.Notificacion", b =>
+                {
+                    b.HasOne("Gestio.Api.Domain.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Usuario");
                 });

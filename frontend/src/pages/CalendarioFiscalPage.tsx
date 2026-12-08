@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { CalendarDays, Calculator, FileCheck2, Info, ListChecks, MessageCircle, Search } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
@@ -31,7 +31,11 @@ export function CalendarioFiscalPage() {
     const navState = location.state as NavegacionCalendarioState
     const { perfilActivo, esGestor } = useAuth()
     const id = esGestor ? autonomoId : perfilActivo?.id
-    const [ejercicio, setEjercicio] = useState(navState?.ejercicio ?? 2026)
+    const [ejercicioManual, setEjercicioManual] = useState<number | null>(null)
+    const [obligacionProcesada, setObligacionProcesada] = useState(navState?.obligacionId)
+    const ejercicio = obligacionProcesada === navState?.obligacionId
+        ? ejercicioManual ?? navState?.ejercicio ?? 2026
+        : navState?.ejercicio ?? 2026
 
     return (
         <Contenido
@@ -39,7 +43,10 @@ export function CalendarioFiscalPage() {
             id={id}
             ejercicio={ejercicio}
             seleccionInicial={navState?.obligacionId}
-            seleccionarEjercicio={setEjercicio}
+            seleccionarEjercicio={(valor) => {
+                setObligacionProcesada(navState?.obligacionId)
+                setEjercicioManual(valor)
+            }}
             esGestor={esGestor}
         />
     )
@@ -71,7 +78,17 @@ function Contenido({
     const [periodoElegido, setPeriodoElegido] = useState<string | null>(null)
     const [mesElegido, setMesElegido] = useState<{ anio: number; mes: number } | null>(null)
     const [chatAbierto, setChatAbierto] = useState(false)
+    const origenChat = useRef<HTMLElement | null>(null)
     const [version, setVersion] = useState(0)
+
+    const abrirChat = (origen: HTMLElement) => {
+        origenChat.current = origen
+        setChatAbierto(true)
+    }
+    const cerrarChat = useCallback(() => {
+        setChatAbierto(false)
+        window.requestAnimationFrame(() => origenChat.current?.focus())
+    }, [])
 
     useEffect(() => {
         if (!id) return
@@ -195,7 +212,7 @@ function Contenido({
                                 {datos?.perfil && <> · <Link to={rutaPerfil} className="underline underline-offset-2 hover:text-tinta">IVA {datos.perfil.regimenIva} · IRPF {datos.perfil.regimenIrpf}</Link></>}
                             </p>
                         </div>
-                        <button type="button" onClick={() => setChatAbierto(true)} className="inline-flex h-11 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-pastilla bg-tinta px-5 text-sm font-semibold text-white hover:bg-tinta-hover sm:self-auto">
+                        <button type="button" onClick={evento => abrirChat(evento.currentTarget)} className="inline-flex h-11 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-pastilla bg-tinta px-5 text-sm font-semibold text-white hover:bg-tinta-hover sm:self-auto">
                             <MessageCircle className="size-4" aria-hidden="true" /> Chat con mi asesor
                         </button>
                     </header>
@@ -338,6 +355,7 @@ function Contenido({
                                 esGestor={esGestor}
                                 onActualizado={actualizarObligacion}
                                 onVolver={esGestor ? undefined : () => setSeleccion({ inicial: seleccionInicial, id: '' })}
+                                onAbrirChat={esGestor ? undefined : abrirChat}
                             />
                         ) : esGestor ? (
                             <section className={`${tarjeta} p-6`}>
@@ -350,7 +368,13 @@ function Contenido({
                 )}
             </div>
             {chatAbierto && !esGestor && (
-                <PanelChatAsesor contexto={`Calendario · ${textoPeriodo}`} onCerrar={() => setChatAbierto(false)} />
+                <PanelChatAsesor
+                    obligacion={seleccionada}
+                    contexto={seleccionada
+                        ? `Ejercicio ${seleccionada.ejercicio} · ${nombreTrimestre(seleccionada.periodo)} · Modelo ${seleccionada.modelo}`
+                        : `Calendario · ${textoPeriodo}`}
+                    onCerrar={cerrarChat}
+                />
             )}
         </div>
     )
