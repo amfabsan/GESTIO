@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GESTIO · Muestra frontend-slides (Blue Professional)</title>
+
+<!-- Fuentes del template Blue Professional: Space Grotesk (display, cifras, chrome) + Inter (cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Tokens del template "blue-professional" (bold-template-pack).
+   Valores traducidos a la escena fija de 1920×1080 (×1,43 sobre el máximo de los clamp del design.md).
+   =========================================== */
+:root {
+  --bg: #fdfae7;                          /* crema cálida: fondo universal */
+  --primary: #1e2bfa;                     /* cobalto: único acento */
+  --text: #111111;
+  --text-muted: #6b6b6b;
+  --text-light: #9a9a9a;
+  --accent-light: rgba(30, 43, 250, 0.08);
+  --border: rgba(30, 43, 250, 0.2);
+  --card-bg: rgba(30, 43, 250, 0.04);
+  --positive: #059669;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --stage-bg: #fdfae7;                    /* usado por viewport-base.css */
+  --slide-bg: #fdfae7;
+
+  --pad-x: 80px;
+  --pad-top: 72px;
+  --pad-bottom: 120px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   (contenido íntegro de viewport-base.css de la skill)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   TRANSICIÓN ENTRE DIAPOSITIVAS
+   El template pide fundido + desplazamiento lateral de 40px en 500ms.
+   =========================================== */
+.slide { transform: translateX(40px); transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s; }
+.slide.active { transform: none; transition: opacity .5s ease, transform .5s ease, visibility 0s; }
+
+/* ===========================================
+   ANIMACIONES DE ENTRADA (.reveal)
+   Se disparan con .visible en la diapositiva activa; --d fija el retardo.
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); transition-delay: var(--d, 0s); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+
+/* ===========================================
+   TIPOGRAFÍA (firma del template)
+   Titulares casi negros con -0.02em; eyebrow cobalto en mayúsculas con 0.08em;
+   cuerpo Inter 400 gris medio; toda cifra en Space Grotesk cobalto.
+   =========================================== */
+body { font-family: var(--font-body); color: var(--text); }
+h1, h2, h3 { font-family: var(--font-display); color: var(--text); letter-spacing: -0.02em; line-height: 1.1; }
+h1 { font-size: 104px; font-weight: 700; }
+h2 { font-size: 60px; font-weight: 600; }
+h3 { font-size: 30px; font-weight: 500; line-height: 1.3; }
+.eyebrow { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+p { font-size: 24px; line-height: 1.6; color: var(--text-muted); }
+
+/* ===========================================
+   COMPONENTES
+   =========================================== */
+.slide-inner { position: absolute; inset: var(--pad-top) var(--pad-x) var(--pad-bottom); display: flex; flex-direction: column; }
+.slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.tag-pill { font-family: var(--font-display); font-weight: 500; font-size: 18px; color: var(--primary); background: var(--accent-light); padding: 8px 20px; border-radius: 100px; }
+.accent-line { width: 86px; height: 6px; border-radius: 3px; background: var(--primary); }
+.card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 36px 38px; }
+.cta { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--bg); background: var(--primary); padding: 20px 48px; border-radius: 100px; transition: transform .2s ease, box-shadow .2s ease; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30, 43, 250, 0.25); }
+
+/* === DIAPOSITIVA 1 · PORTADA === */
+.cover-deco { position: absolute; top: 0; right: 0; width: 36%; height: 100%; background: var(--accent-light); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%); }
+.cover-dots { position: absolute; right: 150px; bottom: 170px; display: grid; grid-template-columns: repeat(3, 8px); gap: 16px; opacity: .25; }
+.cover-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.cover .slide-inner { justify-content: center; max-width: 1150px; }
+.cover .accent-line { margin-bottom: 36px; }
+.cover h1 { margin: 22px 0 30px; }
+.cover p { font-size: 28px; max-width: 900px; }
+.meta { margin-top: 64px; font-family: var(--font-display); font-size: 18px; letter-spacing: 0.05em; color: var(--text-light); }
+.cover-figure { position: absolute; right: 150px; top: 300px; width: 470px; }
+.cover-figure .metric-value { font-size: 88px; }
+
+/* === DIAPOSITIVA 2 · MÉTRICAS === */
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.metric-value { font-family: var(--font-display); font-weight: 700; font-size: 68px; line-height: 1; color: var(--primary); }
+.metric-label { font-weight: 600; font-size: 24px; color: var(--text); margin: 20px 0 10px; }
+.metric-desc { font-size: 19px; line-height: 1.5; color: var(--text-muted); }
+.bars { margin-top: 48px; display: grid; gap: 20px; }
+.bar-row { display: grid; grid-template-columns: 300px 1fr 110px; align-items: center; gap: 28px; }
+.bar-label { font-weight: 500; font-size: 21px; color: var(--text); }
+.bar-track { height: 36px; border-radius: 6px; background: var(--accent-light); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 6px; background: var(--primary); transition: width .8s var(--ease); transition-delay: var(--d, 0s); }
+.slide.visible .bar-fill { width: var(--w); }
+.bar-pct { font-family: var(--font-display); font-weight: 600; font-size: 21px; color: var(--primary); text-align: right; }
+
+/* === DIAPOSITIVA 3 · CIERRE === */
+.closing { text-align: center; }
+.closing .slide-inner { align-items: center; justify-content: center; }
+.circle { position: absolute; left: 50%; top: 50%; border: 1.5px solid var(--border); border-radius: 50%; transform: translate(-50%, -50%); }
+.circle.c1 { width: 720px; height: 720px; opacity: .4; }
+.circle.c2 { width: 520px; height: 520px; opacity: .35; }
+.closing h1 { margin: 26px 0 26px; }
+.closing p { max-width: 980px; margin: 0 auto 52px; }
+
+/* ===========================================
+   CHROME PERSISTENTE (fuera de la escena)
+   Contador abajo a la izquierda, flechas abajo a la derecha, barra de progreso.
+   =========================================== */
+.counter { position: fixed; left: 3vw; bottom: 2.5vh; z-index: 1000; font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: .05em; color: var(--text-muted); }
+.nav { position: fixed; right: 3vw; bottom: 2.5vh; z-index: 1000; display: flex; gap: 10px; }
+.nav button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--primary); font-size: 18px; cursor: pointer; transition: background .2s, color .2s; }
+.nav button:hover:not(:disabled) { background: var(--primary); color: var(--bg); }
+.nav button:disabled { opacity: .3; cursor: default; }
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--primary); z-index: 1000; transition: width .4s ease; }
+
+/* ===========================================
+   EDICIÓN EN LÍNEA (por defecto en la skill)
+   Esquina superior izquierda o tecla E; Ctrl+S descarga el HTML editado.
+   =========================================== */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--primary); }
+body.editing [contenteditable="true"] { outline: 2px dashed var(--border); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<div class="edit-hotzone" aria-hidden="true"></div>
+<button class="edit-toggle" id="editToggle" title="Modo edición (E)" aria-label="Activar o desactivar la edición de textos">✏️</button>
+
+<div class="deck-viewport">
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ========== DIAPOSITIVA 1 · PORTADA ========== -->
+    <section class="slide cover" aria-label="Portada">
+      <div class="cover-deco" aria-hidden="true"></div>
+      <div class="cover-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="slide-inner">
+        <div class="accent-line reveal" style="--d:.05s"></div>
+        <div class="eyebrow reveal" style="--d:.12s">Proyecto PIN · UPV · 2026</div>
+        <h1 class="reveal" style="--d:.2s">GESTIO</h1>
+        <p class="reveal" style="--d:.3s">Gestión fiscal para autónomos y gestorías: gastos, facturas y plazos en una sola plataforma.</p>
+        <div class="meta reveal" style="--d:.42s">EQUIPO M11.09</div>
+      </div>
+      <div class="card cover-figure reveal" style="--d:.5s">
+        <div class="eyebrow">IVA a ingresar · 1T</div>
+        <div class="metric-value" style="margin-top:22px">2.775 €</div>
+        <div class="metric-desc" style="margin-top:14px">Estimación del trimestre con los gastos ya validados por el gestor.</div>
+      </div>
+    </section>
+
+    <!-- ========== DIAPOSITIVA 2 · MÉTRICAS ========== -->
+    <section class="slide" aria-label="Estimación del trimestre">
+      <div class="slide-inner">
+        <div class="slide-header reveal" style="--d:.05s">
+          <span class="eyebrow">Estimación</span>
+          <span class="tag-pill">Primer trimestre</span>
+        </div>
+        <h2 class="reveal" style="--d:.12s">Cuánto tocará pagar, antes de que llegue el plazo.</h2>
+        <div class="metrics">
+          <div class="card reveal" style="--d:.22s">
+            <div class="metric-value">3.920 €</div>
+            <div class="metric-label">IVA repercutido</div>
+            <div class="metric-desc">Facturas emitidas desde GESTIO con registro VeriFactu.</div>
+          </div>
+          <div class="card reveal" style="--d:.3s">
+            <div class="metric-value">1.145 €</div>
+            <div class="metric-label">IVA soportado</div>
+            <div class="metric-desc">Tickets capturados por WhatsApp y validados en la bandeja.</div>
+          </div>
+          <div class="card reveal" style="--d:.38s">
+            <div class="metric-value">2.775 €</div>
+            <div class="metric-label">Resultado a ingresar</div>
+            <div class="metric-desc">Diferencia entre repercutido y soportado.</div>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="bar-row reveal" style="--d:.48s">
+            <span class="bar-label">Documentos validados</span>
+            <div class="bar-track"><div class="bar-fill" style="--w:86%; --d:.6s"></div></div>
+            <span class="bar-pct">86 %</span>
+          </div>
+          <div class="bar-row reveal" style="--d:.56s">
+            <span class="bar-label">Checklist del trimestre</span>
+            <div class="bar-track"><div class="bar-fill" style="--w:64%; --d:.7s"></div></div>
+            <span class="bar-pct">64 %</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DIAPOSITIVA 3 · CIERRE ========== -->
+    <section class="slide closing" aria-label="Cierre">
+      <div class="circle c1" aria-hidden="true"></div>
+      <div class="circle c2" aria-hidden="true"></div>
+      <div class="slide-inner">
+        <div class="accent-line reveal" style="--d:.05s"></div>
+        <h1 class="reveal" style="--d:.14s">Gracias</h1>
+        <p class="reveal" style="--d:.24s">GESTIO conecta al autónomo con su gestor: menos papeles, plazos a la vista y una estimación fiable cada trimestre.</p>
+        <span class="cta reveal" style="--d:.34s">Equipo M11.09</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Chrome persistente: fuera de la escena escalada -->
+<div class="counter" id="counter" aria-live="polite"></div>
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <button id="prevBtn" aria-label="Diapositiva anterior">←</button>
+  <button id="nextBtn" aria-label="Diapositiva siguiente">→</button>
+</nav>
+<div class="progress" id="progress"></div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Avance solo manual: teclado, botones, rueda y gestos. Sin temporizador.
+   =========================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.current = 0;
+    this.setupStageScale();
+    this.setupKeyboardNav();
+    this.setupTouchNav();
+    this.setupWheelNav();
+    document.getElementById('prevBtn').addEventListener('click', () => this.go(this.current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => this.go(this.current + 1));
+    this.showSlide(0);
+  }
+
+  /* Escala la escena 1920×1080 entera para que quepa en la ventana (con bandas si hace falta) */
+  setupStageScale() {
+    const scale = () => {
+      const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+      this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+    };
+    scale();
+    addEventListener('resize', scale);
+  }
+
+  setupKeyboardNav() {
+    addEventListener('keydown', e => {
+      if (e.target.isContentEditable) return;
+      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.go(this.current + 1); }
+      else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.current - 1); }
+      else if (e.key === 'Home') this.go(0);
+      else if (e.key === 'End') this.go(this.slides.length - 1);
+    });
+  }
+
+  setupTouchNav() {
+    let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) this.go(this.current + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+
+  setupWheelNav() {
+    let locked = false;
+    addEventListener('wheel', e => {
+      if (locked || Math.abs(e.deltaY) < 30) return;
+      locked = true; setTimeout(() => { locked = false; }, 800);
+      this.go(this.current + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  go(i) { if (i >= 0 && i < this.slides.length && i !== this.current) this.showSlide(i); }
+
+  showSlide(i) {
+    this.current = i;
+    this.slides.forEach((s, j) => {
+      s.classList.toggle('active', j === i);
+      s.classList.toggle('visible', j === i);
+    });
+    const n = this.slides.length;
+    document.getElementById('counter').textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    document.getElementById('progress').style.width = `${((i + 1) / n) * 100}%`;
+    document.getElementById('prevBtn').disabled = i === 0;
+    document.getElementById('nextBtn').disabled = i === n - 1;
+  }
+}
+
+/* ===========================================
+   INLINE EDITOR
+   Hace editables titulares y párrafos; guarda en localStorage y descarga con Ctrl+S.
+   =========================================== */
+class InlineEditor {
+  constructor(deck) {
+    this.deck = deck;
+    this.isActive = false;
+    this.key = 'gestio-muestra-fs-v1';
+    this.restore();
+  }
+  targets() { return document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide .eyebrow, .slide .metric-label, .slide .metric-desc, .slide .cta'); }
+  toggleEditMode() {
+    this.isActive = !this.isActive;
+    document.body.classList.toggle('editing', this.isActive);
+    document.getElementById('editToggle').classList.toggle('active', this.isActive);
+    this.targets().forEach(el => { el.contentEditable = this.isActive ? 'true' : 'false'; });
+    if (!this.isActive) this.save();
+  }
+  save() {
+    try { localStorage.setItem(this.key, JSON.stringify(this.deck.slides.map(s => s.innerHTML))); } catch { /* sin almacenamiento local */ }
+  }
+  restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(this.key) || 'null');
+      if (Array.isArray(saved) && saved.length === this.deck.slides.length) this.deck.slides.forEach((s, i) => { s.innerHTML = saved[i]; });
+    } catch { /* datos guardados no válidos: se ignoran */ }
+  }
+  download() {
+    this.targets().forEach(el => el.removeAttribute('contenteditable'));
+    const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'muestra-frontend-slides.html' });
+    a.click();
+    URL.revokeObjectURL(a.href);
+    if (this.isActive) this.targets().forEach(el => { el.contentEditable = 'true'; });
+  }
+}
+
+const deck = new SlidePresentation();
+const editor = new InlineEditor(deck);
+
+/* Botón de edición: hover con 400 ms de gracia (patrón exigido por la skill), clic y tecla E */
+const hotzone = document.querySelector('.edit-hotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+const showToggle = () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); };
+const hideLater = () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); };
+hotzone.addEventListener('mouseenter', showToggle);
+hotzone.addEventListener('mouseleave', hideLater);
+editToggle.addEventListener('mouseenter', showToggle);
+editToggle.addEventListener('mouseleave', hideLater);
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+addEventListener('keydown', e => {
+  if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) editor.toggleEditMode();
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); editor.download(); }
+});
+</script>
+</body>
+</html>

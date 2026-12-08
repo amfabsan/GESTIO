@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>GESTIO · Brand book A4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+:root{--acento:#7c36f8;--acento-suave:#f0e8fe;--tinta:#141e38;--fondo:#eff2f4;--borde:#dfdfdc;--suave:#64748b;
+  --sombra:0 8px 24px -12px rgb(15 23 42 / .06),0 1px 3px 0 rgb(15 23 42 / .06);--degradado:linear-gradient(180deg,#141e38 30%,#30158a 65%,#6225cd 100%)}
+html,body{margin:0;background:#888}
+body{font-family:'Geist',system-ui,sans-serif;color:var(--tinta)}
+.page{width:210mm;height:297mm;padding:18mm 16mm 14mm;background:var(--fondo);margin:0 auto;display:flex;flex-direction:column;gap:7mm;overflow:hidden}
+.mono{font-family:'Geist Mono',monospace}
+.etq{font-size:7.5pt;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.card{background:#fff;border-radius:6mm;box-shadow:var(--sombra);padding:6mm}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.head h1{margin:0;font-size:44pt;font-weight:800;letter-spacing:-.04em;line-height:.9}
+.head .meta{text-align:right;font-size:8.5pt;color:var(--suave);line-height:1.5}
+
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.s{border-radius:6mm;overflow:hidden;background:#fff;box-shadow:var(--sombra)}
+.s .c{height:30mm;display:flex;align-items:flex-end;padding:4mm;color:#fff;font-weight:700;font-size:11pt}
+.s .t{padding:3mm 4mm;font-size:8pt;line-height:1.45}
+.s .t b{display:block;font-size:9pt}
+
+.mid{display:grid;grid-template-columns:1.15fr 1fr;gap:4mm}
+.typ .big{font-size:30pt;font-weight:800;letter-spacing:-.03em;line-height:1;margin:3mm 0 2mm}
+.typ .row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--borde);padding:2.2mm 0;font-size:9pt}
+.typ .row span:last-child{color:var(--suave);font-size:8pt}
+.st .pair{display:flex;justify-content:space-between;align-items:center;border-radius:3mm;padding:2.4mm 3.4mm;font-size:9pt;font-weight:600;margin-top:2.4mm}
+.st .pair .mono{font-size:7pt;font-weight:400}
+.ui{display:flex;flex-wrap:wrap;gap:2.4mm;align-items:center;margin-top:3mm}
+.btn{border-radius:999px;padding:2mm 4.4mm;font-size:8.5pt;font-weight:600}
+.pill{border-radius:999px;padding:1mm 3mm;font-size:8pt;font-weight:600}
+.radii{display:flex;gap:3mm;margin-top:3mm;font-size:7.5pt;color:var(--suave);align-items:flex-end}
+.radii div{background:var(--fondo);border:1px solid var(--borde);display:grid;place-items:center}
+
+.wm{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.wm div{height:30mm;border-radius:6mm;display:grid;place-items:center;font-size:24pt;font-weight:800;letter-spacing:-.03em;box-shadow:var(--sombra)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--suave)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div><div class="etq">Brand book</div><h1>GESTIO</h1></div>
+    <div class="meta">v3 · diciembre 2026<br>Gestión fiscal para autónomos y gestorías</div>
+  </div>
+
+  <div>
+    <div class="etq" style="margin-bottom:3mm">Jerarquía de color</div>
+    <div class="sw">
+      <div class="s"><div class="c" style="background:var(--acento)">Primario</div><div class="t"><b>Acento</b><span class="mono">#7C36F8</span> · hover <span class="mono">#6A25E6</span><br>Navegación activa y destacados.</div></div>
+      <div class="s"><div class="c" style="background:var(--tinta)">Secundario</div><div class="t"><b>Tinta</b><span class="mono">#141E38</span> · hover <span class="mono">#26314F</span><br>Texto, botón primario, barra lateral.</div></div>
+      <div class="s"><div class="c" style="background:var(--degradado)">Terciario</div><div class="t"><b>Degradado</b><span class="mono">#141E38 → #30158A → #6225CD</span><br>Barra lateral y tarjeta destacada.</div></div>
+    </div>
+  </div>
+
+  <div class="mid">
+    <div class="card typ">
+      <div class="etq">Tipografía</div>
+      <div class="big">Geist</div>
+      <div style="font-size:9pt;color:var(--suave);margin-bottom:2mm">Aa Bb Cc 0123456789 € · Geist Variable en toda la app</div>
+      <div class="row"><span style="font-weight:800">Título · 800</span><span>-0,03em</span></div>
+      <div class="row"><span style="font-weight:700">Subtítulo · 700</span><span>Encabezados</span></div>
+      <div class="row"><span>Cuerpo · 400</span><span>Texto general</span></div>
+      <div class="row"><span class="etq" style="color:var(--tinta)">Etiqueta · 500</span><span>Mayúsculas espaciadas</span></div>
+      <div class="row"><span style="font-family:Inter,sans-serif">Factura impresa · Inter</span><span>Documento fiscal</span></div>
+    </div>
+    <div class="card st">
+      <div class="etq">Estados</div>
+      <div class="pair" style="background:#d3ffc9;color:#277023">Correcto<span class="mono">#277023 / #D3FFC9</span></div>
+      <div class="pair" style="background:#ffeed1;color:#b47113">Aviso<span class="mono">#B47113 / #FFEED1</span></div>
+      <div class="pair" style="background:#ffc9c9;color:#b3261e">Error<span class="mono">#B3261E / #FFC9C9</span></div>
+      <div class="pair" style="background:#d8e5fa;color:#1d6ae4">Info<span class="mono">#1D6AE4 / #D8E5FA</span></div>
+      <div class="etq" style="margin-top:4mm">Componentes</div>
+      <div class="ui">
+        <span class="btn" style="background:var(--tinta);color:#fff">Primario</span>
+        <span class="btn" style="background:#fff;border:1px solid var(--borde)">Secundario</span>
+        <span class="pill" style="background:var(--acento-suave);color:var(--acento)">Gestor</span>
+      </div>
+      <div class="radii"><div style="width:10mm;height:8mm;border-radius:1.6mm"></div>10px <div style="width:14mm;height:10mm;border-radius:4mm"></div>24px <div style="width:16mm;height:6mm;border-radius:999px"></div>pastilla</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="etq" style="margin-bottom:3mm">Wordmarks · Lockups</div>
+    <div class="wm">
+      <div style="background:#fff">GESTIO</div>
+      <div style="background:var(--tinta);color:#fff"><span>GEST<span style="color:#b28cff">IO</span></span></div>
+      <div style="background:var(--degradado);color:#fff">GESTIO</div>
+    </div>
+  </div>
+
+  <div class="foot"><span class="mono">design/brand-book-a4.pdf</span><span>Referencia completa: design/design-system.html · Tokens: frontend/src/index.css</span></div>
+</div>
+</body>
+</html>
