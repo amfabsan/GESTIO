@@ -1,35 +1,12 @@
-import { Bell, Check, CheckCheck, Loader } from 'lucide-react'
+import { Bell, Check, Loader } from 'lucide-react'
 import { useRef, useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../context/useAuth'
-import { useNotificaciones } from '../hooks/useNotificaciones'
+import { useNotificaciones, type Notificacion } from '../hooks/useNotificaciones'
+import { formatearFechaRelativa, vistaTipo } from '../tiposNotificacion'
 
 interface BandejNotificacionesProps {
     usuarioId?: string
-}
-
-const mapeoTipos: Record<string, { label: string; color: string }> = {
-    DOCUMENTO_PENDIENTE_VALIDACION: { label: 'Documento pendiente', color: 'bg-orange-100 text-orange-800' },
-    ANOMALIA_DETECTADA: { label: 'Anomalía detectada', color: 'bg-red-100 text-red-800' },
-    MENSAJE_NUEVO: { label: 'Mensaje nuevo', color: 'bg-blue-100 text-blue-800' },
-    RECORDATORIO_OBLIGACION: { label: 'Recordatorio', color: 'bg-purple-100 text-purple-800' },
-    DOCUMENTO_VALIDADO: { label: 'Documento validado', color: 'bg-green-100 text-green-800' },
-    ACLARACION_SOLICITADA: { label: 'Aclaración solicitada', color: 'bg-yellow-100 text-yellow-800' },
-}
-
-function formatearFechaRelativa(fecha: string): string {
-    const ahora = new Date()
-    const fechaNotif = new Date(fecha)
-    const diffMs = ahora.getTime() - fechaNotif.getTime()
-    const diffMins = Math.floor(diffMs / 60000)
-    const diffHoras = Math.floor(diffMins / 60)
-    const diffDias = Math.floor(diffHoras / 24)
-
-    if (diffMins < 1) return 'hace menos de 1 minuto'
-    if (diffMins < 60) return `hace ${diffMins} minuto${diffMins > 1 ? 's' : ''}`
-    if (diffHoras < 24) return `hace ${diffHoras} hora${diffHoras > 1 ? 's' : ''}`
-    if (diffDias < 7) return `hace ${diffDias} día${diffDias > 1 ? 's' : ''}`
-    return fechaNotif.toLocaleDateString('es-ES')
 }
 
 export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
@@ -59,14 +36,13 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
         return () => document.removeEventListener('mousedown', cerrar)
     }, [abierta])
 
-    const irANotificacion = (notificacion: typeof notificaciones[0]) => {
+    const irANotificacion = (notificacion: Notificacion) => {
         const rutaDocumento = esGestor ? '/gestor/bandeja-validacion' : '/autonomo/buzon'
         // Según el tipo, navegar a la entidad correspondiente
         switch (notificacion.tipo) {
             case 'DOCUMENTO_PENDIENTE_VALIDACION':
             case 'ANOMALIA_DETECTADA':
             case 'MENSAJE_NUEVO':
-                // Ir a buzón/documento
                 if (notificacion.entidadId) navigate(`${rutaDocumento}?documento=${notificacion.entidadId}`)
                 break
             case 'RECORDATORIO_OBLIGACION':
@@ -85,13 +61,12 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
         setAbierta(false)
     }
 
-    const abrirNotificacion = async (notificacion: typeof notificaciones[0]) => {
+    const abrirNotificacion = async (notificacion: Notificacion) => {
         if (!notificacion.leida) await marcarComoLeida(notificacion.id)
         irANotificacion(notificacion)
     }
 
-    const marcar = async (e: React.MouseEvent, id: string) => {
-        e.stopPropagation()
+    const marcar = async (id: string) => {
         try {
             await marcarComoLeida(id)
         } catch (err) {
@@ -106,12 +81,13 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
                 ref={refBotonNotificaciones}
                 type="button"
                 aria-label={`${noLeidasCount} notificaciones sin leer`}
+                aria-expanded={abierta}
                 onClick={() => setAbierta(!abierta)}
-                className="relative rounded-control p-2 hover:bg-white/10 transition-colors"
+                className="relative grid size-10 place-items-center rounded-control transition-colors hover:bg-white/10"
             >
                 <Bell className="size-5 text-white" aria-hidden />
                 {noLeidasCount > 0 && (
-                    <span className="absolute top-1 right-1 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+                    <span className="absolute right-1 top-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-pastilla bg-acento px-1 text-[10px] font-bold text-white ring-2 ring-tinta">
                         {noLeidasCount > 9 ? '9+' : noLeidasCount}
                     </span>
                 )}
@@ -121,16 +97,16 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
             {abierta && (
                 <div
                     ref={refPanelNotificaciones}
-                    className="absolute top-12 right-0 w-96 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-xl z-50 flex flex-col max-h-96"
+                    className="fixed inset-x-3 top-16 z-50 flex max-h-[min(28rem,calc(100dvh-5rem))] flex-col sm:left-auto sm:w-96 overflow-hidden rounded-[18px] border border-borde bg-tarjeta text-tinta shadow-tarjeta"
                 >
                     {/* Encabezado */}
-                    <div className="flex items-center justify-between gap-2 border-b p-4">
-                        <h2 className="font-semibold text-gray-900">Notificaciones</h2>
+                    <div className="flex items-center justify-between gap-2 border-b border-borde px-4 py-3">
+                        <h2 className="text-base font-bold">Notificaciones</h2>
                         {noLeidasCount > 0 && (
                             <button
                                 type="button"
                                 onClick={() => void marcarTodasComoLeidas()}
-                                className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                                className="rounded-pastilla px-2.5 py-1 text-xs font-semibold text-acento transition-colors hover:bg-acento-suave"
                             >
                                 Marcar todas como leídas
                             </button>
@@ -138,82 +114,66 @@ export function BandejNotificaciones({ usuarioId }: BandejNotificacionesProps) {
                     </div>
 
                     {/* Lista de notificaciones */}
-                    <div className="overflow-y-auto flex-1">
-                        {cargando && (
-                            <div className="flex items-center justify-center py-8 text-gray-500">
-                                <Loader className="animate-spin size-5" aria-hidden />
-                                <span className="ml-2">Cargando...</span>
+                    <div className="flex-1 overflow-y-auto p-1.5">
+                        {cargando && notificaciones.length === 0 && (
+                            <div className="flex items-center justify-center gap-2 py-8 text-sm text-texto-suave">
+                                <Loader className="size-5 animate-spin text-acento" aria-hidden />
+                                Cargando…
                             </div>
                         )}
 
                         {!cargando && notificaciones.length === 0 && (
-                            <div className="flex flex-col items-center justify-center py-8 text-gray-500">
-                                <Bell className="size-8 mb-2 opacity-50" aria-hidden />
-                                <p>No hay notificaciones</p>
+                            <div className="flex flex-col items-center gap-2 py-8 text-sm text-texto-suave">
+                                <Bell className="size-6 opacity-50" aria-hidden />
+                                No hay notificaciones
                             </div>
                         )}
 
-                        {!cargando &&
-                            notificaciones.map((notificacion) => {
-                                const tipoInfo = mapeoTipos[notificacion.tipo] || {
-                                    label: notificacion.tipo,
-                                    color: 'bg-gray-100 text-gray-800',
-                                }
-
+                        <ul>
+                            {notificaciones.map((notificacion) => {
+                                const { texto, icono: Icono, color } = vistaTipo(notificacion.tipo)
                                 return (
-                                    <div
-                                        key={notificacion.id}
-                                        onClick={() => void abrirNotificacion(notificacion)}
-                                        className={`border-b p-4 cursor-pointer transition-colors ${
-                                            notificacion.leida
-                                                ? 'bg-white hover:bg-gray-50'
-                                                : 'bg-blue-50 hover:bg-blue-100'
-                                        }`}
-                                    >
-                                        <div className="flex gap-3">
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-start gap-2">
-                                                    <span
-                                                        className={`inline-block px-2 py-1 rounded text-xs font-semibold shrink-0 ${tipoInfo.color}`}
-                                                    >
-                                                        {tipoInfo.label}
-                                                    </span>
-                                                    {!notificacion.leida && (
-                                                        <span
-                                                            className="inline-block w-2 h-2 bg-blue-600 rounded-full mt-2 shrink-0"
-                                                            aria-label="No leída"
-                                                        />
-                                                    )}
-                                                </div>
-                                                <p className="mt-2 text-sm text-gray-700 leading-relaxed">
+                                    <li key={notificacion.id} className={`flex items-start gap-1 rounded-[12px] ${notificacion.leida ? '' : 'bg-acento-suave/40'}`}>
+                                        <button
+                                            type="button"
+                                            onClick={() => void abrirNotificacion(notificacion)}
+                                            className="flex min-w-0 flex-1 items-start gap-3 rounded-[12px] p-2.5 text-left transition-colors hover:bg-fondo"
+                                        >
+                                            <span className={`grid size-8 shrink-0 place-items-center rounded-full ${color}`} aria-hidden="true">
+                                                <Icono className="size-4" />
+                                            </span>
+                                            <span className="min-w-0 flex-1">
+                                                <span className={`block text-xs ${notificacion.leida ? 'font-medium text-texto-gris' : 'font-bold text-tinta'}`}>
+                                                    {texto} <span className="font-normal text-texto-tenue">· {formatearFechaRelativa(notificacion.fechaCreacion)}</span>
+                                                </span>
+                                                <span className={`mt-0.5 block text-sm leading-snug ${notificacion.leida ? 'text-texto-suave' : 'text-tinta'}`}>
                                                     {notificacion.mensaje}
-                                                </p>
-                                                <p className="mt-1 text-xs text-gray-500">
-                                                    {formatearFechaRelativa(notificacion.fechaCreacion)}
-                                                </p>
-                                            </div>
-
-                                            {!notificacion.leida && (
-                                                <button
-                                                    type="button"
-                                                    onClick={(e) => void marcar(e, notificacion.id)}
-                                                    className="ml-2 p-1 hover:bg-blue-200 rounded transition-colors shrink-0"
-                                                    aria-label="Marcar como leída"
-                                                >
-                                                    <Check className="size-4 text-blue-600" aria-hidden />
-                                                </button>
-                                            )}
-
-                                            {notificacion.leida && (
-                                                <div className="ml-2 p-1 shrink-0">
-                                                    <CheckCheck className="size-4 text-gray-400" aria-hidden />
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
+                                                </span>
+                                            </span>
+                                        </button>
+                                        {!notificacion.leida && (
+                                            <button
+                                                type="button"
+                                                onClick={() => void marcar(notificacion.id)}
+                                                className="m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-acento transition-colors hover:bg-acento-suave"
+                                                aria-label="Marcar como leída"
+                                            >
+                                                <Check className="size-4" aria-hidden />
+                                            </button>
+                                        )}
+                                    </li>
                                 )
                             })}
+                        </ul>
                     </div>
+
+                    <Link
+                        to="/notificaciones"
+                        onClick={() => setAbierta(false)}
+                        className="border-t border-borde px-4 py-3 text-center text-sm font-semibold text-tinta transition-colors hover:bg-fondo"
+                    >
+                        Ver todas las notificaciones
+                    </Link>
                 </div>
             )}
         </div>

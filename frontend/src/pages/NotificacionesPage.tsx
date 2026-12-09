@@ -1,32 +1,14 @@
-import { Check, CheckCheck, Loader } from 'lucide-react'
+import { Bell, BellRing, CheckCheck, Loader } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { card, btnPrimario, btnSecundario } from '../components/ui/estilos'
 import { useAuth } from '../context/useAuth'
 import { useNotificaciones, type Notificacion } from '../features/notificaciones/hooks/useNotificaciones'
+import { formatearFechaRelativa, vistaTipo } from '../features/notificaciones/tiposNotificacion'
 
-const mapeoTipos: Record<string, { label: string; color: string }> = {
-    DOCUMENTO_PENDIENTE_VALIDACION: { label: 'Documento pendiente de validación', color: 'bg-orange-100 text-orange-800' },
-    ANOMALIA_DETECTADA: { label: 'Anomalía detectada', color: 'bg-red-100 text-red-800' },
-    MENSAJE_NUEVO: { label: 'Mensaje nuevo', color: 'bg-blue-100 text-blue-800' },
-    RECORDATORIO_OBLIGACION: { label: 'Recordatorio de obligación', color: 'bg-purple-100 text-purple-800' },
-    DOCUMENTO_VALIDADO: { label: 'Documento validado', color: 'bg-green-100 text-green-800' },
-    ACLARACION_SOLICITADA: { label: 'Aclaración solicitada', color: 'bg-yellow-100 text-yellow-800' },
-}
+const DIAS_MAXIMOS = 365
 
-function formatearFechaRelativa(fecha: string): string {
-    const ahora = new Date()
-    const fechaNotif = new Date(fecha)
-    const diffMs = ahora.getTime() - fechaNotif.getTime()
-    const diffMins = Math.floor(diffMs / 60000)
-    const diffHoras = Math.floor(diffMins / 60)
-    const diffDias = Math.floor(diffHoras / 24)
-
-    if (diffMins < 1) return 'hace menos de 1 minuto'
-    if (diffMins < 60) return `hace ${diffMins} minuto${diffMins > 1 ? 's' : ''}`
-    if (diffHoras < 24) return `hace ${diffHoras} hora${diffHoras > 1 ? 's' : ''}`
-    if (diffDias < 7) return `hace ${diffDias} día${diffDias > 1 ? 's' : ''}`
-    return fechaNotif.toLocaleDateString('es-ES')
-}
+const pastilla = 'rounded-pastilla border border-borde bg-white px-4 py-2 text-sm font-semibold text-tinta transition-colors hover:bg-fondo aria-pressed:border-tinta aria-pressed:bg-tinta aria-pressed:text-white'
 
 export function NotificacionesPage() {
     const { perfilActivo, esGestor } = useAuth()
@@ -37,6 +19,7 @@ export function NotificacionesPage() {
 
     const notificacionesFiltradas: Notificacion[] =
         filtro === 'no-leidas' ? notificaciones.filter((n) => !n.leida) : notificaciones
+    const diasValidos = diasEditados !== null && Number.isInteger(diasEditados) && diasEditados >= 1 && diasEditados <= DIAS_MAXIMOS
 
     const irANotificacion = async (notificacion: Notificacion) => {
         if (!notificacion.leida) await marcarComoLeida(notificacion.id)
@@ -63,146 +46,122 @@ export function NotificacionesPage() {
     }
 
     return (
-        <main className="min-h-screen bg-fondo p-6 sm:p-10">
-            <div className="max-w-4xl mx-auto">
-                {/* Encabezado */}
-                <div className="mb-8">
-                    <h1 className="text-4xl font-bold text-tinta mb-2">Notificaciones</h1>
-                    <p className="text-texto-suave">
-                        {noLeidasCount > 0
-                            ? `Tienes ${noLeidasCount} notificación${noLeidasCount === 1 ? '' : 'es'} sin leer`
-                            : 'No tienes notificaciones sin leer'}
-                    </p>
-                </div>
+        <div className="min-h-screen bg-fondo px-4 py-7 text-tinta sm:px-8 lg:px-9 lg:py-[50px]">
+            <div className="mx-auto max-w-[920px]">
+                <h1 className="text-[34px] font-bold leading-tight sm:text-[40px]">Notificaciones</h1>
+                <p className="mt-1 text-lg font-medium text-texto-gris">
+                    {noLeidasCount > 0
+                        ? `Tienes ${noLeidasCount} ${noLeidasCount === 1 ? 'notificación' : 'notificaciones'} sin leer`
+                        : 'Estás al día: no tienes notificaciones sin leer'}
+                </p>
 
-                <section className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white p-4">
-                    <label htmlFor="dias-antelacion" className="font-medium text-tinta">
-                        Avisarme de obligaciones con antelación
-                    </label>
-                    <input
-                        id="dias-antelacion"
-                        type="number"
-                        min={1}
-                        max={365}
-                        value={diasEditados ?? diasAntelacion}
-                        onChange={(evento) => setDiasEditados(evento.target.value === '' ? null : Number(evento.target.value))}
-                        className="w-20 rounded border border-gray-300 px-2 py-1"
-                    />
-                    <span className="text-sm text-texto-suave">días antes (hasta 365)</span>
-                    <button
-                        type="button"
-                        disabled={diasEditados === null || !Number.isInteger(diasEditados) || diasEditados < 1 || diasEditados > 365 || diasEditados === diasAntelacion}
-                        onClick={() => diasEditados !== null && void actualizarDiasAntelacion(diasEditados)}
-                        className="rounded bg-acento px-3 py-1 text-sm font-medium text-white disabled:opacity-50"
-                    >
-                        Guardar
-                    </button>
+                {/* Preferencia de antelación de los recordatorios */}
+                <section aria-labelledby="titulo-avisos" className={`${card} mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 p-5`}>
+                    <span className="grid size-[42px] shrink-0 place-items-center rounded-control bg-acento-suave text-acento" aria-hidden="true">
+                        <BellRing className="size-5" />
+                    </span>
+                    <div className="min-w-[12rem] flex-1">
+                        <h2 id="titulo-avisos" className="text-base font-bold">Recordatorios de obligaciones</h2>
+                        <p className="text-sm text-texto-suave">Con cuántos días de antelación quieres el aviso (hasta {DIAS_MAXIMOS}).</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <label htmlFor="dias-antelacion" className="sr-only">Días de antelación</label>
+                        <div className="flex h-10 items-center rounded-pastilla border border-borde bg-white pl-4 pr-3 focus-within:border-acento">
+                            <input
+                                id="dias-antelacion"
+                                type="number"
+                                min={1}
+                                max={DIAS_MAXIMOS}
+                                value={diasEditados ?? diasAntelacion}
+                                onChange={(evento) => setDiasEditados(evento.target.value === '' ? null : Number(evento.target.value))}
+                                className="w-12 bg-transparent text-sm font-semibold text-tinta outline-none"
+                            />
+                            <span className="text-sm text-texto-suave">días</span>
+                        </div>
+                        <button
+                            type="button"
+                            disabled={!diasValidos || diasEditados === diasAntelacion}
+                            onClick={() => diasEditados !== null && void actualizarDiasAntelacion(diasEditados)}
+                            className={btnPrimario}
+                        >
+                            Guardar
+                        </button>
+                    </div>
                 </section>
 
-                {/* Filtros y acciones */}
-                <div className="flex flex-col sm:flex-row gap-4 mb-6">
-                    <div className="flex gap-2">
-                        <button
-                            type="button"
-                            onClick={() => setFiltro('todas')}
-                            className={`px-4 py-2 rounded-control font-medium transition-colors ${
-                                filtro === 'todas'
-                                    ? 'bg-acento text-white'
-                                    : 'bg-white text-tinta border border-gray-200 hover:border-acento'
-                            }`}
-                        >
-                            Todas ({notificaciones.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setFiltro('no-leidas')}
-                            className={`px-4 py-2 rounded-control font-medium transition-colors ${
-                                filtro === 'no-leidas'
-                                    ? 'bg-acento text-white'
-                                    : 'bg-white text-tinta border border-gray-200 hover:border-acento'
-                            }`}
-                        >
-                            Sin leer ({noLeidasCount})
-                        </button>
+                {/* Listado */}
+                <section aria-label="Listado de notificaciones" className={`${card} mt-7 p-5`}>
+                    <div className="flex flex-wrap items-center gap-3 border-b border-borde pb-4">
+                        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar notificaciones">
+                            <button type="button" aria-pressed={filtro === 'todas'} onClick={() => setFiltro('todas')} className={pastilla}>
+                                Todas ({notificaciones.length})
+                            </button>
+                            <button type="button" aria-pressed={filtro === 'no-leidas'} onClick={() => setFiltro('no-leidas')} className={pastilla}>
+                                Sin leer ({noLeidasCount})
+                            </button>
+                        </div>
+                        {noLeidasCount > 0 && (
+                            <button type="button" onClick={() => void marcarTodasComoLeidas()} className={`${btnSecundario} ml-auto`}>
+                                <CheckCheck className="size-4" aria-hidden="true" />
+                                Marcar todas como leídas
+                            </button>
+                        )}
                     </div>
 
-                    {noLeidasCount > 0 && (
-                        <button
-                            type="button"
-                            onClick={() => void marcarTodasComoLeidas()}
-                            className="ml-auto px-4 py-2 rounded-control bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium transition-colors"
-                        >
-                            Marcar todas como leídas
-                        </button>
+                    {cargando && notificaciones.length === 0 ? (
+                        <div className="flex items-center justify-center gap-2 py-12 text-sm text-texto-suave">
+                            <Loader className="size-5 animate-spin text-acento" aria-hidden="true" />
+                            Cargando notificaciones…
+                        </div>
+                    ) : notificacionesFiltradas.length === 0 ? (
+                        <div className="flex flex-col items-center gap-3 py-12 text-center">
+                            <span className="grid size-12 place-items-center rounded-full bg-fondo text-texto-suave" aria-hidden="true">
+                                <Bell className="size-5" />
+                            </span>
+                            <p className="text-sm text-texto-suave">
+                                {filtro === 'no-leidas' ? 'No tienes notificaciones sin leer.' : 'Todavía no tienes notificaciones.'}
+                            </p>
+                        </div>
+                    ) : (
+                        <ul className="mt-2 divide-y divide-borde">
+                            {notificacionesFiltradas.map((notificacion) => (
+                                <li key={notificacion.id}>
+                                    <FilaNotificacion notificacion={notificacion} onAbrir={() => void irANotificacion(notificacion)} />
+                                </li>
+                            ))}
+                        </ul>
                     )}
-                </div>
-
-                {/* Lista de notificaciones */}
-                {cargando ? (
-                    <div className="flex items-center justify-center py-12">
-                        <Loader className="animate-spin size-6 text-acento mr-2" aria-hidden />
-                        <span className="text-texto-suave">Cargando notificaciones...</span>
-                    </div>
-                ) : notificacionesFiltradas.length === 0 ? (
-                    <div className="bg-white rounded-lg p-12 text-center border border-gray-200">
-                        <p className="text-texto-suave">
-                            {filtro === 'no-leidas'
-                                ? 'No tienes notificaciones sin leer'
-                                : 'No tienes notificaciones'}
-                        </p>
-                    </div>
-                ) : (
-                    <div className="space-y-3">
-                        {notificacionesFiltradas.map((notificacion) => {
-                            const tipoInfo = mapeoTipos[notificacion.tipo] || {
-                                label: notificacion.tipo,
-                                color: 'bg-gray-100 text-gray-800',
-                            }
-
-                            return (
-                                <div
-                                    key={notificacion.id}
-                                    onClick={() => void irANotificacion(notificacion)}
-                                    className={`bg-white rounded-lg p-4 cursor-pointer transition-all border-l-4 ${
-                                        notificacion.leida
-                                            ? 'border-gray-300 hover:shadow-md'
-                                            : 'border-blue-500 hover:shadow-lg'
-                                    }`}
-                                >
-                                    <div className="flex gap-4">
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-start gap-2 mb-2">
-                                                <span
-                                                    className={`inline-block px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${tipoInfo.color}`}
-                                                >
-                                                    {tipoInfo.label}
-                                                </span>
-                                                {!notificacion.leida && (
-                                                    <span className="inline-block w-3 h-3 bg-blue-600 rounded-full shrink-0 mt-1" />
-                                                )}
-                                            </div>
-                                            <p className="text-sm text-tinta leading-relaxed mb-2">
-                                                {notificacion.mensaje}
-                                            </p>
-                                            <p className="text-xs text-texto-suave">
-                                                {formatearFechaRelativa(notificacion.fechaCreacion)}
-                                            </p>
-                                        </div>
-
-                                        <div className="flex items-center gap-2 shrink-0">
-                                            {notificacion.leida ? (
-                                                <CheckCheck className="size-5 text-gray-400" aria-hidden />
-                                            ) : (
-                                                <Check className="size-5 text-blue-600" aria-hidden />
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            )
-                        })}
-                    </div>
-                )}
+                </section>
             </div>
-        </main>
+        </div>
+    )
+}
+
+function FilaNotificacion({ notificacion, onAbrir }: { notificacion: Notificacion; onAbrir: () => void }) {
+    const { texto, icono: Icono, color } = vistaTipo(notificacion.tipo)
+    return (
+        <button
+            type="button"
+            onClick={onAbrir}
+            className="flex w-full items-start gap-4 rounded-[18px] px-3 py-4 text-left transition-colors hover:bg-fondo focus-visible:outline-2 focus-visible:outline-acento"
+        >
+            <span className={`grid size-10 shrink-0 place-items-center rounded-full ${color}`} aria-hidden="true">
+                <Icono className="size-[18px]" />
+            </span>
+            <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-2">
+                    <span className={`text-sm ${notificacion.leida ? 'font-medium text-texto-gris' : 'font-bold text-tinta'}`}>{texto}</span>
+                    <span className="text-xs text-texto-tenue">· {formatearFechaRelativa(notificacion.fechaCreacion)}</span>
+                </span>
+                <span className={`mt-1 block text-sm leading-relaxed ${notificacion.leida ? 'text-texto-suave' : 'text-tinta'}`}>
+                    {notificacion.mensaje}
+                </span>
+            </span>
+            {!notificacion.leida && (
+                <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-acento">
+                    <span className="sr-only">Sin leer</span>
+                </span>
+            )}
+        </button>
     )
 }
