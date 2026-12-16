@@ -5,7 +5,12 @@ RUN dotnet restore backend/src/Gestio.Api/Gestio.Api.csproj
 COPY backend/src/Gestio.Api/ backend/src/Gestio.Api/
 RUN dotnet publish backend/src/Gestio.Api/Gestio.Api.csproj -c Release -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS final
+# Ubuntu y no Alpine: ONNX Runtime (RapidOcrNet) no publica binarios para musl.
+# Tesseract y Poppler los ejecuta LectorDocumentoLocal; el modelo spa va incluido en la publicación.
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr poppler-utils \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 EXPOSE 8080
 ENV ASPNETCORE_URLS=http://+:8080

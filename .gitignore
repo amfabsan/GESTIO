@@ -213,6 +213,8 @@ frontend/.env.*
 # Local infrastructure
 .docker/
 backend/src/Gestio.Api/storage/
+# Secretos de Supabase para migraciones y pruebas locales (nunca al repo)
+backend/.env.supabase
 # except build/, which is used as an MSBuild target.
 !**/[Pp]ackages/build/
 # Uncomment if necessary however generally it will be regenerated when needed

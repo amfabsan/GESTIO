@@ -25,7 +25,17 @@ builder.Services.AddScoped<PanelGestorService>();
 
 builder.Services.Configure<DocumentosOptions>(builder.Configuration.GetSection(DocumentosOptions.Seccion));
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddSingleton<IFileStorageService, LocalFileStorageService>();
+// Despliegue: originales en disco (Local, por defecto) o en Supabase Storage para servidores con disco efímero.
+builder.Services.AddOptions<AlmacenamientoOptions>()
+    .Bind(builder.Configuration.GetSection(AlmacenamientoOptions.Seccion))
+    .Validate(AlmacenamientoOptions.EsValida,
+        $"{AlmacenamientoOptions.Seccion}: Proveedor debe ser Local o Supabase; con Supabase hacen falta Url https, Bucket y ClaveSecreta.")
+    .ValidateOnStart();
+var almacenamiento = builder.Configuration.GetSection(AlmacenamientoOptions.Seccion).Get<AlmacenamientoOptions>() ?? new();
+if (almacenamiento.UsaSupabase)
+    builder.Services.AddHttpClient<IFileStorageService, SupabaseFileStorageService>(cliente => cliente.Timeout = TimeSpan.FromSeconds(60));
+else
+    builder.Services.AddSingleton<IFileStorageService, LocalFileStorageService>();
 builder.Services.AddScoped<DocumentosService>();
 builder.Services.AddScoped<AccesoDocumentos>();
 builder.Services.AddScoped<HistorialDocumentoService>();
