@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using System.Text.Json;
 using Gestio.Api.Common;
 using Gestio.Api.Domain.Interfaces;
 using Microsoft.Extensions.Options;
@@ -69,14 +70,23 @@ public sealed class SupabaseFileStorageService(HttpClient http, IOptions<Almacen
         return string.Join('/', segmentos.Prepend(supabase.Bucket).Select(Uri.EscapeDataString));
     }
 
-    // Supabase responde 404 o, en versiones anteriores, 400 con un cuerpo «not_found».
+    // Supabase (comprobado el 2026-12-16) responde 400 con {"code":"NoSuchKey"} si falta el objeto y con
+    // {"code":"NoSuchBucket"} si falta el bucket. Solo lo primero es «no existe»: un bucket mal configurado debe fallar.
     private static async Task<bool> EsNoEncontrado(HttpResponseMessage respuesta, CancellationToken cancellationToken)
     {
-        if (respuesta.StatusCode == HttpStatusCode.NotFound) return true;
-        if (respuesta.StatusCode != HttpStatusCode.BadRequest) return false;
+        if (respuesta.StatusCode is not (HttpStatusCode.BadRequest or HttpStatusCode.NotFound)) return false;
 
-        var cuerpo = await respuesta.Content.ReadAsStringAsync(cancellationToken);
-        return cuerpo.Contains("not_found", StringComparison.OrdinalIgnoreCase)
-            || cuerpo.Contains("not found", StringComparison.OrdinalIgnoreCase);
+        try
+        {
+            using var cuerpo = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync(cancellationToken));
+            return cuerpo.RootElement.ValueKind == JsonValueKind.Object
+                && cuerpo.RootElement.TryGetProperty("code", out var codigo)
+                && codigo.ValueKind == JsonValueKind.String
+                && codigo.GetString() == "NoSuchKey";
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
     }
 }

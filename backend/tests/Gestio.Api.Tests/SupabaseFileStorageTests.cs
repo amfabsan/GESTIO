@@ -61,32 +61,46 @@ public sealed class SupabaseFileStorageTests
         Assert.Equal($"{UrlProyecto}/storage/v1/object/authenticated/documentos/{Usuario:N}/abc.png", Assert.Single(http.Peticiones).Url);
     }
 
-    [Theory]
-    [InlineData(HttpStatusCode.NotFound, "")]
-    [InlineData(HttpStatusCode.BadRequest, "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\"}")]
-    public async Task Abrir_Inexistente_DevuelveNull(HttpStatusCode estado, string cuerpo)
+    // Cuerpos copiados de respuestas reales de Supabase Storage (2026-12-16), ambas con HTTP 400.
+    private const string ObjetoInexistente = "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}";
+    private const string BucketInexistente = "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}";
+
+    [Fact]
+    public async Task Abrir_ObjetoInexistente_DevuelveNull()
     {
-        var http = new HttpStorageFalso(_ => new HttpResponseMessage(estado) { Content = new StringContent(cuerpo) });
+        var http = new HttpStorageFalso(_ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(ObjetoInexistente) });
 
         var flujo = await Crear(http).AbrirAsync($"{Usuario:N}/no-existe.pdf", CancellationToken.None);
 
         Assert.Null(flujo);
     }
 
-    [Fact]
-    public async Task Abrir_ConOtroError_Lanza()
+    [Theory]
+    [InlineData(BucketInexistente)]
+    [InlineData("{\"error\":\"invalid_jwt\"}")]
+    [InlineData("")]
+    [InlineData("no es json")]
+    public async Task Abrir_BucketInexistenteUOtroError_Lanza(string cuerpo)
     {
-        var http = new HttpStorageFalso(_ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent("{\"error\":\"invalid_jwt\"}") });
+        var http = new HttpStorageFalso(_ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(cuerpo) });
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => Crear(http).AbrirAsync($"{Usuario:N}/a.pdf", CancellationToken.None));
     }
 
-    [Theory]
-    [InlineData(HttpStatusCode.OK)]
-    [InlineData(HttpStatusCode.NotFound)]
-    public async Task Eliminar_ExistenteOYaBorrado_NoLanza(HttpStatusCode estado)
+    [Fact]
+    public async Task Eliminar_ConBucketInexistente_Lanza()
     {
-        var http = new HttpStorageFalso(_ => new HttpResponseMessage(estado));
+        var http = new HttpStorageFalso(_ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(BucketInexistente) });
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Crear(http).EliminarAsync($"{Usuario:N}/a.pdf", CancellationToken.None));
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.OK, "")]
+    [InlineData(HttpStatusCode.BadRequest, ObjetoInexistente)]
+    public async Task Eliminar_ExistenteOYaBorrado_NoLanza(HttpStatusCode estado, string cuerpo)
+    {
+        var http = new HttpStorageFalso(_ => new HttpResponseMessage(estado) { Content = new StringContent(cuerpo) });
 
         await Crear(http).EliminarAsync($"{Usuario:N}/a.pdf", CancellationToken.None);
 
