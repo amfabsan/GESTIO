@@ -379,3 +379,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /.github/copilot-instructions.md
+
+# Script de datos de demo: estado (IDs por instancia) y PDF generados
+.claude/scripts/demo/estado/
+.claude/scripts/demo/salida/
